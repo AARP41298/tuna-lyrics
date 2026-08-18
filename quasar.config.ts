@@ -55,7 +55,7 @@ export default defineConfig((ctx) => {
 py -m http.server
 pause`
           },
-          {filename: "Node Server.bat",
+          {filename: "Tuna Node Server.bat",
           script: `serve .`}
         ]
 
