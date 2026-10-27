@@ -183,337 +183,113 @@ function wordEndMs(index: number, wordCount: number): number {
   return wordStartMs(index) + 400;
 }
 
-type BouncePt = {x: number; y: number};
-type BounceSeg = {
-  from: BouncePt;
-  ctrl: BouncePt;
-  to: BouncePt;
-  startMs: number;
-  endMs: number;
-  samples: BouncePt[];
-  cumLen: number[];
-  length: number;
+type DurationBar = {
+  index: number;
+  x: number;
+  top: number;
+  width: number;
+  windowH: number;
+  pipeH: number;
+  rimH: number;
+  rimExtra: number;
+  stroke: number;
+  rimStroke: number;
+  /** 0 = full bar above the pipe, 1 = slid all the way in. */
+  progress: number;
+  rimOpacity: number;
 };
 
-const bounceHost = ref<HTMLDivElement | null>(null);
-const bounceTracks = ref<
-  {
-    pathD: string;
-    ball: BouncePt | null;
-    totalLen: number;
-    traveled: number;
-    remaining: number;
-    trail: {d: string; opacity: number}[];
-  }[]
->([]);
-const bounceView = ref({w: 1, h: 1, pad: 0});
+const lineHost = ref<HTMLDivElement | null>(null);
+const durationBars = ref<DurationBar[]>([]);
+const lineLaidOut = ref(false);
 
-const bounceBallR = computed(() => Math.max(5, (heightStore.height / 1080) * 8));
-const bounceMinH = computed(() => (heightStore.height / 1080) * 40);
-const bounceMaxH = computed(() => (heightStore.height / 1080) * 168);
 const hasWordSync = computed(() => (props.line.words?.length ?? 0) > 0);
-const bounceClearanceCss = computed(() => {
-  if (!hasWordSync.value) return '0px';
-  return `${(bounceMaxH.value + bounceBallR.value + 18) * 0.5}px`;
-});
 
-function quadPoint(p0: BouncePt, p1: BouncePt, p2: BouncePt, t: number): BouncePt {
-  const u = 1 - t;
-  return {
-    x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
-    y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y,
-  };
+let letterMeasure: CanvasRenderingContext2D | null = null;
+
+/** Tall notes paint upward out of the line. Spacing stays the text's own. */
+function barHeightForDuration(durationMs: number): number {
+  const scale = heightStore.height / 1080;
+  return Math.max(6 * scale, durationMs * 0.09 * scale);
 }
 
-function bounceControl(from: BouncePt, to: BouncePt, height: number): BouncePt {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const chord = Math.hypot(dx, dy);
-  const mid = {x: (from.x + to.x) / 2, y: (from.y + to.y) / 2};
-  if (height <= 0 || chord < 0.001) {
-    return {x: mid.x, y: mid.y - Math.max(0, height)};
+function letterWidthOf(el: HTMLElement): number {
+  const cs = getComputedStyle(el);
+  const fontSize = parseFloat(cs.fontSize) || 16;
+  const sample = [...(el.textContent ?? '').replace(/\s/g, '')][0] ?? 'n';
+  if (!letterMeasure) {
+    letterMeasure = document.createElement('canvas').getContext('2d');
   }
-  let nx = -dy / chord;
-  let ny = dx / chord;
-  if (ny > 0) {
-    nx = -nx;
-    ny = -ny;
-  }
-  return {x: mid.x + nx * height, y: mid.y + ny * height};
+  if (!letterMeasure) return fontSize * 0.62;
+  letterMeasure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  return Math.max(fontSize * 0.35, letterMeasure.measureText(sample).width);
 }
 
-function sampleQuad(from: BouncePt, ctrl: BouncePt, to: BouncePt, steps = 32) {
-  const samples: BouncePt[] = [from];
-  const cumLen = [0];
-  let length = 0;
-  let prev = from;
-  for (let i = 1; i <= steps; i++) {
-    const point = quadPoint(from, ctrl, to, i / steps);
-    length += Math.hypot(point.x - prev.x, point.y - prev.y);
-    samples.push(point);
-    cumLen.push(length);
-    prev = point;
-  }
-  return {samples, cumLen, length};
-}
-
-function bounceHeightForDuration(durationMs: number): number {
-  const minH = bounceMinH.value;
-  const maxH = bounceMaxH.value;
-  const t = Math.min(1, Math.max(0, (durationMs - 160) / 740));
-  return minH + t * (maxH - minH);
-}
-
-function pointAtLength(samples: BouncePt[], cumLen: number[], dist: number): BouncePt {
-  const last = samples[samples.length - 1];
-  if (!last || samples.length < 2) return last ?? {x: 0, y: 0};
-
-  const total = cumLen[cumLen.length - 1] ?? 0;
-  const d = Math.min(total, Math.max(0, dist));
-  for (let i = 1; i < cumLen.length; i++) {
-    const end = cumLen[i] ?? 0;
-    if (d <= end) {
-      const start = cumLen[i - 1] ?? 0;
-      const span = end - start;
-      const t = span <= 0 ? 1 : (d - start) / span;
-      const a = samples[i - 1];
-      const b = samples[i];
-      if (!a || !b) return last;
-      return {
-        x: a.x + (b.x - a.x) * t,
-        y: a.y + (b.y - a.y) * t,
-      };
-    }
-  }
-  return last;
-}
-
-function ballOnSegs(segs: BounceSeg[], current: number): BouncePt | null {
-  const first = segs[0];
-  const last = segs[segs.length - 1];
-  if (!first || !last) return null;
-  if (current <= first.startMs) return first.from;
-  if (current >= last.endMs) return last.to;
-
-  for (const seg of segs) {
-    if (current < seg.endMs) {
-      const span = seg.endMs - seg.startMs;
-      const dist =
-        span <= 0
-          ? seg.length
-          : (Math.max(0, current - seg.startMs) / span) * seg.length;
-      return pointAtLength(seg.samples, seg.cumLen, dist);
-    }
-  }
-  return last.to;
-}
-
-const BOUNCE_TRAIL_MS = 480;
-
-function traveledOnSegs(segs: BounceSeg[], current: number): number {
-  const first = segs[0];
-  if (!first) return 0;
-  if (current <= first.startMs) return 0;
-
-  let acc = 0;
-  for (const seg of segs) {
-    if (current >= seg.endMs) {
-      acc += seg.length;
-      continue;
-    }
-    if (current <= seg.startMs) return acc;
-    const span = seg.endMs - seg.startMs;
-    const dist =
-      span <= 0 ? seg.length : ((current - seg.startMs) / span) * seg.length;
-    return acc + dist;
-  }
-  return acc;
-}
-
-function bounceTrail(
-  segs: BounceSeg[],
-  current: number,
-): {d: string; opacity: number}[] {
-  const trail: {d: string; opacity: number}[] = [];
-  let prev: BouncePt | null = null;
-  let prevAge = 0;
-
-  for (const seg of segs) {
-    const span = Math.max(0, seg.endMs - seg.startMs);
-    for (let i = 0; i < seg.samples.length; i++) {
-      const pt = seg.samples[i];
-      if (!pt) continue;
-      const len = seg.cumLen[i] ?? 0;
-      const t = seg.length <= 0 ? 1 : len / seg.length;
-      const age = current - (seg.startMs + t * span);
-      if (
-        prev &&
-        prevAge > 0 &&
-        age > 0 &&
-        Math.hypot(pt.x - prev.x, pt.y - prev.y) > 0.4
-      ) {
-        const opacity = 1 - (prevAge + age) / 2 / BOUNCE_TRAIL_MS;
-        if (opacity > 0.03) {
-          trail.push({
-            d: `M ${prev.x} ${prev.y} L ${pt.x} ${pt.y}`,
-            opacity,
-          });
-        }
-      }
-      prev = pt;
-      prevAge = age;
-    }
-  }
-  return trail;
-}
-
-function segsFromHops(
-  hops: {from: BouncePt; to: BouncePt; startMs: number; endMs: number}[],
-): BounceSeg[] {
-  return hops.map((hop) => {
-    const height = bounceHeightForDuration(hop.endMs - hop.startMs);
-    const ctrl = bounceControl(hop.from, hop.to, height);
-    const sampled = sampleQuad(hop.from, ctrl, hop.to);
-    return {
-      from: hop.from,
-      to: hop.to,
-      ctrl,
-      startMs: hop.startMs,
-      endMs: hop.endMs,
-      samples: sampled.samples,
-      cumLen: sampled.cumLen,
-      length: sampled.length,
-    };
-  });
-}
-
-function pathFromSegs(segs: BounceSeg[]): string {
-  return segs
-    .map((seg, i) => {
-      const start = i === 0 ? `M ${seg.from.x} ${seg.from.y}` : '';
-      return `${start} Q ${seg.ctrl.x} ${seg.ctrl.y} ${seg.to.x} ${seg.to.y}`;
-    })
-    .join(' ');
-}
-
-function updateBounce(current: number) {
-  const host = bounceHost.value;
+function updateDurationBars(current: number) {
+  const host = lineHost.value;
   if (
     !host ||
     !hasWordSync.value ||
+    status.value !== 'current' ||
     isClosingSilence.value ||
     isLeadingSilence.value ||
-    !props.line.text.trim() ||
-    opacity.value <= 0.02
+    !props.line.text.trim()
   ) {
-    bounceTracks.value = [];
-    return;
-  }
-
-  const timedEls: {el: HTMLElement; index: number}[] = [];
-  wordRefs.value.forEach((el, index) => {
-    if (el) timedEls.push({el, index});
-  });
-  if (timedEls.length === 0) {
-    bounceTracks.value = [];
+    durationBars.value = [];
     return;
   }
 
   const hostRect = host.getBoundingClientRect();
-  const r = bounceBallR.value;
-  const wrapBreaks = new Set(kanjiBreakBefore.value);
+  const wordCount = displayWords.value.length;
+  const scale = heightStore.height / 1080;
+  const stroke = Math.max(1.75, scale * 2.2);
+  const rimStroke = stroke * 1.45;
+  const gap = Math.max(2, scale * 4);
+  const firstWord = wordRefs.value.find((el): el is HTMLElement => !!el);
+  const width = firstWord ? Math.round(letterWidthOf(firstWord)) : 12;
+  const bars: DurationBar[] = [];
 
-  const boxOf = (el: HTMLElement) => {
+  wordRefs.value.forEach((el, index) => {
+    if (!el) return;
+    const startMs = wordStartMs(index);
+    const endMs = Math.max(startMs + 40, wordEndMs(index, wordCount));
+    if (current >= endMs) return;
+
+    const duration = endMs - startMs;
+    const progress = current <= startMs ? 0 : (current - startMs) / duration;
     const rect = el.getBoundingClientRect();
-    return {
-      left: rect.left - hostRect.left,
-      right: rect.right - hostRect.left,
-      y: rect.top - hostRect.top,
-    };
-  };
+    const cs = getComputedStyle(el);
+    const fontSize = parseFloat(cs.fontSize) || 16;
+    const windowH = Math.round(barHeightForDuration(duration));
+    const rimH = Math.round(Math.max(rimStroke * 2 + stroke, width * 0.36));
+    const cover = Math.round(rimH * 0.62);
+    const pipeH = windowH + rimH - cover;
+    const outline = heightStore.height * 0.005 + fontSize * 0.22;
+    const baseY = rect.top - hostRect.top - gap - outline;
+    const x =
+      cs.direction === 'rtl'
+        ? rect.right - hostRect.left - width
+        : rect.left - hostRect.left;
+    const rimOpacity = progress <= 0.72 ? 1 : Math.max(0, 1 - (progress - 0.72) / 0.28);
 
-  const rows: {el: HTMLElement; index: number; box: ReturnType<typeof boxOf>}[][] = [];
-  for (const item of timedEls) {
-    const box = boxOf(item.el);
-    const lastRow = rows[rows.length - 1];
-    const startNewRow =
-      wrapBreaks.has(item.index) ||
-      (lastRow?.[0] !== undefined && Math.abs(box.y - lastRow[0].box.y) > 10);
-    if (startNewRow || !lastRow) {
-      rows.push([{...item, box}]);
-    } else {
-      lastRow.push({...item, box});
-    }
-  }
-
-  const lastIndex = timedEls[timedEls.length - 1]?.index ?? 0;
-  const rowSegs: BounceSeg[][] = [];
-  let minY = 0;
-
-  for (const row of rows) {
-    const hops: {from: BouncePt; to: BouncePt; startMs: number; endMs: number}[] = [];
-    for (let i = 0; i < row.length; i++) {
-      const word = row[i];
-      if (!word) continue;
-      const from = {x: word.box.left + r, y: word.box.y};
-      const next = row[i + 1];
-      const to = next
-        ? {x: next.box.left + r, y: next.box.y}
-        : {x: Math.max(from.x + 10, word.box.right - r), y: word.box.y};
-      const startMs = wordStartMs(word.index);
-      const endMs = Math.max(startMs + 40, wordEndMs(word.index, lastIndex + 1));
-      hops.push({from, to, startMs, endMs});
-    }
-    const segs = segsFromHops(hops);
-    for (const seg of segs) {
-      minY = Math.min(minY, seg.from.y, seg.to.y, seg.ctrl.y);
-    }
-    if (segs.length) rowSegs.push(segs);
-  }
-
-  if (rowSegs.length === 0) {
-    bounceTracks.value = [];
-    return;
-  }
-
-  const pad = Math.max(24, bounceBallR.value + 8 - minY);
-  const shift = (pt: BouncePt): BouncePt => ({x: pt.x, y: pt.y + pad});
-  for (const segs of rowSegs) {
-    for (const seg of segs) {
-      seg.from = shift(seg.from);
-      seg.to = shift(seg.to);
-      seg.ctrl = shift(seg.ctrl);
-      seg.samples = seg.samples.map(shift);
-    }
-  }
-
-  bounceView.value = {
-    w: Math.max(1, hostRect.width),
-    h: Math.max(1, hostRect.height + pad),
-    pad,
-  };
-  bounceTracks.value = rowSegs.map((segs) => {
-    const totalLen = segs.reduce((sum, seg) => sum + seg.length, 0);
-    const traveled = Math.min(totalLen, Math.max(0, traveledOnSegs(segs, current)));
-    return {
-      pathD: pathFromSegs(segs),
-      ball: ballOnSegs(segs, current),
-      totalLen: Math.max(0.001, totalLen),
-      traveled,
-      remaining: Math.max(0, totalLen - traveled),
-      trail: bounceTrail(segs, current),
-    };
+    bars.push({
+      index,
+      x: Math.round(x),
+      top: Math.round(baseY - pipeH),
+      width,
+      windowH,
+      pipeH,
+      rimH,
+      rimExtra: Math.round(Math.max(width * 0.46, stroke * 3)),
+      stroke,
+      rimStroke,
+      progress,
+      rimOpacity,
+    });
   });
+
+  durationBars.value = bars;
 }
-
-const bounceLaidOut = ref(false);
-
-const showBounce = computed(
-  () =>
-    hasWordSync.value &&
-    bounceLaidOut.value &&
-    bounceTracks.value.length > 0,
-);
 
 const smallKanji = route.query.smallKanji ?? false
 const romanizedStore = useRomanizedStore()
@@ -528,14 +304,14 @@ function signalLineReady() {
   romanizedStore.lineReady()
 }
 
-async function finishBounceLayout() {
+async function finishLineLayout() {
   applySpecialFonts(wordRefs.value)
   applySpecialFonts(romanjiRefs.value)
   await nextTick()
   lockWraps()
   await nextTick()
-  bounceLaidOut.value = true
-  updateBounce(props.current)
+  lineLaidOut.value = true
+  updateDurationBars(props.current)
 }
 
 watch(
@@ -553,9 +329,9 @@ watch(
       popWord(el, index, current)
       romanizedStore.extraReady()
     });
-    if (bounceLaidOut.value) {
+    if (lineLaidOut.value) {
       await nextTick()
-      updateBounce(current)
+      updateDurationBars(current)
     }
     romanizedStore.extraReady()
   },
@@ -753,7 +529,7 @@ function applySpecialFonts(els: (HTMLElement | null)[]) {
 }
 
 onMounted(async () => {
-  await finishBounceLayout()
+  await finishLineLayout()
   mountedLayoutDone = true
   signalLineReady()
 })
@@ -803,7 +579,7 @@ onBeforeMount(async () => {
     onlyFurigana = text.value
     romanization.value = 'Thanks for watching'
     showRomanji.value = true
-    await finishBounceLayout()
+    await finishLineLayout()
     romWorkDone = true
     signalLineReady()
     return
@@ -827,7 +603,7 @@ onBeforeMount(async () => {
     small.value = 'small'
   }
 
-  await finishBounceLayout()
+  await finishLineLayout()
   romWorkDone = true
   signalLineReady()
 })
@@ -859,6 +635,8 @@ const progressStyle = computed(() => ({
       'col-12': !isSplitLine,
       'lyric-split-line': isSplitLine,
       'leading-silence': isLeadingSilence,
+      'lyric-line-current': status === 'current',
+      'lyric-line-previous': status === 'previous',
     }"
     :style="{ opacity: isLeadingSilence ? 0 : opacity }"
     :aria-hidden="isLeadingSilence || (isClosingSilence && opacity <= 0)"
@@ -883,62 +661,40 @@ const progressStyle = computed(() => ({
           ref="durationDiv"
         >
 
-          <div class="lyric-bounce-host" ref="bounceHost">
-            <svg
-              v-if="showBounce"
-              class="lyric-bounce-svg"
-              :viewBox="`0 0 ${bounceView.w} ${bounceView.h}`"
-              :style="{ top: -bounceView.pad + 'px', height: bounceView.h + 'px' }"
+          <div class="lyric-line-host" ref="lineHost">
+            <div
+              v-if="durationBars.length"
+              class="lyric-pipe-layer"
               aria-hidden="true"
             >
-              <g v-for="(track, trackIndex) in bounceTracks" :key="trackIndex">
-                <path
-                  v-if="track.remaining > 2"
-                  class="lyric-bounce-path-outline lyric-bounce-path-ahead"
-                  :d="track.pathD"
-                  :pathLength="track.totalLen"
-                  :stroke-dasharray="`${track.remaining} ${track.totalLen}`"
-                  :stroke-dashoffset="-track.traveled"
-                />
-                <path
-                  v-if="track.remaining > 2"
-                  class="lyric-bounce-path lyric-bounce-path-ahead"
-                  :d="track.pathD"
-                  :stroke="progressColor"
-                  :pathLength="track.totalLen"
-                  :stroke-dasharray="`${track.remaining} ${track.totalLen}`"
-                  :stroke-dashoffset="-track.traveled"
-                />
-                <g v-for="(piece, pieceIndex) in track.trail" :key="'t-'+pieceIndex">
-                  <path
-                    class="lyric-bounce-path-outline"
-                    :d="piece.d"
-                    :opacity="piece.opacity"
+              <div
+                v-for="bar in durationBars"
+                :key="bar.index"
+                class="lyric-pipe"
+                :style="{
+                  left: bar.x + 'px',
+                  top: bar.top + 'px',
+                  width: bar.width + 'px',
+                  height: bar.pipeH + 'px',
+                  '--pipe-color': progressColor,
+                  '--pipe-stroke': bar.stroke + 'px',
+                  '--pipe-rim-h': bar.rimH + 'px',
+                  '--pipe-rim-extra': bar.rimExtra + 'px',
+                  '--pipe-rim-stroke': bar.rimStroke + 'px',
+                }"
+              >
+                <div class="lyric-pipe-window" :style="{ height: bar.windowH + 'px' }">
+                  <div
+                    class="lyric-pipe-bar"
+                    :style="{ transform: `translateY(${bar.progress * 100}%)` }"
                   />
-                  <path
-                    class="lyric-bounce-path"
-                    :d="piece.d"
-                    :stroke="progressColor"
-                    :opacity="piece.opacity"
-                  />
-                </g>
-                <circle
-                  v-if="track.ball"
-                  class="lyric-bounce-ball-outline"
-                  :cx="track.ball.x"
-                  :cy="track.ball.y"
-                  :r="bounceBallR + 2"
+                </div>
+                <div
+                  class="lyric-pipe-rim"
+                  :style="{ opacity: bar.rimOpacity }"
                 />
-                <circle
-                  v-if="track.ball"
-                  class="lyric-bounce-ball"
-                  :cx="track.ball.x"
-                  :cy="track.ball.y"
-                  :r="bounceBallR"
-                  :fill="progressColor"
-                />
-              </g>
-            </svg>
+              </div>
+            </div>
           <div ref="kanjiRow" class="row justify-center items-center">
             <!--              color="teal"-->
             <q-circular-progress
@@ -964,7 +720,7 @@ const progressStyle = computed(() => ({
                 class="lyric-word"
                 :ref="el=>setWordRef(el,index)"
               >
-                    {{ word }}&ensp;
+                    {{ word }}{{ word.endsWith('-') ? '' : '\u2002' }}
               </span>
             </template>
             <img
@@ -1005,7 +761,7 @@ const progressStyle = computed(() => ({
                 :ref="el=>setRomanjiRef(el,index)"
               >
   <!--                      <yt-formatted-string>-->
-                  {{ word }}&ensp;
+                  {{ word }}{{ word.endsWith('-') ? '' : '\u2002' }}
               <!--                      </yt-formatted-string>-->
               </span>
             </template>
@@ -1048,53 +804,75 @@ const progressStyle = computed(() => ({
   line-height: 1.45;
 }
 
-.lyric-bounce-host {
+.lyric-line-host {
   position: relative;
   width: 100%;
-  padding-top: v-bind(bounceClearanceCss);
+  overflow: visible;
 }
 
-.lyric-bounce-svg {
+.lyric-line-current {
+  position: relative;
+  z-index: 1;
+}
+
+.lyric-line-previous {
+  position: relative;
+  z-index: 2;
+}
+
+.lyric-pipe-layer {
   position: absolute;
   left: 0;
+  top: 0;
   width: 100%;
+  height: 0;
   overflow: visible;
   pointer-events: none;
-  z-index: 4;
+  z-index: 1;
   text-shadow: none;
 }
 
-.lyric-bounce-path-outline {
-  fill: none;
-  stroke: #000;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.lyric-pipe {
+  position: absolute;
+  pointer-events: none;
+  text-shadow: none;
 }
 
-.lyric-bounce-path {
-  fill: none;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.lyric-pipe-window {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
-.lyric-bounce-path-ahead {
-  stroke-linecap: butt;
+.lyric-pipe-bar {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--pipe-color);
+  border: var(--pipe-stroke) solid #000;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
 }
 
-.lyric-bounce-ball-outline {
-  fill: #000;
-}
-
-.lyric-bounce-ball {
-  stroke: #000;
-  stroke-width: 1.5;
+.lyric-pipe-rim {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: calc(100% + var(--pipe-rim-extra));
+  height: var(--pipe-rim-h);
+  box-sizing: border-box;
+  background: #9a9a9a;
+  border: var(--pipe-rim-stroke) solid #000;
+  border-radius: 2px;
+  transform: translateX(-50%);
 }
 
 .lyric-line-break {
   flex-basis: 100%;
-  height: v-bind(bounceClearanceCss);
+  height: 0;
   overflow: hidden;
   margin: 0;
   padding: 0;
@@ -1117,7 +895,15 @@ const progressStyle = computed(() => ({
   margin-left: 0.15em;
 }
 
-.current,
+.lyric-line-host > .row {
+  position: relative;
+  z-index: 2;
+}
+
+.current {
+  font-weight: bold;
+}
+
 .previous {
   font-weight: bold;
 }
