@@ -156,7 +156,6 @@ const maxFontCss = computed(() => `${heightStore.maxFont}vh`);
 
 
 const wordDelay = 100; // fallback ms between words when no timed words exist
-const growTime = 100; // ms que tarda en llegar al max
 
 function wordStartMs(index: number): number {
   const timed = props.line.words;
@@ -265,6 +264,7 @@ function updateDurationBars(current: number) {
     const cover = Math.round(rimH * 0.62);
     const pipeH = windowH + rimH - cover;
     const outline = heightStore.height * 0.005 + fontSize * 0.22;
+    // rect includes the word's duck, so its pipe dips together with it.
     const baseY = rect.top - hostRect.top - gap - outline;
     const x =
       cs.direction === 'rtl'
@@ -338,34 +338,63 @@ watch(
   {immediate: true}
 );
 
+const SUNG_FADE_MS = 330;
+const GLOW_FADE_MS = 330;
+const DUCK_MS = 450;
+const DUCK_VH = 1.2;
+const UNSUNG_OPACITY = 0.45;
+
+/** 0 → 1 → 0 dip: quick drop, slower settle back to the baseline. */
+function duckAmount(elapsed: number): number {
+  if (elapsed <= 0 || elapsed >= DUCK_MS) return 0;
+  const p = elapsed / DUCK_MS;
+  if (p < 0.35) {
+    const t = p / 0.35;
+    return 1 - (1 - t) * (1 - t);
+  }
+  const t = (p - 0.35) / 0.65;
+  return 1 - t * t * (3 - 2 * t);
+}
+
+/**
+ * Words stay at full size; singing a word lights it up (YouTube Music "fancy"):
+ * full opacity, a soft glow while the line is current, and a quick duck on
+ * word-synced lines. Everything derives from `current` so frame renders match.
+ */
 function popWord(el: HTMLElement | null, index: number, current: number, small: string = '') {
 
   if (!el) return;
-  if (small === 'small') {
-    el.style.fontSize = `${heightStore.smallFont}vh`;
-    el.style.fontWeight = '';
-    return;
-  }
+  el.style.fontSize = small === 'small' ? `${heightStore.smallFont}vh` : `${maxFont}vh`;
+  el.style.fontWeight = small === 'small' ? '' : 'bold';
 
-  const startTime = wordStartMs(index);
-  const endTime = startTime + growTime;
   const lineFinished = status.value === 'previous';
-  const hasStarted = lineFinished || current >= startTime;
+  const startTime = wordStartMs(index);
+  const elapsed = current - startTime;
+  const hasStarted = lineFinished || elapsed >= 0;
 
-  if (!hasStarted) {
-    el.style.fontSize = `${baseFont}vh`;
-    el.style.fontWeight = '';
-    return;
+  let opacity = UNSUNG_OPACITY;
+  let glow = 0;
+  let duck = 0;
+
+  if (hasStarted) {
+    const fadeT = lineFinished ? 1 : Math.min(1, elapsed / SUNG_FADE_MS);
+    opacity = UNSUNG_OPACITY + (1 - UNSUNG_OPACITY) * fadeT;
+
+    if (lineFinished) {
+      const sinceEnd = current - (props.line.timeInMs + props.line.duration);
+      glow = Math.max(0, 1 - sinceEnd / GLOW_FADE_MS);
+    } else {
+      glow = fadeT;
+      if (hasWordSync.value) duck = duckAmount(elapsed);
+    }
   }
 
-  let fontSize = maxFont;
-  if (!lineFinished && current <= endTime) {
-    const t = (current - startTime) / growTime;
-    fontSize = baseFont + (maxFont - baseFont) * t;
-  }
-
-  el.style.fontSize = `${fontSize}vh`;
-  el.style.fontWeight = 'bold';
+  el.style.opacity = `${opacity}`;
+  el.style.filter = glow > 0
+    ? `drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
+    : '';
+  // transform, not `translate`: the renderer's Chromium 93 predates the translate property.
+  el.style.transform = duck > 0 ? `translateY(${DUCK_VH * duck}vh)` : '';
 }
 
 function getMeasureWidth(): number {
@@ -893,6 +922,10 @@ const progressStyle = computed(() => ({
   display: inline-block;
   vertical-align: middle;
   margin-left: 0.15em;
+}
+
+.lyric-word {
+  display: inline-block;
 }
 
 .lyric-line-host > .row {
