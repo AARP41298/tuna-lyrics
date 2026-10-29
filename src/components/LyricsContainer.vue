@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
 
 declare global {
   interface Window {
-    getInfo: () => Promise<{ fps: number; numberOfFrames: number }>
+    getInfo: () => Promise<{ fps: number; numberOfFrames: number; title: string }>
     seekToFrame: (frame: number) => void
   }
 }
@@ -247,6 +247,8 @@ async function getInfo() {
   return {
     fps: fps.value,
     numberOfFrames: Math.ceil((searchResult.value?.duration || 10)) * fps.value,
+    // Used by the renderer to name the output file
+    title: searchResult.value?.title || '',
   }
 }
 
