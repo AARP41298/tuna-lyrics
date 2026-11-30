@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, onBeforeMount, onMounted, ref, watch} from 'vue'
+import {computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
 import type {LineLyrics} from "src/plugins/synced-lyrics/types";
 import {
@@ -608,11 +608,24 @@ function applySpecialFonts(els: (HTMLElement | null)[]) {
   });
 }
 
+// Underscores are measured from the words' boxes. Words change size after
+// they're first measured (bold, wraps, fonts loading), and while the time
+// stands still (debugTime) nothing else measures them again.
+let wordResizeObserver: ResizeObserver | null = null
+
 onMounted(async () => {
   await finishLineLayout()
   mountedLayoutDone = true
   signalLineReady()
+
+  wordResizeObserver = new ResizeObserver(() => {
+    if (lineLaidOut.value) updateUnderscores(props.current)
+  })
+  if (kanjiRow.value) wordResizeObserver.observe(kanjiRow.value)
+  wordRefs.value.forEach((el) => el && wordResizeObserver?.observe(el))
 })
+
+onBeforeUnmount(() => wordResizeObserver?.disconnect())
 
 
 const text = computed(() => {
