@@ -24,6 +24,7 @@
     "kuromoji": "^0.1.2",
     "kuroshiro": "^1.2.0",
     "kuroshiro-analyzer-kuromoji": "^1.1.0",
+    "laotouzi-hangul-romanizer": "github:AARP41298/laotouzi2#7d65593c13bff0fe1dedaebe2ce6809eb50599ce",
     "lazy-var": "^2.2.2",
     "pinia": "^3.0.1",
     "pinyin": "^4.0.0-alpha.2",

@@ -11,6 +11,7 @@ import {useRoute} from "vue-router";
 import {LRC} from "src/plugins/synced-lyrics/parsers/lrc";
 import {Lyricsfile} from "src/plugins/synced-lyrics/parsers/lyricsfile";
 import {applyEmojiProgressColors} from "src/plugins/synced-lyrics/emojiColors";
+import {setKoreanRomanizer} from "src/plugins/synced-lyrics/renderer/utils";
 import {
   blockIndices,
   blockStartMs,
@@ -43,6 +44,10 @@ const LRCLibClass = new LRCLib();
 
 const route = useRoute();
 let alreadyFetched = false;
+
+// Korean romanizer: laotouzi (default, as sung) or ?koreanRomanizer=es-hangul
+// (Revised Romanization). Set before the lines mount and romanize.
+setKoreanRomanizer(route.query.koreanRomanizer === 'es-hangul' ? 'es-hangul' : 'laotouzi');
 
 
 
