@@ -182,113 +182,135 @@ function wordEndMs(index: number, wordCount: number): number {
   return wordStartMs(index) + 400;
 }
 
-type DurationBar = {
+type WordUnderscore = {
   index: number;
+  /** Being sung now; drawn above the bars it overlaps. */
+  active: boolean;
   x: number;
   top: number;
   width: number;
-  windowH: number;
-  pipeH: number;
-  rimH: number;
-  rimExtra: number;
+  height: number;
   stroke: number;
-  rimStroke: number;
-  /** 0 = full bar above the pipe, 1 = slid all the way in. */
+  /** 0 → 1: how much of the word has been sung; fills the bar. */
   progress: number;
-  rimOpacity: number;
+  rtl: boolean;
 };
 
 const lineHost = ref<HTMLDivElement | null>(null);
-const durationBars = ref<DurationBar[]>([]);
+const underscores = ref<WordUnderscore[]>([]);
 const lineLaidOut = ref(false);
 
 const hasWordSync = computed(() => (props.line.words?.length ?? 0) > 0);
 
-let letterMeasure: CanvasRenderingContext2D | null = null;
+/** A word sung this long (ms) gets the reference bar below. */
+const UNDERSCORE_REF_MS = 300;
+/** Reference bar length, × font size. */
+const UNDERSCORE_REF_LENGTH_EM = 0.9;
+/** Reference bar thickness, × font size. */
+const UNDERSCORE_REF_THICK_EM = 0.14;
+/**
+ * Length grows as duration^p. 1 would fill every bar at exactly the same
+ * speed but make long notes huge; below 1 compresses them.
+ */
+const UNDERSCORE_LENGTH_POWER = 0.6;
+/** Space kept between a bar's end and the next word's bar, × font size. */
+const UNDERSCORE_GAP_EM = 0.2;
 
-/** Tall notes paint upward out of the line. Spacing stays the text's own. */
-function barHeightForDuration(durationMs: number): number {
+/**
+ * Underscore size from the word's duration only (not its spelling), so every
+ * bar fills at a similar pace: quick words get short bars, held notes long
+ * ones. Bars keep the base thickness while they fit in `room` (up to the next
+ * word on the same row). A short word holding a long note has no room for
+ * that length, so it gets the room's length and the missing length turns
+ * into thickness (same area). Thickness is capped; past the cap the bar runs
+ * past its room.
+ */
+function underscoreSize(
+  fontSize: number,
+  durationMs: number,
+  room: number,
+): { width: number; height: number } {
   const scale = heightStore.height / 1080;
-  return Math.max(6 * scale, durationMs * 0.09 * scale);
-}
+  const r = durationMs / UNDERSCORE_REF_MS;
+  const baseThick = fontSize * UNDERSCORE_REF_THICK_EM;
+  const wanted = Math.max(
+    fontSize * 0.25,
+    fontSize * UNDERSCORE_REF_LENGTH_EM * Math.pow(r, UNDERSCORE_LENGTH_POWER),
+  );
 
-function letterWidthOf(el: HTMLElement): number {
-  const cs = getComputedStyle(el);
-  const fontSize = parseFloat(cs.fontSize) || 16;
-  const sample = [...(el.textContent ?? '').replace(/\s/g, '')][0] ?? 'n';
-  if (!letterMeasure) {
-    letterMeasure = document.createElement('canvas').getContext('2d');
+  let width = wanted;
+  let height = baseThick;
+  if (wanted > room) {
+    width = Math.max(fontSize * 0.25, room);
+    height = Math.min(fontSize * 0.5, baseThick * (wanted / width));
+    width = (wanted * baseThick) / height;
   }
-  if (!letterMeasure) return fontSize * 0.62;
-  letterMeasure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  return Math.max(fontSize * 0.35, letterMeasure.measureText(sample).width);
+  return {width, height: Math.max(2 * scale, height)};
 }
 
-function updateDurationBars(current: number) {
+function updateUnderscores(current: number) {
   const host = lineHost.value;
   if (
     !host ||
-    !hasWordSync.value ||
-    status.value !== 'current' ||
+    // A one-word line without word timestamps is still exact: the word spans
+    // the whole line. Longer untimed lines have no per-word timing to show.
+    !(hasWordSync.value || displayWords.value.filter((w) => w.trim()).length === 1) ||
+    opacity.value <= 0 ||
     isClosingSilence.value ||
     isLeadingSilence.value ||
     !props.line.text.trim()
   ) {
-    durationBars.value = [];
+    underscores.value = [];
     return;
   }
 
   const hostRect = host.getBoundingClientRect();
   const wordCount = displayWords.value.length;
   const scale = heightStore.height / 1080;
-  const stroke = Math.max(1.75, scale * 2.2);
-  const rimStroke = stroke * 1.45;
-  const gap = Math.max(2, scale * 4);
-  const firstWord = wordRefs.value.find((el): el is HTMLElement => !!el);
-  const width = firstWord ? Math.round(letterWidthOf(firstWord)) : 12;
-  const bars: DurationBar[] = [];
+  const stroke = Math.max(1.5, scale * 2);
+  const list: WordUnderscore[] = [];
+  const rects = wordRefs.value.map((el) => el?.getBoundingClientRect() ?? null);
 
   wordRefs.value.forEach((el, index) => {
-    if (!el) return;
+    const rect = rects[index];
+    if (!el || !rect) return;
     const startMs = wordStartMs(index);
     const endMs = Math.max(startMs + 40, wordEndMs(index, wordCount));
-    if (current >= endMs) return;
-
     const duration = endMs - startMs;
-    const progress = current <= startMs ? 0 : (current - startMs) / duration;
-    const rect = el.getBoundingClientRect();
+    // Every word has one: empty before it's sung, filling while, full after.
+    const progress = Math.min(1, Math.max(0, (current - startMs) / duration));
+    // rect includes the word's duck, so its underscore dips together with it.
     const cs = getComputedStyle(el);
     const fontSize = parseFloat(cs.fontSize) || 16;
-    const windowH = Math.round(barHeightForDuration(duration));
-    const rimH = Math.round(Math.max(rimStroke * 2 + stroke, width * 0.36));
-    const cover = Math.round(rimH * 0.62);
-    const pipeH = windowH + rimH - cover;
-    const outline = heightStore.height * 0.005 + fontSize * 0.22;
-    // rect includes the word's duck, so its pipe dips together with it.
-    const baseY = rect.top - hostRect.top - gap - outline;
-    const x =
-      cs.direction === 'rtl'
-        ? rect.right - hostRect.left - width
-        : rect.left - hostRect.left;
-    const rimOpacity = progress <= 0.72 ? 1 : Math.max(0, 1 - (progress - 0.72) / 0.28);
+    const rtl = cs.direction === 'rtl';
 
-    bars.push({
+    // Room runs to the next word on the same row; the last word of a row
+    // (the line's final word included) can run on to the line's edge.
+    const next = rects[index + 1];
+    const sameRow = !!next && Math.abs(next.top - rect.top) < fontSize * 0.5;
+    const gap = fontSize * UNDERSCORE_GAP_EM;
+    const room = sameRow
+      ? (rtl ? rect.right - next.right : next.left - rect.left) - gap
+      : (rtl ? rect.right - hostRect.left : hostRect.right - rect.left);
+    const {width, height} = underscoreSize(fontSize, duration, room);
+    // Starts where the word starts, like a timeline.
+    const start = rtl ? rect.right - hostRect.left - width : rect.left - hostRect.left;
+    const left = Math.min(Math.max(0, start), Math.max(0, hostRect.width - width));
+
+    list.push({
       index,
-      x: Math.round(x),
-      top: Math.round(baseY - pipeH),
-      width,
-      windowH,
-      pipeH,
-      rimH,
-      rimExtra: Math.round(Math.max(width * 0.46, stroke * 3)),
+      active: current >= startMs && current < endMs,
+      x: Math.round(left),
+      top: Math.round(rect.bottom - hostRect.top - fontSize * 0.12),
+      width: Math.round(width),
+      height: Math.max(1, Math.round(height)),
       stroke,
-      rimStroke,
       progress,
-      rimOpacity,
+      rtl,
     });
   });
 
-  durationBars.value = bars;
+  underscores.value = list;
 }
 
 const smallKanji = route.query.smallKanji ?? false
@@ -311,27 +333,35 @@ async function finishLineLayout() {
   lockWraps()
   await nextTick()
   lineLaidOut.value = true
-  updateDurationBars(props.current)
+  // A line that mounts with `current` already set (debugTime) gets no watch
+  // call after its words exist, so style them here too.
+  popWords(props.current)
+  await nextTick()
+  updateUnderscores(props.current)
+}
+
+function popWords(current: number) {
+  wordRefs.value.forEach((el, index) => {
+    romanizedStore.extraPlus()
+    popWord(el, index, current, small.value)
+    romanizedStore.extraReady()
+  });
+
+  romanjiRefs.value.forEach((el, index) => {
+    romanizedStore.extraPlus()
+    popWord(el, index, current)
+    romanizedStore.extraReady()
+  });
 }
 
 watch(
   () => props.current,
   async (current) => {
     romanizedStore.extraPlus()
-    wordRefs.value.forEach((el, index) => {
-      romanizedStore.extraPlus()
-      popWord(el, index, current, small.value)
-      romanizedStore.extraReady()
-    });
-
-    romanjiRefs.value.forEach((el, index) => {
-      romanizedStore.extraPlus()
-      popWord(el, index, current)
-      romanizedStore.extraReady()
-    });
+    popWords(current)
     if (lineLaidOut.value) {
       await nextTick()
-      updateDurationBars(current)
+      updateUnderscores(current)
     }
     romanizedStore.extraReady()
   },
@@ -692,35 +722,30 @@ const progressStyle = computed(() => ({
 
           <div class="lyric-line-host" ref="lineHost">
             <div
-              v-if="durationBars.length"
-              class="lyric-pipe-layer"
+              v-if="underscores.length"
+              class="lyric-underscore-layer"
               aria-hidden="true"
             >
               <div
-                v-for="bar in durationBars"
-                :key="bar.index"
-                class="lyric-pipe"
+                v-for="u in underscores"
+                :key="u.index"
+                class="lyric-underscore"
                 :style="{
-                  left: bar.x + 'px',
-                  top: bar.top + 'px',
-                  width: bar.width + 'px',
-                  height: bar.pipeH + 'px',
-                  '--pipe-color': progressColor,
-                  '--pipe-stroke': bar.stroke + 'px',
-                  '--pipe-rim-h': bar.rimH + 'px',
-                  '--pipe-rim-extra': bar.rimExtra + 'px',
-                  '--pipe-rim-stroke': bar.rimStroke + 'px',
+                  left: u.x + 'px',
+                  top: u.top + 'px',
+                  width: u.width + 'px',
+                  height: u.height + 'px',
+                  borderRadius: Math.min(u.height / 2, 6) + 'px',
+                  zIndex: u.active ? 2 : 1,
+                  '--underscore-color': progressColor,
+                  '--underscore-track': progressTrackColor,
+                  '--underscore-stroke': u.stroke + 'px',
                 }"
               >
-                <div class="lyric-pipe-window" :style="{ height: bar.windowH + 'px' }">
-                  <div
-                    class="lyric-pipe-bar"
-                    :style="{ transform: `translateY(${bar.progress * 100}%)` }"
-                  />
-                </div>
                 <div
-                  class="lyric-pipe-rim"
-                  :style="{ opacity: bar.rimOpacity }"
+                  class="lyric-underscore-fill"
+                  :class="{ rtl: u.rtl }"
+                  :style="{ width: u.progress * 100 + '%' }"
                 />
               </div>
             </div>
@@ -839,17 +864,20 @@ const progressStyle = computed(() => ({
   overflow: visible;
 }
 
+/* Current line's underscores may paint over the next line's top. */
 .lyric-line-current {
-  position: relative;
-  z-index: 1;
-}
-
-.lyric-line-previous {
   position: relative;
   z-index: 2;
 }
 
-.lyric-pipe-layer {
+.lyric-line-previous {
+  position: relative;
+  z-index: 1;
+}
+
+/* Underscore under each word, filled with the progress color as the word is
+   sung. Above the text so the words' black outline can't hide it. */
+.lyric-underscore-layer {
   position: absolute;
   left: 0;
   top: 0;
@@ -857,46 +885,30 @@ const progressStyle = computed(() => ({
   height: 0;
   overflow: visible;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
   text-shadow: none;
 }
 
-.lyric-pipe {
+.lyric-underscore {
   position: absolute;
-  pointer-events: none;
-  text-shadow: none;
-}
-
-.lyric-pipe-window {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
   overflow: hidden;
+  pointer-events: none;
+  background: var(--underscore-track);
+  /* Outline outside the bar so thin underscores keep their fill visible. */
+  box-shadow: 0 0 0 var(--underscore-stroke) #000;
 }
 
-.lyric-pipe-bar {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  background: var(--pipe-color);
-  border: var(--pipe-stroke) solid #000;
-  border-bottom: 0;
-  border-radius: 2px 2px 0 0;
-}
-
-.lyric-pipe-rim {
+.lyric-underscore-fill {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  z-index: 1;
-  width: calc(100% + var(--pipe-rim-extra));
-  height: var(--pipe-rim-h);
-  box-sizing: border-box;
-  background: #9a9a9a;
-  border: var(--pipe-rim-stroke) solid #000;
-  border-radius: 2px;
-  transform: translateX(-50%);
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--underscore-color);
+}
+
+.lyric-underscore-fill.rtl {
+  left: auto;
+  right: 0;
 }
 
 .lyric-line-break {
