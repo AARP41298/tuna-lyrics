@@ -327,6 +327,47 @@ async function startPreview() {
   previewFrame = requestAnimationFrame(step)
 }
 
+/**
+ * ?debugBg cycles the page background (or ?debugBg=<css color> holds one) to
+ * check edges that the transparent render would otherwise hide on white.
+ */
+const DEBUG_BG_STYLE_ID = 'debug-bg-cycle'
+const DEBUG_BG_CSS = `
+@keyframes debug-bg-cycle {
+  0%   { background-color: #000; }
+  15%  { background-color: #fff; }
+  30%  { background-color: hsl(0, 75%, 50%); }
+  45%  { background-color: hsl(60, 90%, 50%); }
+  60%  { background-color: hsl(140, 70%, 40%); }
+  75%  { background-color: hsl(220, 80%, 50%); }
+  90%  { background-color: #808080; }
+  100% { background-color: #000; }
+}
+html.debug-bg-cycle, html.debug-bg-cycle body {
+  animation: debug-bg-cycle 16s linear infinite;
+}`
+
+watch(
+  () => route.query.debugBg,
+  () => {
+    const on = 'debugBg' in route.query
+    const color = on ? firstQuery('debugBg') : ''
+    // No color: cycle through black, white, colors and gray so edges that
+    // only show against some backgrounds come up.
+    const cycle = on && !color
+    if (cycle && !document.getElementById(DEBUG_BG_STYLE_ID)) {
+      const style = document.createElement('style')
+      style.id = DEBUG_BG_STYLE_ID
+      style.textContent = DEBUG_BG_CSS
+      document.head.appendChild(style)
+    }
+    document.documentElement.classList.toggle('debug-bg-cycle', cycle)
+    document.documentElement.style.background = color
+    document.body.style.background = color
+  },
+  {immediate: true},
+)
+
 onMounted(startPreview)
 onBeforeUnmount(stopPreview)
 watch(() => route.query.debugPreview, startPreview)
