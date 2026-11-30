@@ -178,11 +178,9 @@ async function fetch_data() {
       });
   }
 
-  const debugTime = Array.isArray(route.query.debugTime)
-    ? route.query.debugTime[0] ?? ''
-    : route.query.debugTime ?? ''
-  if (debugTime) {
-    currentTime.value = parseInt(debugTime.toString()) * 1000
+  const debugMs = debugTimeMs()
+  if (debugMs !== null) {
+    currentTime.value = debugMs
   }
 
   if (searchResult.value) {
@@ -256,13 +254,86 @@ const rFrame = ref(0)
 
 const emits = defineEmits(['update-time'])
 
+function firstQuery(name: string): string {
+  const value = route.query[name]
+  return (Array.isArray(value) ? value[0] : value) ?? ''
+}
+
+/** ?debugTime= in seconds (decimals allowed), or null when absent/invalid. */
+function debugTimeMs(): number | null {
+  const seconds = Number.parseFloat(firstQuery('debugTime'))
+  return Number.isFinite(seconds) ? Math.round(seconds * 1000) : null
+}
+
 onMounted(async ()=>{
-  const seek = Array.isArray(route.query.seek)
-    ? route.query.seek[0] ?? null
-    : route.query.seek ?? null
+  const seek = firstQuery('seek')
   if (seek) {
     await seekToFrame(Number.parseInt(seek))
+  } else if (!('debugPreview' in route.query)) {
+    await applyDebugTime()
   }
+})
+
+// Hash routing: editing ?debugTime= or ?seek= in the address bar and pressing
+// Enter updates the query without reloading, so follow it live.
+watch(() => route.query.debugTime, applyDebugTime)
+
+async function applyDebugTime() {
+  const ms = debugTimeMs()
+  if (ms === null) return
+  // A running preview without its own start follows the new debugTime.
+  if ('debugPreview' in route.query && !firstQuery('debugPreview')) {
+    await startPreview()
+    return
+  }
+  await fetch_data()
+  currentTime.value = ms
+  emits('update-time', currentTime.value)
+  await nextTick(updateLineHeights)
+}
+
+/**
+ * ?debugPreview plays the lyrics in real time in the browser. An optional
+ * value (seconds, decimals allowed) sets where it starts; without one it
+ * starts at ?debugTime, or at 0. It stops at the song's end.
+ */
+let previewFrame = 0
+let previewRun = 0
+
+function stopPreview() {
+  cancelAnimationFrame(previewFrame)
+  previewFrame = 0
+  previewRun++
+}
+
+async function startPreview() {
+  stopPreview()
+  if (!('debugPreview' in route.query)) return
+  const run = previewRun
+  await fetch_data()
+  if (run !== previewRun) return
+
+  const startSec = Number.parseFloat(firstQuery('debugPreview'))
+  const startMs = Number.isFinite(startSec) ? startSec * 1000 : (debugTimeMs() ?? 0)
+  const songSec = searchResult.value?.duration || durationMs.value / 1000
+  const endMs = songSec > 0 ? songSec * 1000 : Infinity
+  const startedAt = performance.now()
+
+  const step = (now: number) => {
+    currentTime.value = Math.min(endMs, startMs + (now - startedAt))
+    emits('update-time', currentTime.value)
+    previewFrame = currentTime.value < endMs ? requestAnimationFrame(step) : 0
+  }
+  previewFrame = requestAnimationFrame(step)
+}
+
+onMounted(startPreview)
+onBeforeUnmount(stopPreview)
+watch(() => route.query.debugPreview, startPreview)
+
+watch(() => route.query.seek, async () => {
+  const seek = Number.parseInt(firstQuery('seek'))
+  if (Number.isFinite(seek)) await seekToFrame(seek)
 })
 
 async function seekToFrame(frame: number) {
