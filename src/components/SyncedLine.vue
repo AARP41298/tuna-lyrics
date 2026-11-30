@@ -989,7 +989,7 @@ const progressStyle = computed(() => ({
 }
 
 
-@mixin math-text-outline($offset, $color, $num-steps: 16) {
+@mixin math-text-outline($offset, $color, $num-steps: 16, $drop-shadow: true) {
   $shadows: ();
   @for $i from 0 to $num-steps {
     //$angle: $i * 360deg / $num-steps;
@@ -998,7 +998,9 @@ const progressStyle = computed(() => ({
     $y: calc(#{math.sin($angle)} * #{$offset});
     $shadows: list.append($shadows, #{$x} #{$y} 0 #{$color}, $separator: comma);
   }
-  $shadows: append($shadows, 1.75vh 1.75vh 1.75vh black, comma);
+  @if $drop-shadow {
+    $shadows: append($shadows, 1.75vh 1.75vh 1.75vh black, comma);
+  }
 
   text-shadow: $shadows;
 }
@@ -1021,9 +1023,10 @@ const progressStyle = computed(() => ({
 .texto-bordecito {
   color: white;
 
-  @include math-text-outline($offset: calc(.05vh),
+  @include math-text-outline($offset: calc(.25vh),
   $color: black,
-  $num-steps: 32);
+  $num-steps: 32,
+  $drop-shadow: false);
 }
 
 .texto-pokemon {
