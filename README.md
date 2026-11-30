@@ -30,12 +30,27 @@ Ported to be used with https://github.com/dtinth/html5-animation-video-renderer
 | smallKanji  | Makes kanji smaller                                                       | false   | ![image](https://github.com/user-attachments/assets/9d054791-6488-4e2f-8666-8f93ce7fc800) | smallKanji=true <br> ![image](https://github.com/user-attachments/assets/865eaf0b-91b8-41a5-ade4-e4cb2590758c) |
 | lrclibid    | Force to show the lyrics of the provided ID                               |         |                                                                                           | lrclibid=4799266                                                                                               |
 | json        | Force to show the lyrics of the provided JSON. <br> Place in `public/lrc` |         |                                                                                           | json=cuando_te_vas                                                                                             |
+| lrc         | Force to show the lyrics of the provided LRC file. <br> Place in `public/lrc` |     |                                                                                           | lrc=Maracas                                                                                                    |
+| yaml        | Force to show the lyrics of the provided Lyricsfile (LRCGET's YAML, with word timing). <br> Place in `public/yaml`; `.yaml` is optional |  |                                               | yaml=Degs - Healing                                                                                            |
 | fps         | Framerate target of the generated video                                   | 24      |                                                                                           | fps=60                                                                                                         |
 | height      | Height target of the generated video                                      | 1080    |                                                                                           | height=1440                                                                                                    |
 | width       | Width target of the generated video                                       | 1920    |                                                                                           | width=2160                                                                                                     |
+| koreanRomanizer | Korean romanization: `laotouzi` ([McCune-Reischauer with sound changes](https://github.com/AARP41298/laotouzi2), as sung) or `es-hangul` (Revised Romanization) | laotouzi | <img src="docs/screenshots/ko-laotouzi.png" width="400" alt="laotouzi: sigani chinado naega sŏllel su itke"> | koreanRomanizer=es-hangul <br> <img src="docs/screenshots/ko-es-hangul.png" width="400" alt="es-hangul: siganni jinado naega seollel su itge"> |
+| seek        | In browser: Load the lyrics at this frame (at `fps`), like the renderer does |  |                                                                                         | seek=480                                                                                                       |
 | debugTime   | In browser: Visualize the desired timestamp of the lyrics (seconds). Edit it and press Enter to jump, no reload needed. |         |                                                                                           | debugTime=12.75                                                                                                |
-| debugBg     | In browser: Background that cycles through black, white, colors and gray (or a fixed CSS color) to check edges the transparent render hides on white. |         |                                                                                           | debugBg <br> debugBg=%23336                                                                                    |
 | debugPreview | In browser: Play the lyrics in real time. Optional start in seconds; without one it starts at `debugTime` or 0. |         |                                                                                           | debugPreview <br> debugPreview=60                                                                              |
+| debugBg     | In browser: Background that cycles through black, white, colors and gray (or a fixed CSS color) to check edges the transparent render hides on white. |         |                                                                                           | debugBg <br> debugBg=%23336                                                                                    |
+
+Parameters go after `#/?` and are joined with `&`, e.g. `http://localhost:9000/#/?yaml=Degs - Healing&debugPreview=19&debugBg`.
+
+### Word-synced lyrics
+With word timing (Lyricsfile `yaml`), every word gets an underscore that fills with the line's progress color as it's sung.
+Its length follows how long the word is sung, so quick words get short bars and held notes long ones;
+a short word holding a long note gets a thicker bar when there's no room for a longer one.
+A one-word line without word timing gets one too, timed by the line.
+
+<img src="docs/screenshots/underscore.png" alt="Word-synced line with duration underscores; the held 'do' fills a long bar">
+
 
 ## How to use?
 Follow the instructions of [html5-animation-video-renderer](https://github.com/AARP41298/html5-animation-video-renderer/tree/cgptfix)
