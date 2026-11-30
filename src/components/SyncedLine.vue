@@ -248,13 +248,32 @@ function underscoreSize(
   return {width, height: Math.max(2 * scale, height)};
 }
 
+/**
+ * A one-word line without word timestamps is still exact: the word spans the
+ * whole line. Longer untimed lines have no per-word timing to show.
+ */
+const showsUnderscores = computed(
+  () =>
+    !isClosingSilence.value &&
+    !isLeadingSilence.value &&
+    !!props.line.text.trim() &&
+    (hasWordSync.value || displayWords.value.filter((w) => w.trim()).length === 1),
+);
+
+/**
+ * Room below the words for their underscores, so a ducked word's bar clears
+ * the next line (and its countdown). Constant per line, not per frame, so
+ * line heights stay stable.
+ */
+const underscorePadCss = computed(() =>
+  showsUnderscores.value ? `${DUCK_VH + maxFont * 0.3}vh` : '0',
+);
+
 function updateUnderscores(current: number) {
   const host = lineHost.value;
   if (
     !host ||
-    // A one-word line without word timestamps is still exact: the word spans
-    // the whole line. Longer untimed lines have no per-word timing to show.
-    !(hasWordSync.value || displayWords.value.filter((w) => w.trim()).length === 1) ||
+    !showsUnderscores.value ||
     opacity.value <= 0 ||
     isClosingSilence.value ||
     isLeadingSilence.value ||
@@ -267,7 +286,8 @@ function updateUnderscores(current: number) {
   const hostRect = host.getBoundingClientRect();
   const wordCount = displayWords.value.length;
   const scale = heightStore.height / 1080;
-  const stroke = Math.max(1.5, scale * 2);
+  // Whole pixels keep the outline edges crisp.
+  const stroke = Math.max(2, Math.round(scale * 2));
   const list: WordUnderscore[] = [];
   const rects = wordRefs.value.map((el) => el?.getBoundingClientRect() ?? null);
 
@@ -301,7 +321,8 @@ function updateUnderscores(current: number) {
       index,
       active: current >= startMs && current < endMs,
       x: Math.round(left),
-      top: Math.round(rect.bottom - hostRect.top - fontSize * 0.12),
+      // Below the descenders of g, y, p so they don't overlap the bar.
+      top: Math.round(rect.bottom - hostRect.top + fontSize * 0.06),
       width: Math.round(width),
       height: Math.max(1, Math.round(height)),
       stroke,
@@ -731,23 +752,16 @@ const progressStyle = computed(() => ({
                 :key="u.index"
                 class="lyric-underscore"
                 :style="{
-                  left: u.x + 'px',
-                  top: u.top + 'px',
+                  left: u.x - u.stroke + 'px',
+                  top: u.top - u.stroke + 'px',
                   width: u.width + 'px',
                   height: u.height + 'px',
-                  borderRadius: Math.min(u.height / 2, 6) + 'px',
+                  borderWidth: u.stroke + 'px',
+                  borderRadius: Math.min(u.height / 2, 6) + u.stroke + 'px',
                   zIndex: u.active ? 2 : 1,
-                  '--underscore-color': progressColor,
-                  '--underscore-track': progressTrackColor,
-                  '--underscore-stroke': u.stroke + 'px',
+                  background: `linear-gradient(to ${u.rtl ? 'left' : 'right'}, ${progressColor} ${u.progress * 100}%, ${progressTrackColor} ${u.progress * 100}%)`,
                 }"
-              >
-                <div
-                  class="lyric-underscore-fill"
-                  :class="{ rtl: u.rtl }"
-                  :style="{ width: u.progress * 100 + '%' }"
-                />
-              </div>
+              />
             </div>
           <div ref="kanjiRow" class="row justify-center items-center">
             <!--              color="teal"-->
@@ -839,8 +853,12 @@ const progressStyle = computed(() => ({
   color: var(--progress-color, #2c00cc);
 }
 
+/* The track is a full ring under the progress arc. At the same width, the
+   arc's antialiased edges let the light track show as a thin ring around it,
+   so keep the track a bit narrower (the arc's width is 11.1 at thickness 0.2). */
 :deep(.emoji-progress .q-circular-progress__track) {
   stroke: var(--progress-track-color, #e0e0e0);
+  stroke-width: 9px;
 }
 
 .lyric-split-line {
@@ -862,6 +880,7 @@ const progressStyle = computed(() => ({
   position: relative;
   width: 100%;
   overflow: visible;
+  padding-bottom: v-bind(underscorePadCss);
 }
 
 /* Current line's underscores may paint over the next line's top. */
@@ -889,26 +908,17 @@ const progressStyle = computed(() => ({
   text-shadow: none;
 }
 
+/* One element paints outline, fill and track: the border sits outside the
+   bar (content-box) and the fill is a hard-stop gradient under it. Separate
+   layers (a box-shadow outline, a clipped fill over a light track) leave
+   antialiased seams where the background or the track shows through as a
+   thin light fringe that flickers while the words move. */
 .lyric-underscore {
   position: absolute;
-  overflow: hidden;
+  box-sizing: content-box;
   pointer-events: none;
-  background: var(--underscore-track);
-  /* Outline outside the bar so thin underscores keep their fill visible. */
-  box-shadow: 0 0 0 var(--underscore-stroke) #000;
-}
-
-.lyric-underscore-fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: var(--underscore-color);
-}
-
-.lyric-underscore-fill.rtl {
-  left: auto;
-  right: 0;
+  border-style: solid;
+  border-color: #000;
 }
 
 .lyric-line-break {
