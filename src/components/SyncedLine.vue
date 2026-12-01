@@ -248,25 +248,46 @@ function underscoreSize(
   return {width, height: Math.max(2 * scale, height)};
 }
 
-/**
- * A one-word line without word timestamps is still exact: the word spans the
- * whole line. Longer untimed lines have no per-word timing to show.
- */
+/** Only lines with word timestamps; untimed lines have no per-word timing. */
 const showsUnderscores = computed(
   () =>
     !isClosingSilence.value &&
     !isLeadingSilence.value &&
     !!props.line.text.trim() &&
-    (hasWordSync.value || displayWords.value.filter((w) => w.trim()).length === 1),
+    hasWordSync.value,
 );
 
+const romanjiWords = computed(() => romanization.value.split(' '));
+
 /**
- * Room below the words for their underscores, so a ducked word's bar clears
- * the next line (and its countdown). Constant per line, not per frame, so
- * line heights stay stable.
+ * Underscores go under the big row: the romanization when ?smallKanji shrinks
+ * the original. Its words have to line up one to one with the timed words,
+ * otherwise they stay under the original.
  */
-const underscorePadCss = computed(() =>
+const underscoresOnRomanji = computed(
+  () =>
+    small.value === 'small' &&
+    showRomanji.value &&
+    romanjiWords.value.length === displayWords.value.length,
+);
+
+function underscoreWordEls(): (HTMLElement | null)[] {
+  return underscoresOnRomanji.value ? romanjiRefs.value : wordRefs.value;
+}
+
+/**
+ * Room below the underscored row, so a ducked word's bar clears the next row
+ * or line (and its countdown). Constant per line, not per frame, so line
+ * heights stay stable.
+ */
+const underscorePad = computed(() =>
   showsUnderscores.value ? `${DUCK_VH + maxFont * 0.3}vh` : '0',
+);
+const kanjiRowPad = computed(() =>
+  underscoresOnRomanji.value ? undefined : {paddingBottom: underscorePad.value},
+);
+const romanjiRowPad = computed(() =>
+  underscoresOnRomanji.value ? {paddingBottom: underscorePad.value} : undefined,
 );
 
 function updateUnderscores(current: number) {
@@ -289,9 +310,10 @@ function updateUnderscores(current: number) {
   // Whole pixels keep the outline edges crisp.
   const stroke = Math.max(2, Math.round(scale * 2));
   const list: WordUnderscore[] = [];
-  const rects = wordRefs.value.map((el) => el?.getBoundingClientRect() ?? null);
+  const els = underscoreWordEls().slice(0, wordCount);
+  const rects = els.map((el) => el?.getBoundingClientRect() ?? null);
 
-  wordRefs.value.forEach((el, index) => {
+  els.forEach((el, index) => {
     const rect = rects[index];
     if (!el || !rect) return;
     const startMs = wordStartMs(index);
@@ -620,7 +642,9 @@ onMounted(async () => {
     if (lineLaidOut.value) updateUnderscores(props.current)
   })
   if (kanjiRow.value) wordResizeObserver.observe(kanjiRow.value)
+  if (romanjiRow.value) wordResizeObserver.observe(romanjiRow.value)
   wordRefs.value.forEach((el) => el && wordResizeObserver?.observe(el))
+  romanjiRefs.value.forEach((el) => el && wordResizeObserver?.observe(el))
 })
 
 onBeforeUnmount(() => wordResizeObserver?.disconnect())
@@ -774,7 +798,7 @@ const progressStyle = computed(() => ({
                 }"
               />
             </div>
-          <div ref="kanjiRow" class="row justify-center items-center">
+          <div ref="kanjiRow" class="row justify-center items-center" :style="kanjiRowPad">
             <!--              color="teal"-->
             <q-circular-progress
               v-if="!showRomanji && !isClosingSilence"
@@ -810,11 +834,11 @@ const progressStyle = computed(() => ({
               alt="🇲🇽"
             >
           </div>
-          </div>
 
           <!--        TODO: config()?.romanization-->
           <div class="romaji row justify-center texto-con-borde-grueso"
                ref="romanjiRow"
+               :style="romanjiRowPad"
                v-if="showRomanji">
             <q-circular-progress
               v-if="!isClosingSilence"
@@ -830,7 +854,7 @@ const progressStyle = computed(() => ({
             >
               {{ cuenta3 }}
             </q-circular-progress>
-            <template v-for="(word, index) in romanization.split(' ')" :key="'r-'+index">
+            <template v-for="(word, index) in romanjiWords" :key="'r-'+index">
               <div
                 v-if="romanjiBreakBefore.includes(index)"
                 class="lyric-line-break"
@@ -844,6 +868,7 @@ const progressStyle = computed(() => ({
               <!--                      </yt-formatted-string>-->
               </span>
             </template>
+          </div>
           </div>
 
         </div>
@@ -901,7 +926,6 @@ const progressStyle = computed(() => ({
   position: relative;
   width: 100%;
   overflow: visible;
-  padding-bottom: v-bind(underscorePadCss);
 }
 
 /* Current line's underscores may paint over the next line's top. */
