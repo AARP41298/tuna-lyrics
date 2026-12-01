@@ -862,6 +862,16 @@ const progressStyle = computed(() => ({
 @use "sass:math";
 @use 'sass:list';
 
+/* A sung word glows (white drop-shadow) and the word paints after the
+   countdown, so its halo would wash over the ring and digit. Lift the
+   countdown above the words and wrap it in a soft black shadow that keeps
+   the halo off it. */
+.emoji-progress {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 .6vh rgba(0, 0, 0, .9));
+}
+
 :deep(.emoji-progress .q-circular-progress__circle) {
   color: var(--progress-color, #2c00cc);
 }
@@ -932,6 +942,8 @@ const progressStyle = computed(() => ({
   pointer-events: none;
   border-style: solid;
   border-color: #000;
+  /* Keeps the sung word's white glow from haloing the bar. */
+  box-shadow: 0 0 .6vh .25vh rgba(0, 0, 0, .9);
 }
 
 .lyric-line-break {
