@@ -517,9 +517,9 @@ function paneAnim(indices: number[]): {from: number; to: number; p: number} {
   if (local > 0) {
     const currentLine = checkLines[indices[local] ?? -1]
     if (currentLine) {
-      const incomingEnd = currentLine.timeInMs + 200
+      const incomingEnd = currentLine.timeInMs + SCROLL_TAIL_MS
       if (tNow < incomingEnd) {
-        const incomingStart = currentLine.timeInMs - 200
+        const incomingStart = currentLine.timeInMs - SCROLL_LEAD_MS
         const p =
           tNow <= incomingStart
             ? 0
@@ -533,8 +533,8 @@ function paneAnim(indices: number[]): {from: number; to: number; p: number} {
   const nextLine = nextIndex === undefined ? undefined : checkLines[nextIndex]
   if (!nextLine) return {from: local, to: local, p: 0}
 
-  const animStart = nextLine.timeInMs - 200
-  const animEnd = nextLine.timeInMs + 200
+  const animStart = nextLine.timeInMs - SCROLL_LEAD_MS
+  const animEnd = nextLine.timeInMs + SCROLL_TAIL_MS
   if (tNow <= animStart) return {from: local, to: local, p: 0}
   const p = tNow >= animEnd ? 1 : easeProgress(tNow, animStart, animEnd)
   return {from: local, to: local + 1, p}
@@ -598,11 +598,13 @@ function offsetForBlock(idx: number): number {
   return centerOffset - (sumPrev + blockFocusHeight(idx) / 2)
 }
 
+const SCROLL_LEAD_MS = 250
+const SCROLL_TAIL_MS = 250
+
+/** Sine ease-in-out: no corner at the midpoint, gentle start and stop. */
 function easeProgress(tNow: number, animStart: number, animEnd: number): number {
-  const progress = (tNow - animStart) / (animEnd - animStart)
-  return progress < 0.5
-    ? 2 * progress * progress
-    : -1 + (4 - 2 * progress) * progress
+  const progress = Math.min(1, Math.max(0, (tNow - animStart) / (animEnd - animStart)))
+  return (1 - Math.cos(Math.PI * progress)) / 2
 }
 
 function currentLocalIndex(indices: number[]): number {
@@ -629,23 +631,41 @@ function paneOffsetAnimated(blockIndex: number, side: 'left' | 'right'): number 
 
 const offsetY = computed(() => offsetForBlock(currentBlockIndex.value))
 
+/**
+ * Each scroll runs from SCROLL_LEAD_MS before a block starts to SCROLL_TAIL_MS
+ * after. The current block index flips halfway through, so the second half
+ * (scrolling into the block that just started) is added here too; without it
+ * the scroll jumped from halfway to the end in one frame.
+ */
 const offsetYAnimated = computed(() => {
   const idx = currentBlockIndex.value
   const checkLines = lines.value
   if (idx < 0 || !checkLines) return offsetY.value
 
-  const nextBlock = lyricBlocks.value[idx + 1]
-  if (!nextBlock) return offsetY.value
-
-  const nextStart = blockStartMs(nextBlock, checkLines)
-  const animStart = nextStart - 200
-  const animEnd = nextStart + 200
+  const blocks = lyricBlocks.value
   const tNow = currentTime.value
+  const here = offsetY.value
+  let offset = here
 
-  if (tNow <= animStart) return offsetY.value
-  if (tNow >= animEnd) return offsetForBlock(idx + 1)
+  const block = blocks[idx]
+  if (idx > 0 && block) {
+    const start = blockStartMs(block, checkLines)
+    if (tNow < start + SCROLL_TAIL_MS) {
+      const p = easeProgress(tNow, start - SCROLL_LEAD_MS, start + SCROLL_TAIL_MS)
+      offset += (offsetForBlock(idx - 1) - here) * (1 - p)
+    }
+  }
 
-  return offsetY.value + (offsetForBlock(idx + 1) - offsetY.value) * easeProgress(tNow, animStart, animEnd)
+  const nextBlock = blocks[idx + 1]
+  if (nextBlock) {
+    const nextStart = blockStartMs(nextBlock, checkLines)
+    if (tNow > nextStart - SCROLL_LEAD_MS) {
+      const p = easeProgress(tNow, nextStart - SCROLL_LEAD_MS, nextStart + SCROLL_TAIL_MS)
+      offset += (offsetForBlock(idx + 1) - here) * p
+    }
+  }
+
+  return offset
 })
 </script>
 
