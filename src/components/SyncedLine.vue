@@ -151,7 +151,7 @@ const setRomanjiRef = (el: unknown, index: number) => {
 const heightStore = useHeightStore();
 
 const baseFont = heightStore.baseFont;
-const maxFont = heightStore.maxFont;  // 1080->4 1440->5 2160->6
+const maxFont = heightStore.maxFont;  // vh, already fitted to the output size
 const maxFontCss = computed(() => `${heightStore.maxFont}vh`);
 
 

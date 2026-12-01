@@ -1,32 +1,47 @@
 import {defineStore} from 'pinia';
 
+// Lyric font sizes in vh, tuned at 16:9. vh already follows the output
+// height, so 1080, 1440 and 2160 get the same layout with no extra scaling.
 const s = 3.8;
 const b = 5.8;
 const m = 6.8;
 
+const REFERENCE_HEIGHT = 1080;
+const REFERENCE_ASPECT = 16 / 9;
+
+/**
+ * Narrower than 16:9 (4:3, 1:1, vertical): shrink so lines wrap like they do
+ * at 16:9. Wider (ultrawide): keep the height-based size, lines just get
+ * more room.
+ */
+function aspectFit(width: number, height: number): number {
+  if (!(width > 0) || !(height > 0)) return 1;
+  return Math.min(1, width / height / REFERENCE_ASPECT);
+}
+
 export const useHeightStore = defineStore('height', {
   state: () => ({
-    height: 1080,
+    height: REFERENCE_HEIGHT,
+    width: REFERENCE_HEIGHT * REFERENCE_ASPECT,
     smallFont: s,
     baseFont: b,
     maxFont: m,
   }),
 
   getters: {
+    /** Output height relative to 1080p, for sizes in px or rem. */
+    scale: (state) => state.height / REFERENCE_HEIGHT,
   },
 
   actions: {
-    setHeight(newHeight: number) {
+    setSize(newWidth: number, newHeight: number) {
       this.height = newHeight;
+      this.width = newWidth;
 
-      const smallProp = s / 1080;
-      const baseProp = b / 1080;
-      const maxProp = m / 1080;
-
-      this.smallFont = newHeight * smallProp;
-      this.baseFont = newHeight * baseProp;
-      this.maxFont = newHeight * maxProp;
+      const fit = aspectFit(newWidth, newHeight);
+      this.smallFont = s * fit;
+      this.baseFont = b * fit;
+      this.maxFont = m * fit;
     },
   },
 });
-

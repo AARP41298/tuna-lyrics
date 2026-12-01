@@ -27,14 +27,13 @@ onBeforeMount(() => {
     : route.query.height ?? '1080'
 
   height.value = parseInt(h)
-  heightStore.setHeight(height.value)
-
 
   const w = Array.isArray(route.query.width)
     ? route.query.width[0] ?? '1920'
     : route.query.width ?? '1920'
   width.value = parseInt(w)
 
+  heightStore.setSize(width.value, height.value)
 
 })
 

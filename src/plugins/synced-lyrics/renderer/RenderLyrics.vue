@@ -134,7 +134,8 @@ const opacity = computed(() => {
 
 const marcaFont = ref(2)
 const heightStore = useHeightStore();
-marcaFont.value = heightStore.baseFont
+// rem doesn't follow the output height on its own, so scale it here.
+marcaFont.value = heightStore.baseFont * heightStore.scale
 
 </script>
 
