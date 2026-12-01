@@ -62,7 +62,12 @@ const isClosingSilence = computed(
 
 const CLOSING_HOLD_MS = 4000;
 const CLOSING_FADE_MS = 1000;
-const PAST_FADE_MS = 2000;
+/** A finished line fades out over this long, or faster when the next line is shorter. */
+const PAST_FADE_MS = 1000;
+/** An upcoming line is fully visible this long before it becomes current… */
+const READY_LEAD_MS = 500;
+/** …after fading in from 0 over this long (starts 2s before the line). */
+const READY_RAMP_MS = 1500;
 
 const cuenta3 = computed(() => {
   const remaining = props.line.timeInMs - props.current
@@ -94,15 +99,19 @@ const prog3 = computed(() => {
 })
 
 
+/**
+ * Upcoming lines are hidden, then fade 0 → 1 linearly over READY_RAMP_MS,
+ * ending READY_LEAD_MS before the line starts so it can be read while the
+ * previous one is still being sung.
+ */
+function upcomingOpacity(): number {
+  const untilReady = props.line.timeInMs - READY_LEAD_MS - props.current;
+  return Math.min(1, Math.max(0, 1 - untilReady / READY_RAMP_MS));
+}
+
 const opacity = computed(() => {
   if (isClosingSilence.value) {
-    if (props.current < props.line.timeInMs) {
-      const abs = props.line.timeInMs - props.current;
-      const maxDiff = 5000;
-      const clamped = Math.min(abs, maxDiff);
-      const t = 1 - clamped / maxDiff;
-      return Math.max(Math.log1p(t * 9) / Math.log1p(9), 0);
-    }
+    if (props.current < props.line.timeInMs) return upcomingOpacity();
     const elapsed = props.current - props.line.timeInMs;
     if (elapsed <= CLOSING_HOLD_MS) return 1;
     if (elapsed >= CLOSING_HOLD_MS + CLOSING_FADE_MS) return 0;
@@ -124,16 +133,7 @@ const opacity = computed(() => {
     return 1 - elapsed / fadeMs;
   }
 
-  const abs = Math.abs(props.line.timeInMs - props.current);
-  const maxDiff = 5000;
-  const clamped = Math.min(abs, maxDiff);
-
-  const t = 1 - clamped / maxDiff;
-
-  const logNorm = Math.log1p(t * 9) / Math.log1p(9);
-
-  //todo: just debug, return to 0
-  return Math.max(logNorm, 0);
+  return upcomingOpacity();
 });
 
 const wordRefs = ref<(HTMLElement | null)[]>([])
@@ -393,7 +393,6 @@ const SUNG_FADE_MS = 330;
 const GLOW_FADE_MS = 330;
 const DUCK_MS = 450;
 const DUCK_VH = 1.2;
-const UNSUNG_OPACITY = 0.45;
 
 /** 0 → 1 → 0 dip: quick drop, slower settle back to the baseline. */
 function duckAmount(elapsed: number): number {
@@ -408,8 +407,8 @@ function duckAmount(elapsed: number): number {
 }
 
 /**
- * Words stay at full size; singing a word lights it up (YouTube Music "fancy"):
- * full opacity, a soft glow while the line is current, and a quick duck on
+ * Words stay at full size and opacity; singing a word lights it up (YouTube
+ * Music "fancy"): a soft glow while the line is current, and a quick duck on
  * word-synced lines. Everything derives from `current` so frame renders match.
  */
 function popWord(el: HTMLElement | null, index: number, current: number, small: string = '') {
@@ -423,13 +422,12 @@ function popWord(el: HTMLElement | null, index: number, current: number, small: 
   const elapsed = current - startTime;
   const hasStarted = lineFinished || elapsed >= 0;
 
-  let opacity = UNSUNG_OPACITY;
+  // Visibility is the line's fade alone; words don't dim on their own.
   let glow = 0;
   let duck = 0;
 
   if (hasStarted) {
     const fadeT = lineFinished ? 1 : Math.min(1, elapsed / SUNG_FADE_MS);
-    opacity = UNSUNG_OPACITY + (1 - UNSUNG_OPACITY) * fadeT;
 
     if (lineFinished) {
       const sinceEnd = current - (props.line.timeInMs + props.line.duration);
@@ -440,7 +438,7 @@ function popWord(el: HTMLElement | null, index: number, current: number, small: 
     }
   }
 
-  el.style.opacity = `${opacity}`;
+  el.style.opacity = '';
   el.style.filter = glow > 0
     ? `drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
     : '';
