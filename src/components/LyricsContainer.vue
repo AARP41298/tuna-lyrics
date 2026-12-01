@@ -118,8 +118,10 @@ async function fetch_data() {
     const plain = idData.plainLyrics;
 
     searchResult.value = {
-      title: idData.trackName,
-      artists: idData.artistName.split(/[&,]/g),
+      // lrclib uses trackName; hand-made JSON files often use title. The
+      // renderer names the video after it, so fall back to the file name
+      title: idData.trackName || idData.title || jsonName || lrcName,
+      artists: (idData.artistName ?? '').split(/[&,]/g),
       lines: raw
         ? applyEmojiProgressColors(
           LRC.parse(raw).lines.map((l) => ({
