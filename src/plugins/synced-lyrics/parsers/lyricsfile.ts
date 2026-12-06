@@ -35,6 +35,8 @@ export type LyricsfileMetadata = {
   offset_ms?: number | undefined;
   language?: string | undefined;
   instrumental?: boolean | undefined;
+  /** Non-standard: emoji → image URL, rendered in place of the emoji glyph */
+  emoji_images?: Record<string, string> | undefined;
 };
 
 export type LyricsfileDocument = {
@@ -173,7 +175,20 @@ function parseMetadata(value: unknown): LyricsfileMetadata {
     offset_ms: optionalInteger(value.offset_ms, 'metadata.offset_ms'),
     language: optionalString(value.language, 'metadata.language'),
     instrumental: optionalBoolean(value.instrumental, 'metadata.instrumental'),
+    emoji_images: parseEmojiImages(value.emoji_images),
   };
+}
+
+function parseEmojiImages(value: unknown): Record<string, string> | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!isPlainObject(value)) {
+    throw new LyricsfileError('metadata.emoji_images must be a mapping');
+  }
+  const out: Record<string, string> = {};
+  for (const [emoji, url] of Object.entries(value)) {
+    out[emoji] = requireString(url, `metadata.emoji_images.${emoji}`);
+  }
+  return out;
 }
 
 function parseRoot(value: unknown): LyricsfileDocument {
@@ -368,6 +383,10 @@ export const Lyricsfile = {
 
     if (parsed.plain !== undefined) {
       result.lyrics = parsed.plain;
+    }
+
+    if (parsed.metadata.emoji_images) {
+      result.emojiImages = parsed.metadata.emoji_images;
     }
 
     const duration = resolveDurationSeconds(parsed);

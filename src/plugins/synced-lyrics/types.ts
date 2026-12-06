@@ -32,6 +32,8 @@ export type LineLyrics = {
   progressColor?: string;
   /** Circular-progress track color (optional contrast override) */
   progressTrackColor?: string;
+  /** 2+ colors for lines that start with several voice emojis (animated gradient) */
+  progressColors?: string[] | undefined;
 };
 
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';
@@ -44,6 +46,9 @@ export interface LyricResult {
   lines?: LineLyrics[] | undefined;
 
   duration?: number;
+
+  /** Per-song emoji → image URL overrides (e.g. a specific vendor's emoji art) */
+  emojiImages?: Record<string, string>;
 }
 
 // prettier-ignore

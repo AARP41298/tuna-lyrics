@@ -50,6 +50,7 @@ export const EMOJI_PROGRESS_COLORS: Record<string, EmojiProgressColor> = {
   '👨‍🎤': {color: '#009af2'},
   '🧑🏻‍🎤': {color: '#fd711e'},
   '🌹': {color: '#ff442c'},
+  '🎸': {color: '#f7a21b'},
 };
 
 function stripVariationSelectors(text: string): string {
@@ -148,10 +149,41 @@ export function findLineVoiceEmojis(text: string): string[] {
   return unique;
 }
 
+/**
+ * Known-color emojis at the very start of the text, in order (e.g. "🌹🎙️Cú-ra-me").
+ * A leading "(" and whitespace are skipped so "(🌹Ay…)" yields ["🌹"].
+ */
+export function findLeadingProgressEmojis(text: string): string[] {
+  let rest = stripVariationSelectors(text).replace(/^[\s(]+/, '');
+  const found: string[] = [];
+  let matched = true;
+  while (matched && rest) {
+    matched = false;
+    for (const key of NORMALIZED_EMOJI_KEYS) {
+      if (rest.startsWith(key)) {
+        if (!found.includes(key)) found.push(key);
+        rest = rest.slice(key.length).replace(/^\s+/, '');
+        matched = true;
+        break;
+      }
+    }
+  }
+  return found;
+}
+
 export type ProgressColorState = {
   progressColor: string;
   progressTrackColor: string;
+  /** Two or more colors when the line starts with several voice emojis (animated gradient). */
+  progressColors?: string[] | undefined;
 };
+
+function gradientColors(emojis: string[]): string[] | undefined {
+  const colors = emojis
+    .map((emoji) => NORMALIZED_EMOJI_COLORS[emoji]?.color)
+    .filter((color): color is string => !!color);
+  return colors.length >= 2 ? colors : undefined;
+}
 
 function colorFromEmoji(emoji: string | null): ProgressColorState | null {
   if (!emoji) return null;
@@ -183,8 +215,11 @@ function findUpcomingProgressEmoji<T extends {text: string}>(
  * Empty lines (♪ / line zero) preview the next non-empty line's emoji
  * color when present; otherwise they keep the carried color.
  *
- * Annotation-only lines like "(Big big big big)" use black and do not
- * change the carried section color.
+ * Annotation-only lines like "(Big big big big)" use black (or the color of
+ * an emoji right after the "(") and do not change the carried section color.
+ *
+ * Lines starting with 2+ known emojis (e.g. "🌹🎸…") also get progressColors
+ * for an animated multi-color underline.
  */
 export function applyEmojiProgressColors<T extends {text: string}>(
   lines: T[],
@@ -205,10 +240,16 @@ export function applyEmojiProgressColors<T extends {text: string}>(
     }
 
     if (isAnnotationOnlyLine(line.text)) {
+      // "(🌹Ay…)" uses the leading emoji's color; plain "(Oy)" stays black.
+      // Either way the carried section color is left untouched.
+      const leading = findLeadingProgressEmojis(line.text);
+      const fromLeading = colorFromEmoji(leading[0] ?? null);
       return {
         ...line,
-        progressColor: ANNOTATION_PROGRESS_COLOR,
-        progressTrackColor: ANNOTATION_PROGRESS_TRACK_COLOR,
+        progressColor: fromLeading?.progressColor ?? ANNOTATION_PROGRESS_COLOR,
+        progressTrackColor:
+          fromLeading?.progressTrackColor ?? ANNOTATION_PROGRESS_TRACK_COLOR,
+        progressColors: gradientColors(leading),
       };
     }
 
@@ -222,6 +263,7 @@ export function applyEmojiProgressColors<T extends {text: string}>(
       ...line,
       progressColor,
       progressTrackColor,
+      progressColors: gradientColors(findLeadingProgressEmojis(line.text)),
     };
   });
 }

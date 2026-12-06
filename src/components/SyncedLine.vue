@@ -30,6 +30,8 @@ const props = defineProps<{
   nextDuration: number;
   /** Overlapping vocal column; wrap and layout use half the scene. */
   splitSide?: 'left' | 'right';
+  /** Per-song emoji → image URL; matching emojis render as images. */
+  emojiImages?: Record<string, string> | undefined;
 }>()
 
 const isSplitLine = computed(() => props.splitSide === 'left' || props.splitSide === 'right');
@@ -741,6 +743,91 @@ const progressStyle = computed(() => ({
   '--progress-track-color': progressTrackColor.value,
 }));
 
+/**
+ * Multi-voice lines ("🌹🎸…"): the sung part of each underscore is an LED strip
+ * cycling through every voice's color, scrolling along the line.
+ */
+const gradientColors = computed(() => {
+  const colors = props.line.progressColors;
+  return colors && colors.length >= 2 ? colors : null;
+});
+/** One full color cycle along the line, × output height. */
+const GRADIENT_PERIOD_VH = 0.4;
+/** ms for the colors to travel one period; driven by song time so frame renders are deterministic. */
+const GRADIENT_CYCLE_MS = 1200;
+const gradientPeriodPx = computed(() => Math.max(40, heightStore.height * GRADIENT_PERIOD_VH));
+/** Share of each color's slot that stays solid; the rest blends into the next color. */
+const GRADIENT_SOLID = 0.65;
+const gradientStrip = computed(() => {
+  const colors = gradientColors.value;
+  if (!colors) return null;
+  // Each color gets an equal slot: solid first, then a blend into the next.
+  // The last slot blends back into the first, so the tiled strip has no seam.
+  const slot = 100 / colors.length;
+  const stops = colors.flatMap((color, i) => {
+    const start = i * slot;
+    return [`${color} ${start.toFixed(2)}%`, `${color} ${(start + slot * GRADIENT_SOLID).toFixed(2)}%`];
+  });
+  stops.push(`${colors[0]!} 100%`);
+  return `linear-gradient(to right, ${stops.join(', ')})`;
+});
+/** Strip offset in line coordinates; every bar samples the same moving strip. */
+const gradientShiftPx = computed(() => {
+  const ms = ((props.current % GRADIENT_CYCLE_MS) + GRADIENT_CYCLE_MS) % GRADIENT_CYCLE_MS;
+  return (ms / GRADIENT_CYCLE_MS) * gradientPeriodPx.value;
+});
+
+function underscoreFill(u: WordUnderscore): Record<string, string> {
+  const dir = u.rtl ? 'left' : 'right';
+  const pct = `${u.progress * 100}%`;
+  const strip = gradientStrip.value;
+  if (!strip) {
+    return {
+      background: `linear-gradient(to ${dir}, ${progressColor.value} ${pct}, ${progressTrackColor.value} ${pct})`,
+    };
+  }
+  const period = gradientPeriodPx.value;
+  const offset = (((gradientShiftPx.value - u.x) % period) + period) % period;
+  return {
+    backgroundImage: `linear-gradient(to ${dir}, transparent ${pct}, ${progressTrackColor.value} ${pct}), ${strip}`,
+    backgroundSize: `100% 100%, ${period.toFixed(2)}px 100%`,
+    backgroundPosition: `0 0, ${offset.toFixed(2)}px 0`,
+    backgroundRepeat: 'no-repeat, repeat-x',
+  };
+}
+
+function stripFe0f(text: string): string {
+  return text.replace(/\uFE0F/g, '');
+}
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+const emojiImageMap = computed(() => {
+  const map: Record<string, string> = {};
+  for (const [emoji, url] of Object.entries(props.emojiImages ?? {})) {
+    const key = stripFe0f(emoji);
+    if (key) map[key] = url;
+  }
+  return map;
+});
+const emojiImageRegex = computed(() => {
+  const keys = Object.keys(emojiImageMap.value).sort((a, b) => b.length - a.length);
+  if (!keys.length) return null;
+  return new RegExp(`(${keys.map((k) => `${escapeRegExp(k)}\\uFE0F?`).join('|')})`, 'gu');
+});
+type WordPart = {text: string; src?: string};
+function wordParts(word: string): WordPart[] {
+  const re = emojiImageRegex.value;
+  if (!re) return [{text: word}];
+  return word
+    .split(re)
+    .filter((piece) => piece !== '')
+    .map((piece) => {
+      const src = emojiImageMap.value[stripFe0f(piece)];
+      return src ? {text: piece, src} : {text: piece};
+    });
+}
+
 </script>
 
 <template>
@@ -794,7 +881,7 @@ const progressStyle = computed(() => ({
                   borderWidth: u.stroke + 'px',
                   borderRadius: Math.min(u.height / 2, 6) + u.stroke + 'px',
                   zIndex: u.active ? 2 : 1,
-                  background: `linear-gradient(to ${u.rtl ? 'left' : 'right'}, ${progressColor} ${u.progress * 100}%, ${progressTrackColor} ${u.progress * 100}%)`,
+                  ...underscoreFill(u),
                 }"
               />
             </div>
@@ -823,7 +910,12 @@ const progressStyle = computed(() => ({
                 class="lyric-word"
                 :ref="el=>setWordRef(el,index)"
               >
-                    {{ word }}{{ word.endsWith('-') ? '' : '\u2002' }}
+                    <template v-for="(part, partIndex) in wordParts(word)" :key="partIndex"><img
+                        v-if="part.src"
+                        class="lyric-emoji-img"
+                        :src="part.src"
+                        :alt="part.text"
+                      ><template v-else>{{ part.text }}</template></template>{{ word.endsWith('-') ? '' : '\u2002' }}
               </span>
             </template>
             <img
@@ -864,7 +956,12 @@ const progressStyle = computed(() => ({
                 :ref="el=>setRomanjiRef(el,index)"
               >
   <!--                      <yt-formatted-string>-->
-                  {{ word }}{{ word.endsWith('-') ? '' : '\u2002' }}
+                  <template v-for="(part, partIndex) in wordParts(word)" :key="partIndex"><img
+                      v-if="part.src"
+                      class="lyric-emoji-img"
+                      :src="part.src"
+                      :alt="part.text"
+                    ><template v-else>{{ part.text }}</template></template>{{ word.endsWith('-') ? '' : '\u2002' }}
               <!--                      </yt-formatted-string>-->
               </span>
             </template>
@@ -985,6 +1082,15 @@ const progressStyle = computed(() => ({
   visibility: hidden;
   pointer-events: none;
   z-index: -1;
+}
+
+.lyric-emoji-img {
+  display: inline-block;
+  height: 1.15em;
+  width: 1.15em;
+  object-fit: contain;
+  vertical-align: -0.2em;
+  /* Outline and shadow come from the word's outline filter, like text. */
 }
 
 .mexico-flag {

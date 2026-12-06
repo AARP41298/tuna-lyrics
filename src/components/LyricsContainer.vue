@@ -712,6 +712,7 @@ const offsetYAnimated = computed(() => {
                 :durationMs="durationMs"
                 :next-duration="lines[i + 1]?.duration ?? Number.POSITIVE_INFINITY"
                 :artists="searchResult?.artists ?? []"
+                :emoji-images="searchResult?.emojiImages"
                 split-side="left"
               />
             </div>
@@ -732,6 +733,7 @@ const offsetYAnimated = computed(() => {
                 :durationMs="durationMs"
                 :next-duration="lines[i + 1]?.duration ?? Number.POSITIVE_INFINITY"
                 :artists="searchResult?.artists ?? []"
+                :emoji-images="searchResult?.emojiImages"
                 split-side="right"
               />
             </div>
@@ -746,6 +748,7 @@ const offsetYAnimated = computed(() => {
           :durationMs="durationMs"
           :next-duration="lines[block.indices[0] + 1]?.duration ?? Number.POSITIVE_INFINITY"
           :artists="searchResult?.artists ?? []"
+          :emoji-images="searchResult?.emojiImages"
         />
       </div>
     </div>
