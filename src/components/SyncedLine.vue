@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, watch} from 'vue'
+import {computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, useId, watch} from 'vue'
 
 import type {LineLyrics} from "src/plugins/synced-lyrics/types";
 import {
@@ -156,6 +156,51 @@ const baseFont = heightStore.baseFont;
 const maxFont = heightStore.maxFont;  // vh, already fitted to the output size
 const maxFontCss = computed(() => `${heightStore.maxFont}vh`);
 
+
+/*
+ * Word outline: an SVG filter instead of a ring of offset text-shadows. The
+ * shadows stack each glyph's antialiased edge dozens of times, so the edge
+ * turns opaque and stair-stepped; -webkit-text-stroke is smooth but its
+ * miter joins spike on A, V, W at this width. The filter grows the glyph
+ * alpha by half the width (feMorphology), blurs by the other half and cuts
+ * at the level where a straight edge sits exactly one width out: round
+ * corners like the old ring, with a single ~1px antialiased edge.
+ */
+const outlineId = `lyric-outline-${useId()}`;
+/** Fonts are in vh, so filter sizes (px) follow the real viewport. */
+const viewportH = ref(typeof window === 'undefined' ? 1080 : window.innerHeight);
+function onViewportResize() {
+  viewportH.value = window.innerHeight;
+}
+/**
+ * Outline width: 0.5vh + 2.8px. The old ring was `0.5vh + 0.2em`, but a
+ * text-shadow's em resolves where it's declared (the 14px row), not per word,
+ * so it was 0.5vh + 2.8px for every word size. Kept identical.
+ */
+const OUTLINE_VH = 0.5;
+const OUTLINE_PX = 2.8;
+/** Drop shadow under the glyphs: offset and blur, vh (was text-shadow 1.75vh 1.75vh 1.75vh). */
+const DROP_VH = 1.75;
+/** Blur at Φ(-1) ≈ 0.159 puts a straight edge one blur-σ out from the dilated shape. */
+const OUTLINE_CUT = 0.159;
+
+const outlineFilter = computed(() => {
+  const width = OUTLINE_VH * viewportH.value / 100 + OUTLINE_PX;
+  const half = width / 2;
+  // ~1px transition: the blurred edge's slope at the cut is φ(1)/σ ≈ 0.242/σ.
+  const slope = Math.max(1, half / 0.242);
+  return {
+    dilate: half.toFixed(2),
+    blur: half.toFixed(2),
+    slope: slope.toFixed(2),
+    intercept: (0.5 - slope * OUTLINE_CUT).toFixed(3),
+  };
+});
+const dropShadow = computed(() => {
+  const px = DROP_VH * viewportH.value / 100;
+  // CSS shadow blur is 2σ.
+  return {offset: px.toFixed(2), blur: (px / 2).toFixed(2)};
+});
 
 const wordDelay = 100; // fallback ms between words when no timed words exist
 
@@ -463,9 +508,10 @@ function popWord(el: HTMLElement | null, index: number, current: number, small: 
   }
 
   el.style.opacity = '';
+  const outline = `url(#${outlineId})`;
   el.style.filter = glow > 0
-    ? `drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
-    : '';
+    ? `${outline} drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
+    : outline;
   // transform, not `translate`: the renderer's Chromium 93 predates the translate property.
   el.style.transform = duck > 0 ? `translateY(${DUCK_VH * duck}vh)` : '';
 }
@@ -649,7 +695,11 @@ onMounted(async () => {
   romanjiRefs.value.forEach((el) => el && wordResizeObserver?.observe(el))
 })
 
-onBeforeUnmount(() => wordResizeObserver?.disconnect())
+onMounted(() => window.addEventListener('resize', onViewportResize))
+onBeforeUnmount(() => {
+  wordResizeObserver?.disconnect()
+  window.removeEventListener('resize', onViewportResize)
+})
 
 
 const text = computed(() => {
@@ -844,6 +894,32 @@ function wordParts(word: string): WordPart[] {
     :aria-hidden="isLeadingSilence || (isClosingSilence && opacity <= 0)"
   >
     <template v-if="!isLeadingSilence">
+    <svg class="lyric-outline-defs" width="0" height="0" aria-hidden="true">
+      <filter
+        :id="outlineId"
+        x="-100%"
+        y="-100%"
+        width="300%"
+        height="300%"
+        color-interpolation-filters="sRGB"
+      >
+        <feFlood flood-color="#000" result="black"/>
+        <feOffset in="SourceAlpha" :dx="dropShadow.offset" :dy="dropShadow.offset" result="dropOffset"/>
+        <feGaussianBlur in="dropOffset" :stdDeviation="dropShadow.blur" result="dropBlur"/>
+        <feComposite in="black" in2="dropBlur" operator="in" result="drop"/>
+        <feMorphology in="SourceAlpha" operator="dilate" :radius="outlineFilter.dilate" result="grown"/>
+        <feGaussianBlur in="grown" :stdDeviation="outlineFilter.blur" result="grownBlur"/>
+        <feComponentTransfer in="grownBlur" result="outlineAlpha">
+          <feFuncA type="linear" :slope="outlineFilter.slope" :intercept="outlineFilter.intercept"/>
+        </feComponentTransfer>
+        <feComposite in="black" in2="outlineAlpha" operator="in" result="outline"/>
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </svg>
     <div v-if="!text">
 
     </div>
@@ -1178,9 +1254,15 @@ function wordParts(word: string): WordPart[] {
   //paint-order: stroke fill;
 
 
-  @include math-text-outline($offset: calc(.5vh + 0.2em),
-  $color: black,
-  $num-steps: 32);
+  // Outline and drop shadow come from the SVG filter on each .lyric-word.
+}
+
+.lyric-outline-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .texto-bordecito {
