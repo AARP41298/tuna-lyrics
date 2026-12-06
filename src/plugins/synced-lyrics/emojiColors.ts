@@ -195,15 +195,29 @@ function colorFromEmoji(emoji: string | null): ProgressColorState | null {
   };
 }
 
-/** Next non-empty line's progress emoji, if any. */
-function findUpcomingProgressEmoji<T extends {text: string}>(
+/**
+ * Colors a lyric line (not annotation-only) sets for itself and the lines
+ * after it: its last emoji's color, plus a gradient when it starts with 2+
+ * voice emojis. Null when the line has no emoji outside (...).
+ */
+function lineEmojiState(text: string): ProgressColorState | null {
+  const fromEmoji = colorFromEmoji(findLastProgressEmoji(text));
+  if (!fromEmoji) return null;
+  return {
+    ...fromEmoji,
+    progressColors: gradientColors(findLeadingProgressEmojis(text)),
+  };
+}
+
+/** Next non-empty line's emoji colors, if any. */
+function findUpcomingEmojiState<T extends {text: string}>(
   lines: T[],
   fromIndex: number,
-): string | null {
+): ProgressColorState | null {
   for (let i = fromIndex; i < lines.length; i++) {
     const text = lines[i]?.text ?? '';
     if (!text.trim()) continue;
-    return findLastProgressEmoji(text);
+    return lineEmojiState(text);
   }
   return null;
 }
@@ -219,24 +233,22 @@ function findUpcomingProgressEmoji<T extends {text: string}>(
  * an emoji right after the "(") and do not change the carried section color.
  *
  * Lines starting with 2+ known emojis (e.g. "🌹🎸…") also get progressColors
- * for an animated multi-color underline.
+ * for an animated multi-color underline. Like a single color, that gradient
+ * carries over to the following lines until another emoji replaces it.
  */
 export function applyEmojiProgressColors<T extends {text: string}>(
   lines: T[],
 ): (T & ProgressColorState)[] {
-  let progressColor = DEFAULT_PROGRESS_COLOR;
-  let progressTrackColor = DEFAULT_PROGRESS_TRACK_COLOR;
+  let carried: ProgressColorState = {
+    progressColor: DEFAULT_PROGRESS_COLOR,
+    progressTrackColor: DEFAULT_PROGRESS_TRACK_COLOR,
+    progressColors: undefined,
+  };
 
   return lines.map((line, index) => {
     if (!line.text.trim()) {
-      const upcoming = colorFromEmoji(
-        findUpcomingProgressEmoji(lines, index + 1),
-      );
-      return {
-        ...line,
-        progressColor: upcoming?.progressColor ?? progressColor,
-        progressTrackColor: upcoming?.progressTrackColor ?? progressTrackColor,
-      };
+      const upcoming = findUpcomingEmojiState(lines, index + 1);
+      return {...line, ...(upcoming ?? carried)};
     }
 
     if (isAnnotationOnlyLine(line.text)) {
@@ -253,17 +265,7 @@ export function applyEmojiProgressColors<T extends {text: string}>(
       };
     }
 
-    const fromEmoji = colorFromEmoji(findLastProgressEmoji(line.text));
-    if (fromEmoji) {
-      progressColor = fromEmoji.progressColor;
-      progressTrackColor = fromEmoji.progressTrackColor;
-    }
-
-    return {
-      ...line,
-      progressColor,
-      progressTrackColor,
-      progressColors: gradientColors(findLeadingProgressEmojis(line.text)),
-    };
+    carried = lineEmojiState(line.text) ?? carried;
+    return {...line, ...carried};
   });
 }
