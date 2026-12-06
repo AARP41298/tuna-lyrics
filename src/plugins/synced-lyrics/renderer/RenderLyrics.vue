@@ -144,40 +144,66 @@ marcaFont.value = heightStore.baseFont * heightStore.scale
        style="overflow: hidden;
   margin: 0;
   padding: 0;">
-     <span class="credit-stroke" :style="{
+    <div class="credit" :style="{
        'font-size': marcaFont + 'rem',
-        color: 'white',
-         position: 'absolute',
-         opacity: opacity,
-         top: '5%',
-         left: '5%',
-         }">
-      By <span style="font-family: Earth,sans-serif">AARP</span> <span :style="{
-        'font-size':(marcaFont/2)+'rem'}">with ❤️ from <img :height="marcaFont*6" src="/icons/flag-mexico.png" alt="mexio emoji"> </span>
-    </span>
+       opacity: opacity,
+       }">
+      <!-- Same markup twice: a stroked black copy behind, the white text on
+           top. Hides the inner half of the stroke without paint-order. -->
+      <span
+        v-for="layer in ['credit-outline', 'credit-fill']"
+        :key="layer"
+        :class="layer"
+        :aria-hidden="layer === 'credit-outline'"
+      >
+        By <span style="font-family: Earth,sans-serif">AARP</span> <span :style="{
+          'font-size':(marcaFont/2)+'rem'}">with <span class="credit-heart">❤️</span> from <img :height="marcaFont*6" src="/icons/flag-mexico.png" alt="mexio emoji"> </span>
+      </span>
+    </div>
     <LyricsContainer @update-time="reciveTime"/>
   </div>
 </template>
 
 <style scoped lang="scss">
-@use "sass:math";
-@use "sass:list";
 
-@mixin math-text-outline($offset, $color, $num-steps: 16) {
-  $shadows: ();
-  @for $i from 0 to $num-steps {
-    $angle: math.div($i * 360deg, $num-steps);
-    $x: calc(#{math.cos($angle)} * #{$offset});
-    $y: calc(#{math.sin($angle)} * #{$offset});
-    $shadows: list.append($shadows, #{$x} #{$y} 0 #{$color}, $separator: comma);
-  }
-
-  text-shadow: $shadows;
+.credit {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  white-space: nowrap;
 }
 
-.credit-stroke {
-  @include math-text-outline($offset: calc(0.08vh + 0.04em),
-    $color: black,
-    $num-steps: 16);
+/* A real vector stroke is smooth at any size, unlike a ring of offset
+   text-shadows (stair-steps on curves and corners). -webkit-text-stroke is
+   centered on the glyph edge, so it's twice the visible outline width; the
+   fill copy on top covers its inner half. */
+.credit-outline,
+.credit-fill {
+  display: inline-block;
+}
+
+.credit-outline {
+  color: black;
+  -webkit-text-stroke: calc(2 * (0.08vh + 0.04em)) black;
+}
+
+.credit-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: white;
+}
+
+/* Only the fill copy shows the emoji and the flag; the outline copy keeps
+   their space without drawing a black blob behind them. */
+.credit-outline .credit-heart,
+.credit-outline img {
+  visibility: hidden;
+}
+
+/* Color emoji ignore text-stroke; outline the heart with drop-shadows. */
+.credit-fill .credit-heart {
+  filter: drop-shadow(0.06em 0 0 #000) drop-shadow(-0.06em 0 0 #000)
+    drop-shadow(0 0.06em 0 #000) drop-shadow(0 -0.06em 0 #000);
 }
 </style>
