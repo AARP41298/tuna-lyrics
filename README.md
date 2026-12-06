@@ -51,6 +51,20 @@ A one-word line without word timing gets one too, timed by the line.
 
 <img src="docs/screenshots/underscore.png" alt="Word-synced line with duration underscores; the held 'do' fills a long bar">
 
+#### Voice colors
+A voice emoji in a line (🌹, 🎸, 🔴…) sets the progress color, and it carries on to the next lines until another one appears.
+A line in parentheses, like `(🌹Ay, cúrame)`, uses the color of the emoji right after the `(`; without one it's black.
+When a line starts with two or more voices (`🌹🎸Cú-ra-me`), its underscores fill with a strip that cycles through each voice's color, scrolling along the line like an LED strip.
+
+A Lyricsfile can swap an emoji for an image just for that song with `metadata.emoji_images`:
+```yaml
+metadata:
+  emoji_images:
+    "🎸": /emoji/softbank-2014-guitar.png
+```
+
+<img src="docs/screenshots/underscore-voices.png" alt="Duet line '🌹🎸Cú-ra-me' with underscores cycling between the rose's red and the guitar's orange; the guitar is SoftBank 2014 emoji art">
+
 
 ## How to use?
 Follow the instructions of [html5-animation-video-renderer](https://github.com/AARP41298/html5-animation-video-renderer/tree/cgptfix)
