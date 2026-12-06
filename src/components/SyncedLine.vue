@@ -184,8 +184,8 @@ const DROP_VH = 1.75;
 /** Blur at Φ(-1) ≈ 0.159 puts a straight edge one blur-σ out from the dilated shape. */
 const OUTLINE_CUT = 0.159;
 
-const outlineFilter = computed(() => {
-  const width = OUTLINE_VH * viewportH.value / 100 + OUTLINE_PX;
+/** Filter parameters for an outline `width` px wide (see the recipe above). */
+function outlineParams(width: number) {
   const half = width / 2;
   // ~1px transition: the blurred edge's slope at the cut is φ(1)/σ ≈ 0.242/σ.
   const slope = Math.max(1, half / 0.242);
@@ -195,7 +195,21 @@ const outlineFilter = computed(() => {
     slope: slope.toFixed(2),
     intercept: (0.5 - slope * OUTLINE_CUT).toFixed(3),
   };
-});
+}
+const outlineFilter = computed(() =>
+  outlineParams(OUTLINE_VH * viewportH.value / 100 + OUTLINE_PX),
+);
+/** Countdown digit in the progress ring: thin black outline, no drop shadow (was a 0.25vh ring of 32 text-shadows). */
+const countdownOutlineId = `${outlineId}-countdown`;
+const COUNTDOWN_OUTLINE_VH = 0.25;
+const countdownFilter = computed(() =>
+  outlineParams(COUNTDOWN_OUTLINE_VH * viewportH.value / 100),
+);
+/** Pokémon words: a blue ring inside the usual black outline (was an 11×11 grid of 5px text-shadows). */
+const pokemonOutlineId = `${outlineId}-pokemon`;
+const POKEMON_OUTLINE_PX = 5;
+const POKEMON_OUTLINE_COLOR = '#0065b0';
+const pokemonFilter = computed(() => outlineParams(POKEMON_OUTLINE_PX));
 const dropShadow = computed(() => {
   const px = DROP_VH * viewportH.value / 100;
   // CSS shadow blur is 2σ.
@@ -508,7 +522,10 @@ function popWord(el: HTMLElement | null, index: number, current: number, small: 
   }
 
   el.style.opacity = '';
-  const outline = `url(#${outlineId})`;
+  // Pokémon words get their blue ring first; the black outline goes around both.
+  const outline = el.classList.contains('texto-pokemon')
+    ? `url(#${pokemonOutlineId}) url(#${outlineId})`
+    : `url(#${outlineId})`;
   el.style.filter = glow > 0
     ? `${outline} drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
     : outline;
@@ -827,6 +844,36 @@ const gradientShiftPx = computed(() => {
   return (ms / GRADIENT_CYCLE_MS) * gradientPeriodPx.value;
 });
 
+/**
+ * Countdown ring on multi-voice lines: the same color strip as the
+ * underscores, wrapped around the ring (a whole number of times, so it has no
+ * seam). It travels along the ring as fast as along the underscores.
+ */
+const RING_SIZE_VH = maxFont + 1;
+/** Arc center radius as a share of the ring's half size (Quasar, thickness 0.2). */
+const RING_MID_RADIUS = 0.9;
+const ringGradientStyle = computed(() => {
+  const colors = gradientColors.value;
+  if (!colors) return null;
+  const circumferencePx = Math.PI * RING_MID_RADIUS * (RING_SIZE_VH / 100) * heightStore.height;
+  const repeats = Math.max(1, Math.round(circumferencePx / gradientPeriodPx.value));
+  const slotDeg = 360 / repeats / colors.length;
+  const stops: string[] = [];
+  for (let r = 0; r < repeats; r++) {
+    colors.forEach((color, i) => {
+      const start = (r * colors.length + i) * slotDeg;
+      stops.push(`${color} ${start.toFixed(2)}deg`, `${color} ${(start + slotDeg * GRADIENT_SOLID).toFixed(2)}deg`);
+    });
+  }
+  stops.push(`${colors[0]!} 360deg`);
+  // Underscore strip moves right (clockwise along the ring's top).
+  const turnDeg = (gradientShiftPx.value / gradientPeriodPx.value) * (360 / repeats);
+  return {
+    background: `conic-gradient(from ${turnDeg.toFixed(2)}deg, ${stops.join(', ')})`,
+    '--ring-progress': `${prog3.value}%`,
+  };
+});
+
 function underscoreFill(u: WordUnderscore): Record<string, string> {
   const dir = u.rtl ? 'left' : 'right';
   const pct = `${u.progress * 100}%`;
@@ -919,6 +966,31 @@ function wordParts(word: string): WordPart[] {
           <feMergeNode in="SourceGraphic"/>
         </feMerge>
       </filter>
+      <filter
+        v-for="f in [
+          {id: countdownOutlineId, color: '#000', p: countdownFilter},
+          {id: pokemonOutlineId, color: POKEMON_OUTLINE_COLOR, p: pokemonFilter},
+        ]"
+        :key="f.id"
+        :id="f.id"
+        x="-50%"
+        y="-50%"
+        width="200%"
+        height="200%"
+        color-interpolation-filters="sRGB"
+      >
+        <feFlood :flood-color="f.color" result="color"/>
+        <feMorphology in="SourceAlpha" operator="dilate" :radius="f.p.dilate" result="grown"/>
+        <feGaussianBlur in="grown" :stdDeviation="f.p.blur" result="grownBlur"/>
+        <feComponentTransfer in="grownBlur" result="outlineAlpha">
+          <feFuncA type="linear" :slope="f.p.slope" :intercept="f.p.intercept"/>
+        </feComponentTransfer>
+        <feComposite in="color" in2="outlineAlpha" operator="in" result="outline"/>
+        <feMerge>
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </svg>
     <div v-if="!text">
 
@@ -974,8 +1046,18 @@ function wordParts(word: string): WordPart[] {
               track-color="grey-3"
               :style="progressStyle"
               class="q-ma-md texto-bordecito emoji-progress"
+              :class="{'emoji-progress--gradient': ringGradientStyle}"
             >
-              {{ cuenta3 }}
+              <div
+                v-if="ringGradientStyle"
+                class="emoji-progress-gradient"
+                :style="ringGradientStyle"
+                aria-hidden="true"
+              />
+              <span
+                class="emoji-progress-value"
+                :style="{filter: `url(#${countdownOutlineId})`}"
+              >{{ cuenta3 }}</span>
             </q-circular-progress>
             <template v-for="(word, index) in displayWords" :key="'k-'+index">
               <div
@@ -1019,8 +1101,18 @@ function wordParts(word: string): WordPart[] {
               track-color="grey-3"
               :style="progressStyle"
               class="q-ma-md texto-bordecito emoji-progress"
+              :class="{'emoji-progress--gradient': ringGradientStyle}"
             >
-              {{ cuenta3 }}
+              <div
+                v-if="ringGradientStyle"
+                class="emoji-progress-gradient"
+                :style="ringGradientStyle"
+                aria-hidden="true"
+              />
+              <span
+                class="emoji-progress-value"
+                :style="{filter: `url(#${countdownOutlineId})`}"
+              >{{ cuenta3 }}</span>
             </q-circular-progress>
             <template v-for="(word, index) in romanjiWords" :key="'r-'+index">
               <div
@@ -1055,8 +1147,6 @@ function wordParts(word: string): WordPart[] {
 </template>
 
 <style scoped lang="scss">
-@use "sass:math";
-@use 'sass:list';
 
 /* A sung word glows (white drop-shadow) and the word paints after the
    countdown, so its halo would wash over the ring and digit. Lift the
@@ -1070,6 +1160,32 @@ function wordParts(word: string): WordPart[] {
 
 :deep(.emoji-progress .q-circular-progress__circle) {
   color: var(--progress-color, #2c00cc);
+}
+
+/* Multi-voice lines: the arc is drawn by .emoji-progress-gradient instead. */
+:deep(.emoji-progress--gradient .q-circular-progress__circle) {
+  color: transparent;
+}
+
+/* Color strip cut to the progress arc: a ring (the arc spans 80–100% of the
+   half size at thickness 0.2) intersected with a pie slice of the progress. */
+.emoji-progress-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  --ring-mask: radial-gradient(closest-side, transparent 79.5%, #000 80.5%, #000 99%, transparent 100%);
+  --pie-mask: conic-gradient(#000 var(--ring-progress), transparent var(--ring-progress));
+  -webkit-mask-image: var(--ring-mask), var(--pie-mask);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--ring-mask), var(--pie-mask);
+  mask-composite: intersect;
+}
+
+/* inline-block so the outline filter's region wraps the digit. */
+.emoji-progress-value {
+  position: relative;
+  display: inline-block;
 }
 
 /* The track is a full ring under the progress arc. At the same width, the
@@ -1214,40 +1330,9 @@ function wordParts(word: string): WordPart[] {
   //-webkit-text-stroke: .3rem black;
 }
 
-@mixin text-outline($width: 2px, $color: black) {
-  $shadows: ();
-
-  @for $i from -$width through $width {
-    @for $j from -$width through $width {
-      $shadows: append($shadows, #{$i}px #{$j}px 0 $color, comma);
-    }
-  }
-  $shadows: append($shadows, .5vh .5vh .5vh black, comma);
-
-  text-shadow: $shadows;
-}
-
-
-@mixin math-text-outline($offset, $color, $num-steps: 16, $drop-shadow: true) {
-  $shadows: ();
-  @for $i from 0 to $num-steps {
-    //$angle: $i * 360deg / $num-steps;
-    $angle: math.div($i * 360deg, $num-steps);
-    $x: calc(#{math.cos($angle)} * #{$offset});
-    $y: calc(#{math.sin($angle)} * #{$offset});
-    $shadows: list.append($shadows, #{$x} #{$y} 0 #{$color}, $separator: comma);
-  }
-  @if $drop-shadow {
-    $shadows: append($shadows, 1.75vh 1.75vh 1.75vh black, comma);
-  }
-
-  text-shadow: $shadows;
-}
-
 .texto-con-borde-grueso {
   color: white;
   // heavy af
-  //@include text-outline(3, black); /* 3px de grosor */
 
   //Firefox, Safari and (Chrome, since March 2024) broken streamlabs feb 2026
   //-webkit-text-stroke: 5px black;
@@ -1265,19 +1350,15 @@ function wordParts(word: string): WordPart[] {
   pointer-events: none;
 }
 
+/* Outline comes from the countdown SVG filter on .emoji-progress-value. */
 .texto-bordecito {
   color: white;
-
-  @include math-text-outline($offset: calc(.25vh),
-  $color: black,
-  $num-steps: 32,
-  $drop-shadow: false);
 }
 
 .texto-pokemon {
   color: #ffcb02;
   font-family: pokemonFont, serif;
-  @include text-outline(5, #0065b0); /* 3px de grosor */
+  /* Blue outline comes from the Pokémon SVG filter on the word. */
   letter-spacing: 10px;
 }
 
