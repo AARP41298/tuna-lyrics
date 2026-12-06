@@ -137,6 +137,28 @@ const heightStore = useHeightStore();
 // rem doesn't follow the output height on its own, so scale it here.
 marcaFont.value = heightStore.baseFont * heightStore.scale
 
+/**
+ * Heart outline: color emoji ignore text-stroke, and a ring of offset
+ * drop-shadows leaves stair-steps. Grow the heart's shape, soften it, then cut
+ * it back to a sharp ~1px edge (same recipe as the lyric words' outline).
+ */
+const HEART_OUTLINE_EM = 0.06;
+/** Blur at Φ(-1) ≈ 0.159 puts a straight edge one blur-σ out from the dilated shape. */
+const OUTLINE_CUT = 0.159;
+const heartFilter = computed(() => {
+  const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const width = (marcaFont.value / 2) * remPx * HEART_OUTLINE_EM;
+  const half = width / 2;
+  // ~1px transition: the blurred edge's slope at the cut is φ(1)/σ ≈ 0.242/σ.
+  const slope = Math.max(1, half / 0.242);
+  return {
+    dilate: half.toFixed(2),
+    blur: half.toFixed(2),
+    slope: slope.toFixed(2),
+    intercept: (0.5 - slope * OUTLINE_CUT).toFixed(3),
+  };
+});
+
 </script>
 
 <template>
@@ -144,6 +166,28 @@ marcaFont.value = heightStore.baseFont * heightStore.scale
        style="overflow: hidden;
   margin: 0;
   padding: 0;">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter
+        id="credit-heart-outline"
+        x="-50%"
+        y="-50%"
+        width="200%"
+        height="200%"
+        color-interpolation-filters="sRGB"
+      >
+        <feFlood flood-color="#000" result="black"/>
+        <feMorphology in="SourceAlpha" operator="dilate" :radius="heartFilter.dilate" result="grown"/>
+        <feGaussianBlur in="grown" :stdDeviation="heartFilter.blur" result="grownBlur"/>
+        <feComponentTransfer in="grownBlur" result="outlineAlpha">
+          <feFuncA type="linear" :slope="heartFilter.slope" :intercept="heartFilter.intercept"/>
+        </feComponentTransfer>
+        <feComposite in="black" in2="outlineAlpha" operator="in" result="outline"/>
+        <feMerge>
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </svg>
     <div class="credit" :style="{
        'font-size': marcaFont + 'rem',
        opacity: opacity,
@@ -201,9 +245,10 @@ marcaFont.value = heightStore.baseFont * heightStore.scale
   visibility: hidden;
 }
 
-/* Color emoji ignore text-stroke; outline the heart with drop-shadows. */
+/* Color emoji ignore text-stroke; outline the heart with an SVG filter.
+   inline-block so the filter region wraps the glyph. */
 .credit-fill .credit-heart {
-  filter: drop-shadow(0.06em 0 0 #000) drop-shadow(-0.06em 0 0 #000)
-    drop-shadow(0 0.06em 0 #000) drop-shadow(0 -0.06em 0 #000);
+  display: inline-block;
+  filter: url(#credit-heart-outline);
 }
 </style>
