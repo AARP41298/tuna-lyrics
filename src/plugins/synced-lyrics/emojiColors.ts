@@ -49,7 +49,7 @@ export const EMOJI_PROGRESS_COLORS: Record<string, EmojiProgressColor> = {
   '💃': {color: '#ef5350'},
   '👨‍🎤': {color: '#009af2'},
   '🧑🏻‍🎤': {color: '#fd711e'},
-  '🌹': {color: '#ff442c'},
+  '🌹': {color: '#ff2828'},
   '🎸': {color: '#f7a21b'},
 };
 
