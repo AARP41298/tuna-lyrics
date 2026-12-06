@@ -5,6 +5,8 @@ metadata:
   instrumental: false
   album: La Trenza
   duration_ms: 207000
+  emoji_images:
+    "🎸": /emoji/softbank-2014-guitar.png
 lines:
   - text: 🌹Ay
     words: []
@@ -102,9 +104,9 @@ lines:
         end_ms: 28583
     start_ms: 26370
     end_ms: 28583
-  - text: (🎙️Aquí vamos, mami)
+  - text: (🎸Aquí vamos, mami)
     words:
-      - text: "(🎙️Aquí "
+      - text: "(🎸Aquí "
         start_ms: 30906
         end_ms: 31245
       - text: "vamos, "
@@ -114,9 +116,9 @@ lines:
         start_ms: 31545
     start_ms: 30906
     end_ms: 32200
-  - text: 🎙️Ay
+  - text: 🎸Ay
     words:
-      - text: 🎙️Ay
+      - text: 🎸Ay
         start_ms: 32200
         end_ms: 33638
     start_ms: 32200
@@ -218,9 +220,9 @@ lines:
         end_ms: 54969
     start_ms: 53049
     end_ms: 54969
-  - text: 🌹🎙️Cú-ra-me
+  - text: 🌹🎸Cú-ra-me
     words:
-      - text: 🌹🎙️Cú-
+      - text: 🌹🎸Cú-
         start_ms: 56567
         end_ms: 58596
       - text: ra-
@@ -301,9 +303,9 @@ lines:
     words: []
     start_ms: 78443
     end_ms: 83044
-  - text: 🎙️Ay
+  - text: 🎸Ay
     words:
-      - text: 🎙️Ay
+      - text: 🎸Ay
         start_ms: 83044
         end_ms: 84302
     start_ms: 83044
@@ -507,9 +509,9 @@ lines:
         end_ms: 126453
     start_ms: 125001
     end_ms: 126453
-  - text: 🌹🎙️Cú-ra-me
+  - text: 🌹🎸Cú-ra-me
     words:
-      - text: 🌹🎙️Cú-
+      - text: 🌹🎸Cú-
         start_ms: 128568
         end_ms: 130557
       - text: ra-
@@ -582,9 +584,9 @@ lines:
     words: []
     start_ms: 150445
     end_ms: 176495
-  - text: 🎙️🌹️Cú-ra-me (🌹Ay cúrame)
+  - text: 🎸🌹Cú-ra-me (🌹Ay cúrame)
     words:
-      - text: 🎙️🌹️Cú-ra-me
+      - text: 🎸🌹Cú-ra-me
         start_ms: 176495
         end_ms: 178564
       - text: ra-
@@ -600,9 +602,9 @@ lines:
         start_ms: 180634
     start_ms: 176495 
     end_ms: 181544
-  - text: 🎙️🌹Y enférmame de a poco, poco a poco (🌹Y, como loco, loquito)
+  - text: 🎸🌹Y enférmame de a poco, poco a poco (🌹Y, como loco, loquito)
     words:
-      - text: "🎙️🌹Y enférmame "
+      - text: "🎸🌹Y enférmame "
         start_ms: 181544
         end_ms: 183003
       - text: "de a "
@@ -630,9 +632,9 @@ lines:
         start_ms: 186454
     start_ms: 181544
     end_ms: 186869
-  - text: 🎙️Cú-ra-me
+  - text: 🎸Cú-ra-me
     words:
-      - text: 🎙️Cú-
+      - text: 🎸Cú-
         start_ms: 187235
         end_ms: 189169
       - text: ra-
@@ -646,7 +648,7 @@ lines:
     words: []
     start_ms: 190961
     end_ms: 192700
-  - text: 🎙️Transfórmame en un loco, poco a poco
+  - text: 🎸Transfórmame en un loco, poco a poco
     words: []
     start_ms: 192202
     end_ms: 196900
@@ -654,9 +656,9 @@ lines:
     words: []
     start_ms: 195011
     end_ms: 197046
-  - text: 🌹🎙️Amárrame
+  - text: 🌹🎸Amárrame
     words:
-      - text: 🌹🎙️Amárrame
+      - text: 🌹🎸Amárrame
         start_ms: 197046
         end_ms: 198452
     start_ms: 197046
