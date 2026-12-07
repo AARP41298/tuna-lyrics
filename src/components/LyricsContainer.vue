@@ -7,6 +7,13 @@ import LoadingKaomoji from "components/LoadingKaomoji.vue";
 import SyncedLine from "components/SyncedLine.vue";
 import {LRCLib} from "src/plugins/synced-lyrics/providers/LRCLib";
 import type {LineLyrics, LyricResult} from "src/plugins/synced-lyrics/types";
+import {setKoreanRomanizer} from "src/plugins/synced-lyrics/renderer/utils";
+import {useRoute} from "vue-router";
+
+const route = useRoute();
+// Korean romanizer: laotouzi (default, as sung) or ?koreanRomanizer=es-hangul
+// (Revised Romanization). Set before the lines mount and romanize.
+setKoreanRomanizer(route.query.koreanRomanizer === 'es-hangul' ? 'es-hangul' : 'laotouzi');
 
 const currentTime = ref(0);
 // const FETCH_URL = 'http://localhost:1608/';

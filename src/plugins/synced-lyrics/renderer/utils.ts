@@ -8,6 +8,7 @@ import * as pinyin from 'tiny-pinyin';
 import { romanize as romanizeThaiFrag } from '@dehoist/romanize-thai';
 import {lazy} from 'lazy-var';
 import { detect } from 'tinyld';
+import {romanizeLaotouzi} from '../romanizers/laotouzi';
 
 
 export const selectors = {
@@ -139,8 +140,23 @@ export const romanizeJapanese = async (line: string) =>
     mode: 'spaced',
   }) ?? line;
 
-export const romanizeHangul = (line: string) =>
-  esHangulRomanize(hanja.translate(line, 'SUBSTITUTION'));
+/**
+ * Korean has two romanizers:
+ *  - 'laotouzi' (default): McCune-Reischauer with sound changes, as sung.
+ *  - 'es-hangul': Revised Romanization, spelling-based.
+ */
+export type KoreanRomanizer = 'laotouzi' | 'es-hangul';
+let koreanRomanizer: KoreanRomanizer = 'laotouzi';
+export const setKoreanRomanizer = (romanizer: KoreanRomanizer) => {
+  koreanRomanizer = romanizer;
+};
+
+export const romanizeHangul = (line: string) => {
+  const hangul = hanja.translate(line, 'SUBSTITUTION');
+  return koreanRomanizer === 'laotouzi'
+    ? romanizeLaotouzi(hangul)
+    : esHangulRomanize(hangul);
+};
 
 export const romanizeChinese = (line: string) => {
   return line.replaceAll(/[\u4E00-\u9FFF]+/g, (match) =>
