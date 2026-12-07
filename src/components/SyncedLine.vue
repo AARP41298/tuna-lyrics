@@ -42,6 +42,27 @@ const opacity = computed(() => {
   return Math.max(logNorm, 0.05);
 });
 
+// Word pop (ported from html5-render's grow): in the current line each word
+// starts at the upcoming size and grows to full size when it's reached.
+// LRCLib only times lines, so words are reached WORD_DELAY_MS apart.
+// Scaled with transform instead of font-size so the line never re-wraps.
+const WORD_DELAY_MS = 100;
+const GROW_MS = 100;
+const UNSUNG_SCALE = 3 / 4; // .upcoming 3rem / .current 4rem
+
+function wordStyle(index: number) {
+  const delays = {
+    'transition-delay': `${index * 0.05}s`,
+    'animation-delay': `${index * 0.05}s`,
+  };
+  if (status.value !== 'current') return delays;
+
+  const elapsed = props.current - (props.line.timeInMs + index * WORD_DELAY_MS);
+  const t = Math.min(1, Math.max(0, elapsed / GROW_MS));
+  const scale = UNSUNG_SCALE + (1 - UNSUNG_SCALE) * t;
+  return {...delays, transform: `scale(${scale})`, 'transform-origin': 'center bottom'};
+}
+
 const wordRefs = ref<(HTMLElement | null)[]>([])
 const setWordRef = (el: unknown, index: number) => {
   wordRefs.value[index] = el as HTMLElement
@@ -202,8 +223,8 @@ function goToTime() {
         <span :class="'row justify-center ' +small">
           <span v-for="(word, index) in onlyKanjis.split(' ')" :key="index"
                 :ref="el=>setWordRef(el,index)"
-                :style="{ 'transition-delay': `${index * 0.05}s`,
-                      'animation-delay': `${index * 0.05}s`,}">
+                :style="small ? { 'transition-delay': `${index * 0.05}s`,
+                      'animation-delay': `${index * 0.05}s`,} : wordStyle(index)">
 <!--                      <yt-formatted-string>-->
                 {{ word }}&ensp;
             <!--                      </yt-formatted-string>-->
@@ -214,8 +235,7 @@ function goToTime() {
           <span class="romaji row justify-center texto-con-borde-grueso"
                 v-if="showRomanji">
             <span v-for="(word, index) in romanization.split(' ')" :key="index"
-                  :style="{ 'transition-delay': `${index * 0.05}s`,
-                        'animation-delay': `${index * 0.05}s`,}">
+                  :style="wordStyle(index)">
   <!--                      <yt-formatted-string>-->
                   {{ word }}&ensp;
               <!--                      </yt-formatted-string>-->
