@@ -35,22 +35,43 @@ const REFRESH_INTERVAL_MS = 1000;
 
 
 
+// Playback clock: song position = anchorMs + (performance.now() - anchorAt).
+// Each API sample nudges the anchor instead of counting interval ticks, so
+// throttled timers (hidden OBS sources) can't accumulate drift.
+let anchorMs = 0;
+let anchorAt = performance.now();
+// Errors above this are real jumps (seek, song change): apply them at once.
+const SNAP_MS = 750;
+// Below that, move this fraction of the way per sample to absorb network jitter.
+const SMOOTHING = 0.35;
+
+function clockNow(at = performance.now()) {
+  return isPaused.value ? anchorMs : anchorMs + (at - anchorAt);
+}
+
+function syncClock(elapsedMs: number, paused: boolean, rtt: number, at: number) {
+  // The server read the position about halfway through the request.
+  const sample = elapsedMs + (paused ? 0 : rtt / 2);
+  const error = sample - clockNow(at);
+  const snap = paused !== isPaused.value || Math.abs(error) > SNAP_MS;
+  anchorMs = snap ? sample : clockNow(at) + error * SMOOTHING;
+  anchorAt = at;
+  isPaused.value = paused;
+}
+
 function fetch_data() {
   const startTime = performance.now();
   fetch(FETCH_URL)
     .then(response => response.json())
     .then(async data => {
       const endTime = performance.now();
-      const lag = endTime - startTime;
-      const predictedTime = (data['elapsedMilliseconds'] ?? (data['elapsedSeconds'] * 1000)) + lag;
-      // console.log(data['elapsedMilliseconds'] ?? (data['elapsedSeconds'] * 1000))
-      isPaused.value = data['isPaused'];
-
-      // data now contains the json object with song metadata
-      const diffTime = currentTime.value - predictedTime
-      if (Math.abs(diffTime) > 2000) {
-        currentTime.value = predictedTime;
+      const elapsedMs = data['elapsedMilliseconds'] ?? (data['elapsedSeconds'] * 1000);
+      if (data['title'] != title.value) {
+        // New song: don't smooth from the old song's position.
+        anchorMs = elapsedMs;
+        anchorAt = endTime;
       }
+      syncClock(elapsedMs, data['isPaused'], endTime - startTime, endTime);
 
       if (data['title'] != title.value) {
         document.documentElement.scrollTo({top: 0, behavior: "smooth"});
@@ -100,16 +121,16 @@ function fetch_data() {
 }
 
 const requestInteral = setInterval(fetch_data, REFRESH_INTERVAL_MS);
-const localInterval = setInterval(() => {
-  if (isPaused.value) {
-    return;
-  }
-  currentTime.value = currentTime.value + 50;
-}, 50);
+let frame = 0;
+function tick() {
+  currentTime.value = clockNow();
+  frame = requestAnimationFrame(tick);
+}
+frame = requestAnimationFrame(tick);
 
 onBeforeUnmount(() => {
   clearInterval(requestInteral);
-  clearInterval(localInterval);
+  cancelAnimationFrame(frame);
 })
 
 </script>
