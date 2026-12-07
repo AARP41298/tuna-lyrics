@@ -68,8 +68,8 @@ function wordStyle(index: number) {
     return {'animation-delay': `${index * WORD_DELAY_MS - enteredAt.value}ms`};
   }
   if (shrinking.value) {
-    // Same stagger as the grow: words shrink back in the order they grew.
-    return {'animation-delay': `${index * WORD_DELAY_MS}ms`};
+    // The whole line shrinks together, no per-word stagger.
+    return {'animation-delay': '0ms'};
   }
   return {
     'transition-delay': `${index * 0.05}s`,
@@ -411,8 +411,9 @@ function goToTime() {
   to { font-size: 1em; }
 }
 
-// Shrink back when the line ends: the mirror of word-pop. The line is
-// already 3rem here, so full size is 4/3em; same duration, easing, stagger.
+// Shrink back when the line ends: every word at once, so the line shrinks as
+// one. The line is already 3rem here, so full size is 4/3em; same duration
+// and easing as word-pop.
 .previous.shrinking .word-pop {
   animation: word-shrink 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
 }
