@@ -173,13 +173,29 @@ onBeforeUnmount(() => {
     :style="containerStyle"
   >
     <LoadingKaomoji v-if="fetching==='fetching'"/>
-    <div v-else-if="!lines && !lyrics"
-         class="text-lyrics description ytmusic-description-shelf-renderer"
-         :style="{display: 'inline-flex',
-              'justify-content': 'center',
-              width: '100%',
-              'user-select': 'none'}">
-      ＼(〇_ｏ)／
+    <div v-else-if="!lines && !lyrics" class="col-12 no-lyrics">
+      <!-- Same outline as the lyrics (see SyncedLine), sized for 2rem text. -->
+      <svg class="no-lyrics-defs" width="0" height="0" aria-hidden="true">
+        <filter id="no-lyrics-outline" x="-20%" y="-50%" width="140%" height="200%"
+                color-interpolation-filters="sRGB">
+          <feFlood flood-color="#000" result="black"/>
+          <feOffset in="SourceAlpha" dx="8" dy="8" result="dropOffset"/>
+          <feGaussianBlur in="dropOffset" stdDeviation="4" result="dropBlur"/>
+          <feComposite in="black" in2="dropBlur" operator="in" result="drop"/>
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="grown"/>
+          <feGaussianBlur in="grown" stdDeviation="1.2" result="grownBlur"/>
+          <feComponentTransfer in="grownBlur" result="outlineAlpha">
+            <feFuncA type="linear" slope="4.96" intercept="-0.289"/>
+          </feComponentTransfer>
+          <feComposite in="black" in2="outlineAlpha" operator="in" result="outline"/>
+          <feMerge>
+            <feMergeNode in="drop"/>
+            <feMergeNode in="outline"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </svg>
+      No lyrics found
     </div>
 
     <div v-else-if="lines" :key="paramsKey">
@@ -194,4 +210,21 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* Same look as an upcoming lyric line (SyncedLine), smaller. */
+.no-lyrics {
+  font-family: Verdana, sans-serif;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  user-select: none;
+  filter: url(#no-lyrics-outline);
+}
+
+.no-lyrics-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 </style>
