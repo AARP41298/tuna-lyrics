@@ -55,18 +55,26 @@ const WORD_DELAY_MS = 100;
 // How far into the line we already were when it became current (e.g. page
 // opened or seeked mid-line); a negative animation-delay skips that part.
 const enteredAt = ref(0);
-watch(status, (s) => {
+// The shrink back plays only when the line was actually current; a line that
+// goes straight from upcoming to previous (seek) never grew.
+const shrinking = ref(false);
+watch(status, (s, old) => {
   if (s === 'current') enteredAt.value = props.current - props.line.timeInMs;
+  shrinking.value = s === 'previous' && old === 'current';
 }, {immediate: true});
 
 function wordStyle(index: number) {
-  if (status.value !== 'current') {
-    return {
-      'transition-delay': `${index * 0.05}s`,
-      'animation-delay': `${index * 0.05}s`,
-    };
+  if (status.value === 'current') {
+    return {'animation-delay': `${index * WORD_DELAY_MS - enteredAt.value}ms`};
   }
-  return {'animation-delay': `${index * WORD_DELAY_MS - enteredAt.value}ms`};
+  if (shrinking.value) {
+    // Same stagger as the grow: words shrink back in the order they grew.
+    return {'animation-delay': `${index * WORD_DELAY_MS}ms`};
+  }
+  return {
+    'transition-delay': `${index * 0.05}s`,
+    'animation-delay': `${index * 0.05}s`,
+  };
 }
 
 const wordRefs = ref<(HTMLElement | null)[]>([])
@@ -334,7 +342,7 @@ function goToTime() {
     <div
       v-else
       ref="lineBox"
-      :class="'synced-line '+status"
+      :class="['synced-line', status, {shrinking}]"
       @click="goToTime()">
       <div dir="auto" class="description ytmusic-description-shelf-renderer">
         <!--TODO: configurable showTimeCodes
@@ -400,6 +408,17 @@ function goToTime() {
 
 @keyframes word-pop {
   from { font-size: 0.75em; }
+  to { font-size: 1em; }
+}
+
+// Shrink back when the line ends: the mirror of word-pop. The line is
+// already 3rem here, so full size is 4/3em; same duration, easing, stagger.
+.previous.shrinking .word-pop {
+  animation: word-shrink 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes word-shrink {
+  from { font-size: calc(4em / 3); }
   to { font-size: 1em; }
 }
 
