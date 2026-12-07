@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {onBeforeUnmount, ref} from "vue";
+import {computed, onBeforeUnmount, ref, watch} from "vue";
 
 
 import LoadingKaomoji from "components/LoadingKaomoji.vue";
@@ -12,8 +12,15 @@ import {useRoute} from "vue-router";
 
 const route = useRoute();
 // Korean romanizer: laotouzi (default, as sung) or ?koreanRomanizer=es-hangul
-// (Revised Romanization). Set before the lines mount and romanize.
-setKoreanRomanizer(route.query.koreanRomanizer === 'es-hangul' ? 'es-hangul' : 'laotouzi');
+// (Revised Romanization). Set before the lines (re)mount and romanize.
+watch(() => route.query.koreanRomanizer, (value) => {
+  setKoreanRomanizer(value === 'es-hangul' ? 'es-hangul' : 'laotouzi');
+}, {immediate: true});
+
+// Params are read when a line mounts. Editing the URL (e.g. adding ?focus=top)
+// only changes the hash, so remount the lines with the new params instead of
+// needing a page reload; the fetched lyrics and the clock are kept.
+const paramsKey = computed(() => JSON.stringify(route.query));
 
 // ?sideMargin=50 (px) or any CSS length (5%, 3vw, 2rem): space kept free on
 // the left and right; lines wrap inside it.
@@ -26,12 +33,12 @@ function sideMarginCss(): string {
 }
 // ?focus=top scrolls the current line to the top (see SyncedLine), so the
 // last lines need a full screen of room below to get there.
-const containerStyle = {
+const containerStyle = computed(() => ({
   paddingTop: '50vh',
   paddingBottom: route.query.focus === 'top' ? '100vh' : '50vh',
   paddingLeft: sideMarginCss(),
   paddingRight: sideMarginCss(),
-};
+}));
 
 const currentTime = ref(0);
 // const FETCH_URL = 'http://localhost:1608/';
@@ -175,7 +182,7 @@ onBeforeUnmount(() => {
       ＼(〇_ｏ)／
     </div>
 
-    <div v-else-if="lines">
+    <div v-else-if="lines" :key="paramsKey">
       <SyncedLine
         v-for="(l, i) in lines" :key="i"
         :line="l"
