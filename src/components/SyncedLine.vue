@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch} from 'vue'
 
 import type {LineLyrics} from "src/plugins/synced-lyrics/types";
 import {
@@ -236,6 +236,52 @@ function lockWraps() {
 window.addEventListener('resize', lockWraps);
 onBeforeUnmount(() => window.removeEventListener('resize', lockWraps));
 
+/*
+ * Outline (ported from html5-render): an SVG filter instead of a ring of 32
+ * offset text-shadows. The shadows stack each glyph's antialiased edge, so
+ * the edge turns opaque and stair-stepped. The filter grows the glyph alpha
+ * by half the width (feMorphology), blurs by the other half and cuts where a
+ * straight edge sits exactly one width out: round corners like the old ring,
+ * one ~1px antialiased edge. The drop shadow moves into the same filter.
+ *
+ * Widths match the old ring, 0.05rem + 0.05em of each row's font size, so
+ * they're re-read from the rows whenever the line changes state.
+ */
+const outlineId = `lyric-outline-${useId()}`;
+const kanjiRow = ref<HTMLElement | null>(null);
+const romajiRow = ref<HTMLElement | null>(null);
+const kanjiFontPx = ref(48);
+const romajiFontPx = ref(48);
+/** Blur at Φ(-1) ≈ 0.159 puts a straight edge one blur-σ out from the dilated shape. */
+const OUTLINE_CUT = 0.159;
+/** Old drop shadow: text-shadow .5rem .5rem .5rem (CSS blur = 2σ). */
+const DROP_OFFSET_PX = 8;
+const DROP_SIGMA_PX = 4;
+
+function readRowFonts() {
+  if (kanjiRow.value) kanjiFontPx.value = parseFloat(getComputedStyle(kanjiRow.value).fontSize);
+  if (romajiRow.value) romajiFontPx.value = parseFloat(getComputedStyle(romajiRow.value).fontSize);
+}
+watch([status, small, showRomanji], () => nextTick(readRowFonts));
+onMounted(() => nextTick(readRowFonts));
+
+function outlineParams(fontPx: number) {
+  const width = 0.8 + 0.05 * fontPx; // 0.05rem + 0.05em
+  const half = width / 2;
+  // ~1px transition: the blurred edge's slope at the cut is φ(1)/σ ≈ 0.242/σ.
+  const slope = Math.max(1, half / 0.242);
+  return {
+    dilate: half.toFixed(2),
+    blur: half.toFixed(2),
+    slope: slope.toFixed(2),
+    intercept: (0.5 - slope * OUTLINE_CUT).toFixed(3),
+  };
+}
+const outlineFilters = computed(() => [
+  {id: `${outlineId}-k`, ...outlineParams(kanjiFontPx.value)},
+  {id: `${outlineId}-r`, ...outlineParams(romajiFontPx.value)},
+]);
+
 onMounted(() => {
   if (durationDiv.value) {
     durationDiv.value.style.setProperty(
@@ -257,6 +303,30 @@ function goToTime() {
 
 <template>
   <div ref="refLine" class="col-12" :style="{'opacity': opacity}">
+    <svg class="lyric-outline-defs" width="0" height="0" aria-hidden="true">
+      <filter
+        v-for="f in outlineFilters" :key="f.id"
+        :id="f.id"
+        x="-20%" y="-50%" width="140%" height="200%"
+        color-interpolation-filters="sRGB"
+      >
+        <feFlood flood-color="#000" result="black"/>
+        <feOffset in="SourceAlpha" :dx="DROP_OFFSET_PX" :dy="DROP_OFFSET_PX" result="dropOffset"/>
+        <feGaussianBlur in="dropOffset" :stdDeviation="DROP_SIGMA_PX" result="dropBlur"/>
+        <feComposite in="black" in2="dropBlur" operator="in" result="drop"/>
+        <feMorphology in="SourceAlpha" operator="dilate" :radius="f.dilate" result="grown"/>
+        <feGaussianBlur in="grown" :stdDeviation="f.blur" result="grownBlur"/>
+        <feComponentTransfer in="grownBlur" result="outlineAlpha">
+          <feFuncA type="linear" :slope="f.slope" :intercept="f.intercept"/>
+        </feComponentTransfer>
+        <feComposite in="black" in2="outlineAlpha" operator="in" result="outline"/>
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </svg>
 
     <div v-if="!text">
 
@@ -277,7 +347,8 @@ function goToTime() {
           class="text-lyrics texto-con-borde-grueso"
           ref="durationDiv"
         >
-        <span :class="'row justify-center ' +small">
+        <span ref="kanjiRow" :class="'row justify-center ' +small"
+              :style="{filter: `url(#${outlineId}-k)`}">
           <template v-for="(word, index) in onlyKanjis.split(' ')" :key="index">
             <span v-if="kanjiBreaks.has(index)" class="line-break"/>
             <span
@@ -293,7 +364,8 @@ function goToTime() {
         </span>
 
           <!--        TODO: config()?.romanization-->
-          <span class="romaji row justify-center texto-con-borde-grueso"
+          <span ref="romajiRow" class="romaji row justify-center texto-con-borde-grueso"
+                :style="{filter: `url(#${outlineId}-r)`}"
                 v-if="showRomanji">
             <template v-for="(word, index) in romanization.split(' ')" :key="index">
               <span v-if="romajiBreaks.has(index)" class="line-break"/>
@@ -403,11 +475,17 @@ function goToTime() {
   //paint-order: stroke fill;
 
 
-  @include math-text-outline( $offset: calc(0.05rem + 0.05em),
-  $color: black,
-  $num-steps: 32);
+  // Outline and drop shadow come from the SVG filter on each row; none
+  // here, or the line's own .5rem shadow would be inherited and doubled.
+  text-shadow: none;
+}
 
-
+.lyric-outline-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .texto-pokemon {
