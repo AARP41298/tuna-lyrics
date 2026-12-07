@@ -45,27 +45,28 @@ const opacity = computed(() => {
 // Word pop (ported from html5-render's grow): in the current line each word
 // starts at the upcoming size and grows to full size when it's reached.
 // LRCLib only times lines, so words are reached WORD_DELAY_MS apart.
-// Scaled with transform instead of font-size so the line never re-wraps.
+// html5-render computes every frame from the clock, which suits its
+// frame-by-frame capture. Live, that relies on Vue landing a re-render every
+// frame, so it's a CSS animation instead (`.word-pop`, GROW_MS long), started
+// once when the line becomes current; the browser runs it at the display's
+// refresh rate. transform, not font-size, so the line never re-wraps.
 const WORD_DELAY_MS = 100;
-const GROW_MS = 450;
-const UNSUNG_SCALE = 3 / 4; // .upcoming 3rem / .current 4rem
 
-/** Fast start, soft landing, so the grow reads as motion rather than a jump. */
-function easeOutCubic(t: number) {
-  return 1 - (1 - t) ** 3;
-}
+// How far into the line we already were when it became current (e.g. page
+// opened or seeked mid-line); a negative animation-delay skips that part.
+const enteredAt = ref(0);
+watch(status, (s) => {
+  if (s === 'current') enteredAt.value = props.current - props.line.timeInMs;
+}, {immediate: true});
 
 function wordStyle(index: number) {
-  const delays = {
-    'transition-delay': `${index * 0.05}s`,
-    'animation-delay': `${index * 0.05}s`,
-  };
-  if (status.value !== 'current') return delays;
-
-  const elapsed = props.current - (props.line.timeInMs + index * WORD_DELAY_MS);
-  const t = Math.min(1, Math.max(0, elapsed / GROW_MS));
-  const scale = UNSUNG_SCALE + (1 - UNSUNG_SCALE) * easeOutCubic(t);
-  return {...delays, transform: `scale(${scale})`, 'transform-origin': 'center bottom'};
+  if (status.value !== 'current') {
+    return {
+      'transition-delay': `${index * 0.05}s`,
+      'animation-delay': `${index * 0.05}s`,
+    };
+  }
+  return {'animation-delay': `${index * WORD_DELAY_MS - enteredAt.value}ms`};
 }
 
 const wordRefs = ref<(HTMLElement | null)[]>([])
@@ -228,6 +229,7 @@ function goToTime() {
         <span :class="'row justify-center ' +small">
           <span v-for="(word, index) in onlyKanjis.split(' ')" :key="index"
                 :ref="el=>setWordRef(el,index)"
+                :class="{'word-pop': !small}"
                 :style="small ? { 'transition-delay': `${index * 0.05}s`,
                       'animation-delay': `${index * 0.05}s`,} : wordStyle(index)">
 <!--                      <yt-formatted-string>-->
@@ -240,6 +242,7 @@ function goToTime() {
           <span class="romaji row justify-center texto-con-borde-grueso"
                 v-if="showRomanji">
             <span v-for="(word, index) in romanization.split(' ')" :key="index"
+                  class="word-pop"
                   :style="wordStyle(index)">
   <!--                      <yt-formatted-string>-->
                   {{ word }}&ensp;
@@ -259,6 +262,18 @@ function goToTime() {
 <style scoped lang="scss">
 @use "sass:math";
 @use 'sass:list';
+
+// Word pop: upcoming size (3rem of 4rem) to full, ease-out cubic.
+// `both` holds the small size during the delay and the full size after.
+.current .word-pop {
+  animation: word-pop 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  transform-origin: center bottom;
+}
+
+@keyframes word-pop {
+  from { transform: scale(0.75); }
+  to { transform: scale(1); }
+}
 
 .current {
   font-weight: bold;
