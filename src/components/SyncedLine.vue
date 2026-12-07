@@ -91,7 +91,11 @@ function scrollToLine(behavior: ScrollBehavior) {
   refLine.value?.scrollIntoView({behavior, block: focusTop ? "start" : "center"})
 }
 watch(status, () => {
-  if (status.value === 'current') scrollToLine("smooth")
+  // After the DOM update, so the line above already has its finished height
+  // and this one its current height (row heights don't move while the words
+  // animate, see `.text-lyrics .row`); scrolling earlier aimed at the old
+  // layout and the line ended up past the top / below the middle.
+  if (status.value === 'current') void nextTick(() => scrollToLine("smooth"))
 })
 // A line that's already current when it mounts (overlay loaded mid-line or
 // while paused) never sees the status change, so bring it into view here,
@@ -455,8 +459,12 @@ function goToTime() {
 // 0.25em of leading = the old 0.5em gap. 1.25, not tighter: Verdana's
 // glyph box is ~1.22em and Hangul fallback fonts can be taller, so less
 // lets rows run into each other.
+// 1.25em, not 1.25: a length is resolved on the row and inherited by the
+// words as px, so a row's height follows the line's state (current/previous)
+// and stays put while its words grow or shrink. A plain number would scale
+// with each word's animated font size and move every line below mid-scroll.
 .text-lyrics .row {
-  line-height: 1.25;
+  line-height: 1.25em;
 }
 
 .synced-line {
