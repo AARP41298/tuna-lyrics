@@ -300,9 +300,12 @@ function outlineParams(fontPx: number) {
     intercept: (0.5 - slope * OUTLINE_CUT).toFixed(3),
   };
 }
+// One filter for the whole line (both rows), so every outline sits under
+// every row's glyphs: with a filter per row, the romaji row's outline and
+// drop shadow painted over the bottom of the row above. Width follows the
+// bigger of the two rows.
 const outlineFilters = computed(() => [
-  {id: `${outlineId}-k`, ...outlineParams(kanjiFontPx.value)},
-  {id: `${outlineId}-r`, ...outlineParams(romajiFontPx.value)},
+  {id: outlineId, ...outlineParams(Math.max(kanjiFontPx.value, showRomanji.value ? romajiFontPx.value : 0))},
 ]);
 
 onMounted(() => {
@@ -369,9 +372,9 @@ function goToTime() {
         <div
           class="text-lyrics texto-con-borde-grueso"
           ref="durationDiv"
+          :style="{filter: `url(#${outlineId})`}"
         >
-        <span ref="kanjiRow" :class="'row justify-center ' +small"
-              :style="{filter: `url(#${outlineId}-k)`}">
+        <span ref="kanjiRow" :class="'row justify-center ' +small">
           <template v-for="(word, index) in onlyKanjis.split(' ')" :key="index">
             <span v-if="kanjiBreaks.has(index)" class="line-break"/>
             <span
@@ -388,7 +391,6 @@ function goToTime() {
 
           <!--        TODO: config()?.romanization-->
           <span ref="romajiRow" class="romaji row justify-center texto-con-borde-grueso"
-                :style="{filter: `url(#${outlineId}-r)`}"
                 v-if="showRomanji">
             <template v-for="(word, index) in romanization.split(' ')" :key="index">
               <span v-if="romajiBreaks.has(index)" class="line-break"/>
@@ -449,14 +451,16 @@ function goToTime() {
 
 // Rows of the same lyric line (wraps and the romaji) sit close together;
 // the padding puts back the rest of the old 1.5 line-height between lines,
-// so different lines stay as far apart as before: 2 × 0.175em + the
-// 0.15em of leading = the old 0.5em gap.
+// so different lines stay as far apart as before: 2 × 0.125em + the
+// 0.25em of leading = the old 0.5em gap. 1.25, not tighter: Verdana's
+// glyph box is ~1.22em and Hangul fallback fonts can be taller, so less
+// lets rows run into each other.
 .text-lyrics .row {
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .synced-line {
-  padding-block: 0.175em;
+  padding-block: 0.125em;
 }
 
 .current {
