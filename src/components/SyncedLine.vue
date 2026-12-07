@@ -47,8 +47,13 @@ const opacity = computed(() => {
 // LRCLib only times lines, so words are reached WORD_DELAY_MS apart.
 // Scaled with transform instead of font-size so the line never re-wraps.
 const WORD_DELAY_MS = 100;
-const GROW_MS = 100;
+const GROW_MS = 450;
 const UNSUNG_SCALE = 3 / 4; // .upcoming 3rem / .current 4rem
+
+/** Fast start, soft landing, so the grow reads as motion rather than a jump. */
+function easeOutCubic(t: number) {
+  return 1 - (1 - t) ** 3;
+}
 
 function wordStyle(index: number) {
   const delays = {
@@ -59,7 +64,7 @@ function wordStyle(index: number) {
 
   const elapsed = props.current - (props.line.timeInMs + index * WORD_DELAY_MS);
   const t = Math.min(1, Math.max(0, elapsed / GROW_MS));
-  const scale = UNSUNG_SCALE + (1 - UNSUNG_SCALE) * t;
+  const scale = UNSUNG_SCALE + (1 - UNSUNG_SCALE) * easeOutCubic(t);
   return {...delays, transform: `scale(${scale})`, 'transform-origin': 'center bottom'};
 }
 
