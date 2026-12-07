@@ -32,10 +32,11 @@ function sideMarginCss(): string {
   if (/^\d+(\.\d+)?(px|%|vw|vh|em|rem)$/.test(value)) return value;
   return '0px';
 }
-// ?focus=top scrolls the current line to the top (see SyncedLine), so the
-// last lines need a full screen of room below to get there.
+// ?focus=top scrolls the current line to the top (see SyncedLine): no room
+// above, so the messages and the lines before the first one starts sit at
+// the top too, and a full screen of room below so the last lines get there.
 const containerStyle = computed(() => ({
-  paddingTop: '50vh',
+  paddingTop: route.query.focus === 'top' ? '0px' : '50vh',
   paddingBottom: route.query.focus === 'top' ? '100vh' : '50vh',
   paddingLeft: sideMarginCss(),
   paddingRight: sideMarginCss(),
