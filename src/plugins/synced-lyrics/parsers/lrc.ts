@@ -3,13 +3,13 @@ interface LRCTag {
   value: string;
 }
 
-export interface LRCLine {
+interface LRCLine {
   time: string;
   timeInMs: number;
   duration: number;
   text: string;
+  words: { timeInMs: number; word: string }[];
 }
-
 
 interface LRC {
   tags: LRCTag[];
@@ -17,7 +17,11 @@ interface LRC {
 }
 
 const tagRegex = /^\[(?<tag>\w+):\s*(?<value>.+?)\s*\]$/;
-const lyricRegex = /^\[(?<minutes>\d+):(?<seconds>\d+)\.(?<milliseconds>\d+)\](?<text>.+)$/;
+// prettier-ignore
+const timestampRegex = /^\[(?<minutes>\d+):(?<seconds>\d+)\.(?<centiseconds>\d+)\]/m;
+
+// prettier-ignore
+const wordRegex = /<(?<minutes>\d+):(?<seconds>\d+)\.(?<centiseconds>\d+)> *(?<word>\w+)/g;
 
 export const LRC = {
   parse: (text: string): LRC => {
@@ -27,18 +31,33 @@ export const LRC = {
     };
 
     let offset = 0;
-    let previousLine: LRCLine | null = null;
 
-    for (const line of text.split('\n')) {
-      if (!line.trim().startsWith('[')) continue;
+    for (let line of text.split('\n')) {
+      line = line.trim();
+      if (!line.startsWith('[')) continue;
 
-      const lyric = line.match(lyricRegex)?.groups;
+      const timestamps = [];
+      // Named groups always exist when the regex matches (cast for noUncheckedIndexedAccess).
+      let match: Record<'minutes' | 'seconds' | 'centiseconds', string> | undefined;
+      while ((match = line.match(timestampRegex)?.groups as typeof match)) {
+        const { minutes, seconds, centiseconds } = match;
+        const milliseconds = match.centiseconds.padEnd(3, '0');
+        const timeInMs =
+          ((parseInt(minutes) * 60) * 1000) +
+          (parseInt(seconds) * 1000) +
+          parseInt(milliseconds);
 
-      if (!lyric) {
-        const tag = line.match(tagRegex)?.groups;
+        timestamps.push({
+          time: `${minutes}:${seconds}:${centiseconds}`,
+          timeInMs,
+        });
 
-        if (tag && tag.value && tag.tag) {
-          offset = parseInt(tag.value);
+        line = line.replace(timestampRegex, '');
+      }
+
+      if (!timestamps.length) {
+        const tag = line.match(tagRegex)?.groups as Record<'tag' | 'value', string> | undefined;
+        if (tag) {
           if (tag.tag === 'offset') {
             offset = parseInt(tag.value);
             continue;
@@ -52,41 +71,54 @@ export const LRC = {
         continue;
       }
 
-      const {minutes, seconds, milliseconds, text} = lyric;
+      let text = line.trim();
+      const words = Array.from(text.matchAll(wordRegex), ({ groups }) => {
+        const { minutes, seconds, centiseconds, word } =
+          groups as Record<'minutes' | 'seconds' | 'centiseconds' | 'word', string>;
+        const milliseconds = centiseconds.padEnd(3, '0');
+        const timeInMs =
+          ((parseInt(minutes) * 60) * 1000) +
+          (parseInt(seconds) * 1000) +
+          parseInt(milliseconds);
 
-      if (!minutes || !seconds || !milliseconds || !text) continue;
+        return { timeInMs, word };
+      });
 
-      const timeInMs =
-        parseInt(minutes) * 60 * 1000 +
-        parseInt(seconds) * 1000 +
-        parseInt(milliseconds);
-
-      const currentLine: LRCLine = {
-        time: `${minutes}:${seconds}:${milliseconds}`,
-        timeInMs,
-        text: text.trim(),
-        duration: Infinity,
-      };
-
-      if (previousLine) {
-        previousLine.duration = timeInMs - previousLine.timeInMs;
+      if (words.length) {
+        text = words.map(({ word }) => word).join(' ');
       }
 
-      previousLine = currentLine;
-      lrc.lines.push(currentLine);
+      for (const { time, timeInMs } of timestamps) {
+        lrc.lines.push({
+          time,
+          timeInMs,
+          text,
+          words,
+          duration: Infinity,
+        });
+      }
     }
 
-    for (const line of lrc.lines) {
-      line.timeInMs += offset;
+    lrc.lines.sort(({ timeInMs: timeA }, { timeInMs: timeB }) => timeA - timeB);
+    for (let i = 0; i < lrc.lines.length; i++) {
+      const current = lrc.lines[i]!;
+      const next = lrc.lines[i + 1];
+
+      current.timeInMs += offset;
+
+      if (next) {
+        current.duration = next.timeInMs - current.timeInMs;
+      }
     }
 
     const first = lrc.lines.at(0);
     if (first && first.timeInMs > 300) {
       lrc.lines.unshift({
-        time: '0:0:0',
+        time: '00:00:00',
         timeInMs: 0,
         duration: first.timeInMs,
         text: '',
+        words: [],
       });
     }
 

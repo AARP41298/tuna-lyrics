@@ -1,28 +1,21 @@
 import {jaroWinkler} from '@skyra/jaro-winkler';
 
 import {LRC} from '../parsers/lrc';
+import {LyricsFile} from '../parsers/lyricsfile';
 
 import type {LyricProvider, LyricResult, SearchSongInfo} from '../types';
+
+/*
+ * Kept in step with youtube-music's synced-lyrics LRCLib provider
+ * (src/plugins/synced-lyrics/providers/LRCLib.ts), so the overlay finds the
+ * same lyrics YouTube Music shows. Differences: no plugin config here, so
+ * showLyricsEvenIfInexact is a constant (true, YTM's default).
+ */
+const SHOW_LYRICS_EVEN_IF_INEXACT = true;
 
 export class LRCLib implements LyricProvider {
   name = 'LRCLib';
   baseUrl = 'https://lrclib.net';
-
-  async searchLyrics(query: URLSearchParams): Promise<LRCLIBSearchResponse> {
-    const response = await fetch(
-      `${this.baseUrl}/api/search?${query.toString()}`,
-    );
-
-    if (!response.ok) {
-      throw new Error(`bad HTTPStatus(${response.statusText})`);
-    }
-
-    const data = (await response.json()) as LRCLIBSearchResponse;
-    if (!data || !Array.isArray(data)) {
-      throw new Error(`Expected an array, instead got ${typeof data}`);
-    }
-    return data;
-  }
 
   async search({
                  title,
@@ -37,152 +30,170 @@ export class LRCLib implements LyricProvider {
       track_name: title,
     });
 
-    if (album) {
-      query.set('album_name', album);
+    query.set('album_name', album!);
+    if (query.get('album_name') === 'undefined') {
+      query.delete('album_name');
     }
 
-    const queries = [query];
+    let url = `${this.baseUrl}/api/search?${query.toString()}`;
+    let response = await fetch(url);
 
-    const trackName = alternativeTitle || title;
-    let alternativeArtist = trackName.split(' - ')[0];
-    alternativeArtist =
-      alternativeArtist !== trackName ? alternativeArtist : undefined;
-
-    // Try to search with the alternative title (original language)
-    query = new URLSearchParams({q: `${trackName}`});
-    queries.push(query);
-
-    if (alternativeTitle) {
-      // If still no results, try with the original title as fallback
-      query = new URLSearchParams({q: title});
-      queries.push(query);
+    if (!response.ok) {
+      throw new Error(`bad HTTPStatus(${response.statusText})`);
     }
 
-    let filteredResults: LRCLIBSearchResponse = [];
-    const artists = artist.split(/[&,]/g).map((i: string) => i.trim());
-    if (alternativeArtist) {
-      artists.push(alternativeArtist);
+    let data = (await response.json()) as LRCLIBSearchResponse;
+    if (!data || !Array.isArray(data)) {
+      throw new Error(`Expected an array, instead got ${typeof data}`);
     }
 
-    for (const query of queries) {
-      const data = await this.searchLyrics(query);
-      if (data.length == 0) continue;
-
-      for (const item of data) {
-        const {artistName} = item;
-        const itemArtists = artistName.split(/[&,]/g).map((i) => i.trim());
-
-        // Try to match using artist name first
-        const permutations = [];
-        for (const artistA of artists) {
-          for (const artistB of itemArtists) {
-            permutations.push([artistA.toLowerCase(), artistB.toLowerCase()]);
-          }
-        }
-
-        for (const artistA of itemArtists) {
-          for (const artistB of artists) {
-            permutations.push([artistA.toLowerCase(), artistB.toLowerCase()]);
-          }
-        }
-
-        let ratio = Math.max(
-          ...permutations.map(([x, y]) => jaroWinkler(x!, y!)),
-        );
-
-        // If direct artist match is below threshold, and we have tags, try matching with tags
-        if (ratio <= 0.9 && tags && tags.length > 0) {
-          // Filter out the artist from tags to avoid duplicate comparisons
-          const filteredTags = tags.filter(
-            (tag: string) => tag.toLowerCase() !== artist.toLowerCase(),
-          );
-
-          const tagPermutations = [];
-          // Compare each tag with each item artist
-          for (const tag of filteredTags) {
-            for (const itemArtist of itemArtists) {
-              tagPermutations.push([
-                tag.toLowerCase(),
-                itemArtist.toLowerCase(),
-              ]);
-            }
-          }
-
-          // Compare each item artist with each tag
-          for (const itemArtist of itemArtists) {
-            for (const tag of filteredTags) {
-              tagPermutations.push([
-                itemArtist.toLowerCase(),
-                tag.toLowerCase(),
-              ]);
-            }
-          }
-
-          if (tagPermutations.length > 0) {
-            const tagRatio = Math.max(
-              ...tagPermutations.map(([x, y]) => jaroWinkler(x!, y!)),
-            );
-
-            // Use the best match ratio between direct artist match and tag match
-            ratio = Math.max(ratio, tagRatio);
-          }
-        }
-
-        if (ratio <= 0.9) continue;
-        filteredResults.push(item);
-      }
-      filteredResults = filteredResults.filter((lrc) => {
-        return Math.abs(lrc.duration - songDuration) < 15;
-      });
-      if (filteredResults.length == 0) continue;
-
-      filteredResults.sort(
-        (
-          {duration: durationA, syncedLyrics: lyricsA},
-          {duration: durationB, syncedLyrics: lyricsB},
-        ) => {
-          const hasLyricsA = lyricsA != null && lyricsA !== '';
-          const hasLyricsB = lyricsB != null && lyricsB !== '';
-          const left = Math.abs(durationA - songDuration);
-          const right = Math.abs(durationB - songDuration);
-
-          if (hasLyricsA !== hasLyricsB) {
-            return hasLyricsB ? 1 : -1;
-          }
-
-          return left - right;
-        },
-      );
-
-      const closestResult = filteredResults[0]!;
-
-
-      if (closestResult.instrumental) {
+    if (data.length === 0) {
+      if (!SHOW_LYRICS_EVEN_IF_INEXACT) {
         return null;
       }
 
-      const raw = closestResult.syncedLyrics;
-      const plain = closestResult.plainLyrics;
-      if (!raw && !plain) {
-        continue;
+      // Try to search with the alternative title (original language)
+      const trackName = alternativeTitle || title;
+      query = new URLSearchParams({q: `${trackName}`});
+      url = `${this.baseUrl}/api/search?${query.toString()}`;
+
+      response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`bad HTTPStatus(${response.statusText})`);
       }
 
-      return {
-        title: closestResult.trackName,
-        artists: closestResult.artistName.split(/[&,]/g),
-        lines: raw
-          ? LRC.parse(raw).lines.map((l) => ({
-            ...l,
-            status: 'upcoming' as const,
-          }))
-          : undefined,
-        lyrics: plain,
-      };
+      data = (await response.json()) as LRCLIBSearchResponse;
+      if (!Array.isArray(data)) {
+        throw new Error(`Expected an array, instead got ${typeof data}`);
+      }
+
+      // If still no results, try with the original title as fallback
+      if (data.length === 0 && alternativeTitle) {
+        query = new URLSearchParams({q: title});
+        url = `${this.baseUrl}/api/search?${query.toString()}`;
+
+        response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`bad HTTPStatus(${response.statusText})`);
+        }
+
+        data = (await response.json()) as LRCLIBSearchResponse;
+        if (!Array.isArray(data)) {
+          throw new Error(`Expected an array, instead got ${typeof data}`);
+        }
+      }
     }
 
-    return null;
-  }
+    const filteredResults = [];
+    for (const item of data) {
+      const {artistName} = item;
 
+      const artists = artist.split(/[&,]/g).map((i) => i.trim());
+      const itemArtists = artistName.split(/[&,]/g).map((i) => i.trim());
+
+      // Try to match using artist name first
+      const permutations = [];
+      for (const artistA of artists) {
+        for (const artistB of itemArtists) {
+          permutations.push([artistA.toLowerCase(), artistB.toLowerCase()]);
+        }
+      }
+
+      for (const artistA of itemArtists) {
+        for (const artistB of artists) {
+          permutations.push([artistA.toLowerCase(), artistB.toLowerCase()]);
+        }
+      }
+
+      let ratio = Math.max(...permutations.map(([x, y]) => jaroWinkler(x!, y!)));
+
+      // If direct artist match is below threshold and we have tags, try matching with tags
+      if (ratio <= 0.9 && tags && tags.length > 0) {
+        // Filter out the artist from tags to avoid duplicate comparisons
+        const filteredTags = tags.filter(
+          (tag) => tag.toLowerCase() !== artist.toLowerCase(),
+        );
+
+        const tagPermutations = [];
+        // Compare each tag with each item artist
+        for (const tag of filteredTags) {
+          for (const itemArtist of itemArtists) {
+            tagPermutations.push([tag.toLowerCase(), itemArtist.toLowerCase()]);
+          }
+        }
+
+        // Compare each item artist with each tag
+        for (const itemArtist of itemArtists) {
+          for (const tag of filteredTags) {
+            tagPermutations.push([itemArtist.toLowerCase(), tag.toLowerCase()]);
+          }
+        }
+
+        if (tagPermutations.length > 0) {
+          const tagRatio = Math.max(
+            ...tagPermutations.map(([x, y]) => jaroWinkler(x!, y!)),
+          );
+
+          // Use the best match ratio between direct artist match and tag match
+          ratio = Math.max(ratio, tagRatio);
+        }
+      }
+
+      if (ratio <= 0.9) continue;
+      filteredResults.push(item);
+    }
+
+    filteredResults.sort(({duration: durationA}, {duration: durationB}) => {
+      const left = Math.abs(durationA - songDuration);
+      const right = Math.abs(durationB - songDuration);
+
+      return left - right;
+    });
+
+    const closestResult = filteredResults[0];
+    if (!closestResult) {
+      return null;
+    }
+
+    if (Math.abs(closestResult.duration - songDuration) > 15) {
+      return null;
+    }
+
+    if (closestResult.instrumental) {
+      return null;
+    }
+
+    const raw = closestResult.syncedLyrics;
+    const lyricsfile = closestResult.lyricsfile;
+    const plain = closestResult.plainLyrics;
+    if (!raw && !lyricsfile && !plain) {
+      return null;
+    }
+
+    const timedLines = (() => {
+      if (lyricsfile) {
+        try {
+          const parsed = LyricsFile.parse(lyricsfile).lines;
+          if (parsed.length) return parsed;
+        } catch {
+          // Fall back to LRC if the lyricsfile payload cannot be parsed.
+        }
+      }
+
+      if (raw) return LRC.parse(raw).lines;
+      return undefined;
+    })();
+
+    return {
+      title: closestResult.trackName,
+      artists: closestResult.artistName.split(/[&,]/g),
+      lines: timedLines?.map((l) => ({
+        ...l,
+        status: 'upcoming' as const,
+      })),
+      lyrics: plain,
+    };
+  }
 }
 
 type LRCLIBSearchResponse = {
@@ -195,4 +206,5 @@ type LRCLIBSearchResponse = {
   instrumental: boolean;
   plainLyrics: string;
   syncedLyrics: string;
+  lyricsfile?: string | null;
 }[];
