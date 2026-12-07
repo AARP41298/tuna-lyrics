@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, onMounted, onUnmounted} from "vue";
+import OverlayMessage from "components/OverlayMessage.vue";
 
 const states = [
   '(>_<)',
@@ -27,21 +28,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="text-lyrics description ytmusic-description-shelf-renderer"
-       :style="{display: 'inline-flex',
-      'justify-content': 'center',
-          width: '100%',
-          'user-select': 'none'}">
-    {{ states[counter % states.length] }}
-  </div>
-  <!--  <div
-      class="text-lyrics description ytmusic-description-shelf-renderer"
-      :style="{display: 'inline-flex',
-      'justify-content': 'center',
-          width: '100%',
-          'user-select': 'none'}">
-        {{ states[counter % states.length]}}
-    </div>-->
+  <OverlayMessage>{{ states[counter % states.length] }}</OverlayMessage>
 </template>
 
 <style scoped>
