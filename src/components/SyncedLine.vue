@@ -83,14 +83,25 @@ const setWordRef = (el: unknown, index: number) => {
 }
 
 const refLine = ref<HTMLDivElement | undefined>(undefined);
+// ?focus=top keeps the current line at the top of the overlay instead of the
+// middle, so a short overlay doesn't cut long (multi-row) lines.
+const focusTop = route.query.focus === 'top';
+const RELAYOUT_EVENT = 'lyrics-relayout';
+function scrollToLine(behavior: ScrollBehavior) {
+  refLine.value?.scrollIntoView({behavior, block: focusTop ? "start" : "center"})
+}
 watch(status, () => {
-  if (status.value === 'current') {
-    refLine.value?.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    })
-  }
+  if (status.value === 'current') scrollToLine("smooth")
 })
+// A line that's already current when it mounts (overlay loaded mid-line or
+// while paused) never sees the status change, so bring it into view here,
+// and again whenever a line re-lays out (lockWraps) and may have moved it.
+function keepCurrentInView() {
+  if (status.value === 'current') scrollToLine("instant")
+}
+onMounted(() => nextTick(keepCurrentInView))
+window.addEventListener(RELAYOUT_EVENT, keepCurrentInView)
+onBeforeUnmount(() => window.removeEventListener(RELAYOUT_EVENT, keepCurrentInView))
 
 const bigbangWords = [
   'BIG',
@@ -239,6 +250,10 @@ function lockWraps() {
   kanjiBreaks.value = small.value ? new Set() : rowBreaks(copy.querySelector('.row:not(.romaji)'));
   romajiBreaks.value = rowBreaks(copy.querySelector('.romaji'));
   copy.remove();
+
+  // The forced breaks can change this line's height, which moves the current
+  // line when this one is above it: tell the current line to re-place itself.
+  void nextTick(() => window.dispatchEvent(new Event(RELAYOUT_EVENT)));
 }
 
 window.addEventListener('resize', lockWraps);
@@ -430,6 +445,18 @@ function goToTime() {
   height: 0;
   padding: 0;
   margin: 0;
+}
+
+// Rows of the same lyric line (wraps and the romaji) sit close together;
+// the padding puts back the rest of the old 1.5 line-height between lines,
+// so different lines stay as far apart as before: 2 × 0.175em + the
+// 0.15em of leading = the old 0.5em gap.
+.text-lyrics .row {
+  line-height: 1.15;
+}
+
+.synced-line {
+  padding-block: 0.175em;
 }
 
 .current {

@@ -15,6 +15,24 @@ const route = useRoute();
 // (Revised Romanization). Set before the lines mount and romanize.
 setKoreanRomanizer(route.query.koreanRomanizer === 'es-hangul' ? 'es-hangul' : 'laotouzi');
 
+// ?sideMargin=50 (px) or any CSS length (5%, 3vw, 2rem): space kept free on
+// the left and right; lines wrap inside it.
+function sideMarginCss(): string {
+  const raw = route.query.sideMargin;
+  const value = String((Array.isArray(raw) ? raw[0] : raw) ?? '').trim();
+  if (/^\d+(\.\d+)?$/.test(value)) return `${value}px`;
+  if (/^\d+(\.\d+)?(px|%|vw|vh|em|rem)$/.test(value)) return value;
+  return '0px';
+}
+// ?focus=top scrolls the current line to the top (see SyncedLine), so the
+// last lines need a full screen of room below to get there.
+const containerStyle = {
+  paddingTop: '50vh',
+  paddingBottom: route.query.focus === 'top' ? '100vh' : '50vh',
+  paddingLeft: sideMarginCss(),
+  paddingRight: sideMarginCss(),
+};
+
 const currentTime = ref(0);
 // const FETCH_URL = 'http://localhost:1608/';
 const protocol = window.location.protocol === 'https:' ? 'https' : 'http'
@@ -145,7 +163,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="lyric-container row justify-center"
-    style="padding-top: 50vh; padding-bottom: 50vh"
+    :style="containerStyle"
   >
     <LoadingKaomoji v-if="fetching==='fetching'"/>
     <div v-else-if="!lines && !lyrics"

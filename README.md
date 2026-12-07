@@ -31,6 +31,9 @@ You can personalize how the lyrics are visualized.
 | ----- | -------- | ----------- | ------ | ------ |
 | defaultText | The text to visualize if theres an empty line  |   ♪    | ![image](https://github.com/user-attachments/assets/483d8dbc-366a-4b58-a2d7-7d1c7a4ff56e) | defaultText=🎵 ![image](https://github.com/user-attachments/assets/0e66dce0-7faf-4b8e-ab50-8578b9d9fcb9) |
 |   smallKanji  | Makes kanji smaller | false | ![image](https://github.com/user-attachments/assets/9d054791-6488-4e2f-8666-8f93ce7fc800) | smallKanji=true ![image](https://github.com/user-attachments/assets/865eaf0b-91b8-41a5-ade4-e4cb2590758c) |
+| koreanRomanizer | Korean romanization: `laotouzi` ([McCune-Reischauer with sound changes](https://github.com/AARP41298/laotouzi2), as sung) or `es-hangul` (Revised Romanization) | laotouzi | sigani chinado naega sŏllel su itke | koreanRomanizer=es-hangul <br> siganni jinado naega seollel su itge |
+| focus | Where the current line is kept: `center` of the overlay, or `top` so a short overlay doesn't cut long lines | center | | focus=top |
+| sideMargin | Space kept free on the left and right; lines wrap inside it. A number is px; any CSS length works (`5%`, `3vw`, `2rem`) | 0 | | sideMargin=50 |
 ## How to use?
 Write them in the url like this: http://localhost:9000/#/?defaultText=🎵&smallKanji=true 
 
