@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, onMounted, ref, watch} from 'vue'
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
 import type {LineLyrics} from "src/plugins/synced-lyrics/types";
 import {
@@ -184,7 +184,57 @@ onMounted(async () => {
   if (smallKanji && showRomanji.value) {
     small.value = 'small'
   }
+
+  await nextTick()
+  lockWraps()
+  void document.fonts?.ready.then(lockWraps)
 })
+
+// Line breaks locked at full size (ported from html5-render's lockWraps).
+// Words grow from the upcoming size, and a small row fits more words, so
+// letting flex-wrap decide would move words to a new row mid-grow. Lay the
+// line out once as if current (full size, bold) in a hidden copy, note which
+// words start a row, and force those breaks in every state.
+const lineBox = ref<HTMLDivElement | null>(null);
+const kanjiBreaks = ref<Set<number>>(new Set());
+const romajiBreaks = ref<Set<number>>(new Set());
+
+function rowBreaks(row: Element | null): Set<number> {
+  const breaks = new Set<number>();
+  if (!row) return breaks;
+  let top: number | null = null;
+  Array.from(row.children).forEach((word, index) => {
+    const wordTop = (word as HTMLElement).offsetTop;
+    if (top !== null && wordTop > top + 1) breaks.add(index);
+    top = wordTop;
+  });
+  return breaks;
+}
+
+function lockWraps() {
+  const box = lineBox.value;
+  const host = refLine.value;
+  if (!box || !host || box.offsetWidth === 0) return;
+
+  const copy = box.cloneNode(true) as HTMLElement;
+  copy.className = 'synced-line current';
+  copy.querySelectorAll('.line-break').forEach((el) => el.remove());
+  copy.querySelectorAll<HTMLElement>('.word-pop').forEach((el) => {
+    el.style.animation = 'none';
+  });
+  Object.assign(copy.style, {
+    position: 'absolute', visibility: 'hidden', pointerEvents: 'none',
+    left: '0', top: '0', width: `${box.offsetWidth}px`,
+  });
+  host.appendChild(copy);
+
+  kanjiBreaks.value = small.value ? new Set() : rowBreaks(copy.querySelector('.row:not(.romaji)'));
+  romajiBreaks.value = rowBreaks(copy.querySelector('.romaji'));
+  copy.remove();
+}
+
+window.addEventListener('resize', lockWraps);
+onBeforeUnmount(() => window.removeEventListener('resize', lockWraps));
 
 onMounted(() => {
   if (durationDiv.value) {
@@ -213,6 +263,7 @@ function goToTime() {
     </div>
     <div
       v-else
+      ref="lineBox"
       :class="'synced-line '+status"
       @click="goToTime()">
       <div dir="auto" class="description ytmusic-description-shelf-renderer">
@@ -227,7 +278,9 @@ function goToTime() {
           ref="durationDiv"
         >
         <span :class="'row justify-center ' +small">
-          <span v-for="(word, index) in onlyKanjis.split(' ')" :key="index"
+          <template v-for="(word, index) in onlyKanjis.split(' ')" :key="index">
+            <span v-if="kanjiBreaks.has(index)" class="line-break"/>
+            <span
                 :ref="el=>setWordRef(el,index)"
                 :class="{'word-pop': !small}"
                 :style="small ? { 'transition-delay': `${index * 0.05}s`,
@@ -235,19 +288,21 @@ function goToTime() {
 <!--                      <yt-formatted-string>-->
                 {{ word }}&ensp;
             <!--                      </yt-formatted-string>-->
-          </span>
+            </span>
+          </template>
         </span>
 
           <!--        TODO: config()?.romanization-->
           <span class="romaji row justify-center texto-con-borde-grueso"
                 v-if="showRomanji">
-            <span v-for="(word, index) in romanization.split(' ')" :key="index"
-                  class="word-pop"
-                  :style="wordStyle(index)">
+            <template v-for="(word, index) in romanization.split(' ')" :key="index">
+              <span v-if="romajiBreaks.has(index)" class="line-break"/>
+              <span class="word-pop" :style="wordStyle(index)">
   <!--                      <yt-formatted-string>-->
                   {{ word }}&ensp;
               <!--                      </yt-formatted-string>-->
-            </span>
+              </span>
+            </template>
         </span>
 
         </div>
@@ -264,15 +319,25 @@ function goToTime() {
 @use 'sass:list';
 
 // Word pop: upcoming size (3rem of 4rem) to full, ease-out cubic.
+// font-size (em of the line's 4rem), so the &ensp; after each word grows
+// with it; rows stay put thanks to the locked .line-break elements.
 // `both` holds the small size during the delay and the full size after.
 .current .word-pop {
   animation: word-pop 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
-  transform-origin: center bottom;
 }
 
 @keyframes word-pop {
-  from { transform: scale(0.75); }
-  to { transform: scale(1); }
+  from { font-size: 0.75em; }
+  to { font-size: 1em; }
+}
+
+// Forced row break from lockWraps().
+.line-break {
+  flex-basis: 100%;
+  width: 100%;
+  height: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .current {
