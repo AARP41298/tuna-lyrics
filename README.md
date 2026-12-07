@@ -10,17 +10,16 @@ Inspired by https://github.com/univrsal/tuna \
 # Install
 1. Download from [releases](https://github.com/AARP41298/tuna-lyrics/releases)
 2. Unzip.
-3. Mount in an http server.
+3. Mount in an http server: install one of these, then double-click `Tuna Server.bat` in the unzipped folder.\
+   It uses the first one it finds and always serves on port 8000, so the OBS URL is the same with any of them: `http://localhost:8000/#/`
     - [simple-http-server](https://github.com/TheWaWaR/simple-http-server)
-      - Windows: `x86_64-pc-windows-msvc-simple-http-server.exe -i "C:\foo\bar\tuna-lyrics"`
-      - URL: `http://localhost:8000/#/`
     - [Python](https://www.python.org/)
-      - `py -m http.server --directory "C:\foo\bar\tuna-lyrics"`
-      - URL: `http://localhost:8000/#/`
-    - [Node](https://nodejs.org/es)
-      - `npm install --global serve`
-      - `serve "C:\foo\bar\tuna-lyrics"`
-      - URL: `http://localhost:3000/#/`
+    - [Node](https://nodejs.org/es): `npm install --global serve`
+
+   Or run one by hand:
+    - simple-http-server: `x86_64-pc-windows-msvc-simple-http-server.exe -i -p 8000 "C:\foo\bar\tuna-lyrics"`
+    - Python: `py -m http.server 8000 --directory "C:\foo\bar\tuna-lyrics"`
+    - Node: `serve -l 8000 "C:\foo\bar\tuna-lyrics"`
 4. Add a browser source in OBS using that URL.
 ![image](https://github.com/user-attachments/assets/a0e57ba9-51ba-440a-9a66-ffb6c7667ff4)
 

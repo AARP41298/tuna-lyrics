@@ -3,7 +3,7 @@
 
 import { defineConfig } from '#q-app/wrappers';
 import { fileURLToPath } from 'node:url';
-import { writeFileSync, existsSync, mkdirSync } from 'fs'
+import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs'
 import { join } from 'path'
 import {nodePolyfills} from "vite-plugin-node-polyfills";
 
@@ -49,21 +49,13 @@ export default defineConfig((ctx) => {
           mkdirSync(spaDir, { recursive: true })
         }
 
-        const bats=[
-          {filename: "Tuna Python Server.bat",
-            script: `@echo off
-py -m http.server
-pause`
-          },
-          {filename: "Tuna Node Server.bat",
-          script: `serve .`}
-        ]
-
-        for (const bat of bats){
-          const batPath = join(spaDir, bat.filename)
-          writeFileSync(batPath, bat.script, 'utf8')
-          console.log(`✅ Archivo creado: ${batPath}`)
-        }
+        // One launcher that finds whichever server is installed and always
+        // serves on port 8000. CRLF, so cmd reads labels and blocks reliably.
+        const batName = 'Tuna Server.bat'
+        const batPath = join(spaDir, batName)
+        const script = readFileSync(join('scripts', batName), 'utf8')
+        writeFileSync(batPath, script.replace(/\r?\n/g, '\r\n'), 'utf8')
+        console.log(`✅ Archivo creado: ${batPath}`)
 
       },
 
