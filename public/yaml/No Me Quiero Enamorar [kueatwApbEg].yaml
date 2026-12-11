@@ -1,0 +1,593 @@
+version: "1.0"
+metadata:
+  title: No Me Quiero Enamorar
+  artist: Kalimba
+  instrumental: false
+  album: Aerosoul
+  duration_ms: 218000
+  language: es
+lines:
+  - text: Yo no quería quererte
+    words:
+      - text: "Yo "
+        start_ms: 41123
+        end_ms: 41574
+      - text: "no "
+        start_ms: 41574
+        end_ms: 42074
+      - text: "quería "
+        start_ms: 42074
+        end_ms: 43430
+      - text: quererte
+        start_ms: 43430
+        end_ms: 45535
+    start_ms: 41123
+    end_ms: 45535
+  - text: Y no lo pude evitar
+    words:
+      - text: "Y "
+        start_ms: 47987
+      - text: "no "
+        start_ms: 48529
+      - text: "lo "
+        start_ms: 48941
+      - text: "pude "
+        start_ms: 49354
+        end_ms: 50099
+      - text: evitar
+        start_ms: 50099
+        end_ms: 52334
+    start_ms: 47987
+    end_ms: 52334
+  - text: Creí poder defenderme
+    words:
+      - text: "Creí "
+        start_ms: 54916
+        end_ms: 55816
+      - text: "poder "
+        start_ms: 55816
+        end_ms: 56627
+      - text: defenderme
+        start_ms: 56627
+        end_ms: 58821
+    start_ms: 54916
+    end_ms: 58821
+  - text: Pero a mi corazón
+    words:
+      - text: "Pero "
+        start_ms: 60272
+        end_ms: 60488
+      - text: "a "
+        start_ms: 60488
+        end_ms: 60675
+      - text: "mi "
+        start_ms: 60675
+        end_ms: 60927
+      - text: corazón
+        start_ms: 60927
+    start_ms: 60272
+    end_ms: 61838
+  - text: No lo puedes atar, uoh-oh-oh-oh
+    words:
+      - text: "No "
+        start_ms: 62511
+        end_ms: 62844
+      - text: "lo "
+        start_ms: 62844
+        end_ms: 63085
+      - text: "puedes "
+        start_ms: 63085
+        end_ms: 63939
+      - text: "atar, "
+        start_ms: 63939
+        end_ms: 66754
+      - text: uoh-
+        start_ms: 66754
+        end_ms: 67349
+      - text: oh-
+        start_ms: 67349
+        end_ms: 67804
+      - text: oh-
+        start_ms: 67804
+        end_ms: 68244
+      - text: oh
+        start_ms: 68244
+        end_ms: 68668
+    start_ms: 62511
+    end_ms: 68668
+  - text: Y yo no sé mi amor que hago buscándote
+    words:
+      - text: "Y "
+        start_ms: 68850
+        end_ms: 69085
+      - text: "yo "
+        start_ms: 69085
+        end_ms: 69270
+      - text: "no "
+        start_ms: 69270
+        end_ms: 69382
+      - text: "sé "
+        start_ms: 69382
+        end_ms: 69674
+      - text: "mi "
+        start_ms: 69674
+        end_ms: 69786
+      - text: "amor "
+        start_ms: 69786
+        end_ms: 70351
+      - text: "que "
+        start_ms: 70351
+        end_ms: 70565
+      - text: "hago "
+        start_ms: 70565
+        end_ms: 71013
+      - text: buscándote
+        start_ms: 71013
+        end_ms: 72524
+    start_ms: 68850
+    end_ms: 72524
+  - text: Uh
+    words: []
+    start_ms: 74402
+    end_ms: 75106
+  - text: Si te gano pierdo libertad, yeah
+    words:
+      - text: "Si "
+        start_ms: 75758
+      - text: "te "
+        start_ms: 76142
+      - text: "gano "
+        start_ms: 76360
+      - text: "pierdo "
+        start_ms: 76793
+      - text: "libertad, "
+        start_ms: 77429
+      - text: yeah
+        start_ms: 81076
+        end_ms: 81997
+    start_ms: 75758
+    end_ms: 81997
+  - text: Y yo no sé mi amor que hago
+    words:
+      - text: "Y "
+        start_ms: 82560
+        end_ms: 82782
+      - text: "yo "
+        start_ms: 82782
+        end_ms: 82928
+      - text: "no "
+        start_ms: 82928
+        end_ms: 83085
+      - text: "sé "
+        start_ms: 83085
+        end_ms: 83362
+      - text: "mi "
+        start_ms: 83362
+        end_ms: 83478
+      - text: "amor "
+        start_ms: 83478
+        end_ms: 84095
+      - text: "que "
+        start_ms: 84095
+        end_ms: 84303
+      - text: hago
+        start_ms: 84303
+        end_ms: 84753
+    start_ms: 82560
+    end_ms: 84753
+  - text: Besándote
+    words:
+      - text: Besándote
+        start_ms: 85119
+        end_ms: 86865
+    start_ms: 85119
+    end_ms: 86865
+  - text: Si yo no me quiero enamo-rar
+    words:
+      - text: "Si "
+        start_ms: 89462
+        end_ms: 89862
+      - text: "yo "
+        start_ms: 89862
+        end_ms: 90085
+      - text: "no "
+        start_ms: 90085
+        end_ms: 90289
+      - text: "me "
+        start_ms: 90289
+        end_ms: 90549
+      - text: "quiero "
+        start_ms: 90549
+      - text: enamo-
+        start_ms: 91098
+        end_ms: 92628
+      - text: rar
+        start_ms: 92628
+        end_ms: 95059
+    start_ms: 89462
+    end_ms: 95059
+  - text: ""
+    words: []
+    start_ms: 95059
+    end_ms: 100040
+  - text: Guardo en silencio mis besos
+    words:
+      - text: "Guardo "
+        start_ms: 100040
+        end_ms: 100414
+      - text: "en "
+        start_ms: 100414
+        end_ms: 100516
+      - text: "silencio "
+        start_ms: 100516
+        end_ms: 101624
+      - text: "mis "
+        start_ms: 101624
+        end_ms: 102113
+      - text: besos
+        start_ms: 102113
+        end_ms: 103649
+    start_ms: 100040
+    end_ms: 103649
+  - text: Despídete sin voltear
+    words:
+      - text: "Despídete "
+        start_ms: 106927
+        end_ms: 107968
+      - text: "sin "
+        start_ms: 107968
+        end_ms: 108465
+      - text: voltear
+        start_ms: 108465
+        end_ms: 109780
+    start_ms: 106927
+    end_ms: 109780
+  - text: Porque al besarte me pierdo
+    words:
+      - text: "Porque "
+        start_ms: 113206
+        end_ms: 113739
+      - text: "al "
+        start_ms: 113739
+        end_ms: 114030
+      - text: "besarte "
+        start_ms: 114030
+        end_ms: 115260
+      - text: "me "
+        start_ms: 115260
+        end_ms: 115754
+      - text: pierdo
+        start_ms: 115754
+        end_ms: 117190
+    start_ms: 113206
+    end_ms: 117190
+  - text: Pero a mi corazón
+    words:
+      - text: "Pero "
+        start_ms: 118510
+      - text: "a "
+        start_ms: 118897
+      - text: "mi "
+        start_ms: 119020
+      - text: corazón
+        start_ms: 119252
+        end_ms: 120034
+    start_ms: 118510
+    end_ms: 120034
+  - text: Quién le puede explicar, yeh yeah
+    words:
+      - text: "Quién "
+        start_ms: 120901
+        end_ms: 121138
+      - text: "le "
+        start_ms: 121138
+        end_ms: 121384
+      - text: "puede "
+        start_ms: 121384
+        end_ms: 121965
+      - text: "explicar, "
+        start_ms: 121965
+        end_ms: 125552
+      - text: "yeh "
+        start_ms: 125552
+        end_ms: 125916
+      - text: yeah
+        start_ms: 125916
+        end_ms: 126895
+    start_ms: 120901
+    end_ms: 126895
+  - text: Y yo no sé mi amor que hago buscándote
+    words:
+      - text: "Y "
+        start_ms: 127119
+        end_ms: 127300
+      - text: "yo "
+        start_ms: 127300
+        end_ms: 127518
+      - text: "no "
+        start_ms: 127518
+        end_ms: 127658
+      - text: "sé "
+        start_ms: 127658
+        end_ms: 127943
+      - text: "mi "
+        start_ms: 127943
+        end_ms: 128064
+      - text: "amor "
+        start_ms: 128064
+        end_ms: 128617
+      - text: "que "
+        start_ms: 128617
+        end_ms: 128875
+      - text: "hago "
+        start_ms: 128875
+        end_ms: 129294
+      - text: buscándote
+        start_ms: 129294
+        end_ms: 130758
+    start_ms: 127119
+    end_ms: 130758
+  - text: Oh yeah
+    words:
+      - text: "Oh "
+        start_ms: 131823
+        end_ms: 132358
+      - text: yeah
+        start_ms: 132358
+        end_ms: 133031
+    start_ms: 131823
+    end_ms: 133031
+  - text: Si te gano pierdo libertad, yeh yeah
+    words:
+      - text: "Si "
+        start_ms: 134045
+        end_ms: 134432
+      - text: "te "
+        start_ms: 134432
+        end_ms: 134641
+      - text: "gano "
+        start_ms: 134641
+        end_ms: 135044
+      - text: "pierdo "
+        start_ms: 135044
+        end_ms: 135657
+      - text: "libertad, "
+        start_ms: 135657
+        end_ms: 139051
+      - text: "yeh "
+        start_ms: 139051
+        end_ms: 139398
+      - text: yeah
+        start_ms: 139398
+        end_ms: 140607
+    start_ms: 134045
+    end_ms: 140607
+  - text: Y yo no sé mi amor que hago besándote
+    words:
+      - text: "Y "
+        start_ms: 140860
+        end_ms: 141034
+      - text: "yo "
+        start_ms: 141034
+        end_ms: 141255
+      - text: "no "
+        start_ms: 141255
+        end_ms: 141394
+      - text: "sé "
+        start_ms: 141394
+        end_ms: 141687
+      - text: "mi "
+        start_ms: 141687
+        end_ms: 141863
+      - text: "amor "
+        start_ms: 141863
+        end_ms: 142361
+      - text: "que "
+        start_ms: 142361
+        end_ms: 142455
+      - text: "hago "
+        start_ms: 142455
+        end_ms: 143405
+      - text: besándote
+        start_ms: 143405
+        end_ms: 145166
+    start_ms: 140860
+    end_ms: 145166
+  - text: Oh
+    words:
+      - text: Oh
+        start_ms: 146175
+        end_ms: 146845
+    start_ms: 146175
+    end_ms: 146845
+  - text: Si yo no me quiero enamorar
+    words:
+      - text: "Si "
+        start_ms: 147890
+      - text: "yo "
+        start_ms: 148195
+      - text: "no "
+        start_ms: 148354
+      - text: "me "
+        start_ms: 148588
+      - text: "quiero "
+        start_ms: 148827
+      - text: enamorar
+        start_ms: 149350
+        end_ms: 152454
+    start_ms: 147890
+    end_ms: 152454
+  - text: Oh no no...
+    words:
+      - text: "Oh "
+        start_ms: 152454
+        end_ms: 155177
+      - text: "no "
+        start_ms: 155177
+        end_ms: 155791
+      - text: no...
+        start_ms: 155791
+        end_ms: 156934
+    start_ms: 152454
+    end_ms: 156934
+  - text: (Y yo no sé mi amor que hago buscándote)
+    words:
+      - text: "(Y "
+        start_ms: 154599
+      - text: "yo "
+        start_ms: 154893
+      - text: "no "
+        start_ms: 155150
+      - text: "sé "
+        start_ms: 155249
+      - text: "mi "
+        start_ms: 155465
+      - text: "amor "
+        start_ms: 155614
+        end_ms: 156098
+      - text: "que "
+        start_ms: 156098
+        end_ms: 156298
+      - text: "hago "
+        start_ms: 156298
+        end_ms: 157125
+      - text: buscándote)
+        start_ms: 157125
+        end_ms: 158682
+    start_ms: 154599
+    end_ms: 158682
+  - text: (Si te gano pierdo libertad, yeah)
+    words:
+      - text: "(Si "
+        start_ms: 161648
+      - text: "te "
+        start_ms: 161942
+      - text: "gano "
+        start_ms: 162165
+      - text: "pierdo "
+        start_ms: 162577
+        end_ms: 163355
+      - text: "libertad, "
+        start_ms: 163355
+        end_ms: 167005
+      - text: yeah)
+        start_ms: 167005
+        end_ms: 167894
+    start_ms: 161648
+    end_ms: 167894
+  - text: Y yo no sé mi amor que hago besándote,
+    words:
+      - text: "Y "
+        start_ms: 168210
+      - text: "yo "
+        start_ms: 168496
+      - text: "no "
+        start_ms: 168697
+      - text: "sé "
+        start_ms: 168907
+      - text: "mi "
+        start_ms: 169122
+      - text: "amor "
+        start_ms: 169244
+      - text: "que "
+        start_ms: 169757
+      - text: "hago "
+        start_ms: 169888
+      - text: besándote,
+        start_ms: 170825
+        end_ms: 172468
+    start_ms: 168210
+    end_ms: 172468
+  - text: Oh
+    words:
+      - text: Oh
+        start_ms: 173208
+        end_ms: 173646
+    start_ms: 173208
+    end_ms: 173646
+  - text: Si yo no me quiero enamo-rar
+    words:
+      - text: "Si "
+        start_ms: 175206
+        end_ms: 175621
+      - text: "yo "
+        start_ms: 175621
+        end_ms: 175863
+      - text: "no "
+        start_ms: 175863
+        end_ms: 176114
+      - text: "me "
+        start_ms: 176114
+        end_ms: 176698
+      - text: "quiero "
+        start_ms: 176698
+        end_ms: 177278
+      - text: enamo-
+        start_ms: 177278
+        end_ms: 179021
+      - text: rar
+        start_ms: 179021
+        end_ms: 181446
+    start_ms: 175206
+    end_ms: 181446
+  - text: Si yo no me quiero enamo...
+    words:
+      - text: "Si "
+        start_ms: 186429
+        end_ms: 186864
+      - text: "yo "
+        start_ms: 186864
+        end_ms: 187099
+      - text: "no "
+        start_ms: 187099
+        end_ms: 187399
+      - text: "me "
+        start_ms: 187399
+        end_ms: 188170
+      - text: "quiero "
+        start_ms: 188170
+        end_ms: 188870
+      - text: enamo...
+        start_ms: 188870
+        end_ms: 191075
+    start_ms: 186429
+    end_ms: 191075
+  - text: rar
+    words:
+      - text: rar
+        start_ms: 193105
+        end_ms: 196502
+    start_ms: 193105
+    end_ms: 196502
+plain: |-
+  Yo no quería quererte
+  Y no lo pude evitar
+  Creí poder defenderme
+  Pero a mi corazón
+  No lo puedes atar, uoh-oh-oh-oh
+  Y yo no sé mi amor que hago buscándote
+  Uh
+  Si te gano pierdo libertad, yeah
+  Y yo no sé mi amor que hago
+  Besándote
+  Si yo no me quiero enamo-rar
+
+  Guardo en silencio mis besos
+  Despídete sin voltear
+  Porque al besarte me pierdo
+  Pero a mi corazón
+  Quién le puede explicar, yeh yeah
+  Y yo no sé mi amor que hago buscándote
+  Oh yeah
+  Si te gano pierdo libertad, yeh yeah
+  Y yo no sé mi amor que hago besándote
+  Oh
+  Si yo no me quiero enamorar
+  Oh no no...
+  (Y yo no sé mi amor que hago buscándote)
+  (Si te gano pierdo libertad, yeah)
+  Y yo no sé mi amor que hago besándote,
+  Oh
+  Si yo no me quiero enamo-rar
+  Si yo no me quiero enamo...
+  rar
