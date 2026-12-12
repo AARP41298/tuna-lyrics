@@ -179,8 +179,8 @@ function onViewportResize() {
  */
 const OUTLINE_VH = 0.5;
 const OUTLINE_PX = 2.8;
-/** Drop shadow under the glyphs: offset and blur, vh (was text-shadow 1.75vh 1.75vh 1.75vh). */
-const DROP_VH = 1.75;
+/** White drop shadow under the glyphs: offset and blur, vh. */
+const DROP_VH = 0.8;
 /** Blur at Φ(-1) ≈ 0.159 puts a straight edge one blur-σ out from the dilated shape. */
 const OUTLINE_CUT = 0.159;
 
@@ -215,6 +215,27 @@ const dropShadow = computed(() => {
   // CSS shadow blur is 2σ.
   return {offset: px.toFixed(2), blur: (px / 2).toFixed(2)};
 });
+
+/**
+ * Sung-word glow: a white halo traced from the glyphs inside the outline
+ * filter. It was a CSS drop-shadow after the outline filter, which haloed the
+ * wide black drop shadow too, so it swelled into a milky blob offset to the
+ * lower right. Each word gets its own copy of the filter so its halo opacity
+ * can ramp continuously (flood-opacity is set per frame in popWord).
+ */
+const GLOW_VH = 0.9;      // halo blur σ, vh
+const GLOW_ALPHA = 0.6;   // halo opacity at full glow
+const glowBlur = computed(() => (GLOW_VH * viewportH.value / 100).toFixed(2));
+/** The halo starts at the outline's outer edge, so the black ring doesn't hide it. */
+const glowDilate = computed(() => (Number(outlineFilter.value.dilate) * 2).toFixed(2));
+const glowFilterId = (row: 'k' | 'r', index: number) => `${outlineId}-${row}${index}`;
+const wordFilters = computed(() => [
+  {id: outlineId, glow: false},
+  ...displayWords.value.map((_, i) => ({id: glowFilterId('k', i), glow: true})),
+  ...(showRomanji.value
+    ? romanjiWords.value.map((_, i) => ({id: glowFilterId('r', i), glow: true}))
+    : []),
+]);
 
 const wordDelay = 100; // fallback ms between words when no timed words exist
 
@@ -447,13 +468,13 @@ async function finishLineLayout() {
 function popWords(current: number) {
   wordRefs.value.forEach((el, index) => {
     romanizedStore.extraPlus()
-    popWord(el, index, current, small.value)
+    popWord(el, index, current, small.value, 'k')
     romanizedStore.extraReady()
   });
 
   romanjiRefs.value.forEach((el, index) => {
     romanizedStore.extraPlus()
-    popWord(el, index, current)
+    popWord(el, index, current, '', 'r')
     romanizedStore.extraReady()
   });
 }
@@ -494,7 +515,13 @@ function duckAmount(elapsed: number): number {
  * Music "fancy"): a soft glow while the line is current, and a quick duck on
  * word-synced lines. Everything derives from `current` so frame renders match.
  */
-function popWord(el: HTMLElement | null, index: number, current: number, small: string = '') {
+function popWord(
+  el: HTMLElement | null,
+  index: number,
+  current: number,
+  small: string = '',
+  row: 'k' | 'r' = 'k',
+) {
 
   if (!el) return;
   el.style.fontSize = small === 'small' ? `${heightStore.smallFont}vh` : `${maxFont}vh`;
@@ -523,12 +550,13 @@ function popWord(el: HTMLElement | null, index: number, current: number, small: 
 
   el.style.opacity = '';
   // Pokémon words get their blue ring first; the black outline goes around both.
-  const outline = el.classList.contains('texto-pokemon')
-    ? `url(#${pokemonOutlineId}) url(#${outlineId})`
-    : `url(#${outlineId})`;
-  el.style.filter = glow > 0
-    ? `${outline} drop-shadow(0 0 1.5vh rgba(255, 255, 255, ${0.55 * glow}))`
-    : outline;
+  const ownId = glowFilterId(row, index);
+  const flood = glow > 0 ? document.getElementById(`${ownId}-glow`) : null;
+  flood?.setAttribute('flood-opacity', (GLOW_ALPHA * glow).toFixed(4));
+  const filterId = flood ? ownId : outlineId;
+  el.style.filter = el.classList.contains('texto-pokemon')
+    ? `url(#${pokemonOutlineId}) url(#${filterId})`
+    : `url(#${filterId})`;
   // transform, not `translate`: the renderer's Chromium 93 predates the translate property.
   el.style.transform = duck > 0 ? `translateY(${DUCK_VH * duck}vh)` : '';
 }
@@ -850,8 +878,8 @@ const gradientShiftPx = computed(() => {
  * seam). It travels along the ring as fast as along the underscores.
  */
 const RING_SIZE_VH = maxFont + 1;
-/** Arc center radius as a share of the ring's half size (Quasar, thickness 0.2). */
-const RING_MID_RADIUS = 0.9;
+/** Arc center radius as a share of the ring's half size (Quasar: 1 - thickness / 2, thickness 0.26). */
+const RING_MID_RADIUS = 0.87;
 const ringGradientStyle = computed(() => {
   const colors = gradientColors.value;
   if (!colors) return null;
@@ -943,7 +971,9 @@ function wordParts(word: string): WordPart[] {
     <template v-if="!isLeadingSilence">
     <svg class="lyric-outline-defs" width="0" height="0" aria-hidden="true">
       <filter
-        :id="outlineId"
+        v-for="f in wordFilters"
+        :key="f.id"
+        :id="f.id"
         x="-100%"
         y="-100%"
         width="300%"
@@ -953,14 +983,22 @@ function wordParts(word: string): WordPart[] {
         <feFlood flood-color="#000" result="black"/>
         <feOffset in="SourceAlpha" :dx="dropShadow.offset" :dy="dropShadow.offset" result="dropOffset"/>
         <feGaussianBlur in="dropOffset" :stdDeviation="dropShadow.blur" result="dropBlur"/>
-        <feComposite in="black" in2="dropBlur" operator="in" result="drop"/>
+        <feFlood flood-color="#fff" result="white"/>
+        <feComposite in="white" in2="dropBlur" operator="in" result="drop"/>
         <feMorphology in="SourceAlpha" operator="dilate" :radius="outlineFilter.dilate" result="grown"/>
         <feGaussianBlur in="grown" :stdDeviation="outlineFilter.blur" result="grownBlur"/>
         <feComponentTransfer in="grownBlur" result="outlineAlpha">
           <feFuncA type="linear" :slope="outlineFilter.slope" :intercept="outlineFilter.intercept"/>
         </feComponentTransfer>
         <feComposite in="black" in2="outlineAlpha" operator="in" result="outline"/>
+        <template v-if="f.glow">
+          <feMorphology in="SourceAlpha" operator="dilate" :radius="glowDilate" result="glowShape"/>
+          <feGaussianBlur in="glowShape" :stdDeviation="glowBlur" result="glowAlpha"/>
+          <feFlood :id="f.id + '-glow'" flood-color="#fff" flood-opacity="0" result="glowColor"/>
+          <feComposite in="glowColor" in2="glowAlpha" operator="in" result="glow"/>
+        </template>
         <feMerge>
+          <feMergeNode v-if="f.glow" in="glow"/>
           <feMergeNode in="drop"/>
           <feMergeNode in="outline"/>
           <feMergeNode in="SourceGraphic"/>
@@ -1042,7 +1080,7 @@ function wordParts(word: string): WordPart[] {
               :font-size="(maxFont-1)+'vh'"
               :value="prog3"
               :size="(maxFont+1)+'vh'"
-              :thickness="0.2"
+              :thickness="0.26"
               track-color="grey-3"
               :style="progressStyle"
               class="q-ma-md texto-bordecito emoji-progress"
@@ -1097,7 +1135,7 @@ function wordParts(word: string): WordPart[] {
               :font-size="(maxFont-1)+'vh'"
               :value="prog3"
               :size="(maxFont+1)+'vh'"
-              :thickness="0.2"
+              :thickness="0.26"
               track-color="grey-3"
               :style="progressStyle"
               class="q-ma-md texto-bordecito emoji-progress"
@@ -1148,14 +1186,12 @@ function wordParts(word: string): WordPart[] {
 
 <style scoped lang="scss">
 
-/* A sung word glows (white drop-shadow) and the word paints after the
-   countdown, so its halo would wash over the ring and digit. Lift the
-   countdown above the words and wrap it in a soft black shadow that keeps
-   the halo off it. */
+/* The countdown paints above the words so a sung word's halo doesn't wash
+   over the ring and digit. No outline or shadow on the ring: its arc is
+   bold enough to stand on its own against the words' white glow. */
 .emoji-progress {
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 0 .6vh rgba(0, 0, 0, .9));
 }
 
 :deep(.emoji-progress .q-circular-progress__circle) {
@@ -1168,13 +1204,13 @@ function wordParts(word: string): WordPart[] {
 }
 
 /* Color strip cut to the progress arc: a ring (the arc spans 80–100% of the
-   half size at thickness 0.2) intersected with a pie slice of the progress. */
+   half size at thickness 0.26: 1 - thickness .. 100%) intersected with a pie slice of the progress. */
 .emoji-progress-gradient {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   pointer-events: none;
-  --ring-mask: radial-gradient(closest-side, transparent 79.5%, #000 80.5%, #000 99%, transparent 100%);
+  --ring-mask: radial-gradient(closest-side, transparent 73.5%, #000 74.5%, #000 99%, transparent 100%);
   --pie-mask: conic-gradient(#000 var(--ring-progress), transparent var(--ring-progress));
   -webkit-mask-image: var(--ring-mask), var(--pie-mask);
   -webkit-mask-composite: source-in;
@@ -1190,10 +1226,11 @@ function wordParts(word: string): WordPart[] {
 
 /* The track is a full ring under the progress arc. At the same width, the
    arc's antialiased edges let the light track show as a thin ring around it,
-   so keep the track a bit narrower (the arc's width is 11.1 at thickness 0.2). */
+   so keep the track a bit narrower (the arc's width is 14.9 at thickness 0.26:
+   thickness / 2 × 100 / (1 - thickness / 2)). */
 :deep(.emoji-progress .q-circular-progress__track) {
   stroke: var(--progress-track-color, #e0e0e0);
-  stroke-width: 9px;
+  stroke-width: 12.5px;
 }
 
 .lyric-split-line {
@@ -1253,8 +1290,6 @@ function wordParts(word: string): WordPart[] {
   pointer-events: none;
   border-style: solid;
   border-color: #000;
-  /* Keeps the sung word's white glow from haloing the bar. */
-  box-shadow: 0 0 .6vh .25vh rgba(0, 0, 0, .9);
 }
 
 .lyric-line-break {
