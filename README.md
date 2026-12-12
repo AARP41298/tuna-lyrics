@@ -88,6 +88,17 @@ node render --url="http://localhost:9000/#/?lrclibid=23315439&smallKanji=true&he
 node render --url="http://localhost:9000/#/?json=cuando_te_vas&smallKanji=true&fps=50" --video=exports/cuando_te_vas.mov --parallelism=12 --alpha
 node render --url="http://localhost:9000/#/?lrclibid=3362532&width=3840&height=2160&smallKanji=true&fps=60" --video=exports/girlfriend.mov --alpha --parallelism=15
 ```
+### Premiere Pro
+Turn off **Composite in Linear Color** (*Compuesto en color lineal*) in Sequence > Sequence Settings.
+With it on, Premiere blends the transparent render in linear light: the faintest part of the word glow turns
+into a visible gray, so the glow looks milky and ends in a hard, pixelated edge where its alpha reaches 0.
+
+<img src="docs/screenshots/premiere-linear-color-setting.png" width="500" alt="Premiere Sequence Settings with 'Compuesto en color lineal' unchecked">
+
+| Linear color on | Linear color off |
+|---|---|
+| <img src="docs/screenshots/premiere-linear-color-on.png" alt="Glow with a milky white halo and a hard edge"> | <img src="docs/screenshots/premiere-linear-color-off.png" alt="Glow fading out smoothly"> |
+
 #### Final videos.
 https://www.youtube.com/playlist?list=PLhuzr6DPRZXnk2Rxci9Apl-iPnH006aO0
 
