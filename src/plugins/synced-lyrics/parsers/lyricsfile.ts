@@ -37,6 +37,8 @@ export type LyricsfileMetadata = {
   instrumental?: boolean | undefined;
   /** Non-standard: emoji → image URL, rendered in place of the emoji glyph */
   emoji_images?: Record<string, string> | undefined;
+  /** Non-standard: progress color for lines before any voice emoji (CSS color) */
+  progress_color?: string | undefined;
 };
 
 export type LyricsfileDocument = {
@@ -176,6 +178,7 @@ function parseMetadata(value: unknown): LyricsfileMetadata {
     language: optionalString(value.language, 'metadata.language'),
     instrumental: optionalBoolean(value.instrumental, 'metadata.instrumental'),
     emoji_images: parseEmojiImages(value.emoji_images),
+    progress_color: optionalString(value.progress_color, 'metadata.progress_color'),
   };
 }
 
@@ -387,6 +390,10 @@ export const Lyricsfile = {
 
     if (parsed.metadata.emoji_images) {
       result.emojiImages = parsed.metadata.emoji_images;
+    }
+
+    if (parsed.metadata.progress_color) {
+      result.progressColor = parsed.metadata.progress_color;
     }
 
     const duration = resolveDurationSeconds(parsed);

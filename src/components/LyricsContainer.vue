@@ -85,7 +85,7 @@ async function fetch_data() {
     const parsed = Lyricsfile.parse(await response.text());
     const result = Lyricsfile.toLyricResult(parsed);
     if (result.lines) {
-      result.lines = applyEmojiProgressColors(result.lines);
+      result.lines = applyEmojiProgressColors(result.lines, result.progressColor);
     }
 
     durationMs.value = parsed.metadata.duration_ms ?? Math.round((result.duration ?? 0) * 1000);

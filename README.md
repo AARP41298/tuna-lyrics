@@ -63,6 +63,12 @@ metadata:
     "🎸": /emoji/softbank-2014-guitar.png
 ```
 
+A song without voice emojis can set its own color in `metadata.progress_color` (the default is navy `#1b123d`):
+```yaml
+metadata:
+  progress_color: "#c54446"
+```
+
 <img src="docs/screenshots/underscore-voices.png" alt="Duet line '🌹🎸Cú-ra-me' with underscores cycling between the rose's red and the guitar's orange; the guitar is SoftBank 2014 emoji art">
 
 

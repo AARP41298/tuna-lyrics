@@ -235,12 +235,16 @@ function findUpcomingEmojiState<T extends {text: string}>(
  * Lines starting with 2+ known emojis (e.g. "🌹🎸…") also get progressColors
  * for an animated multi-color underline. Like a single color, that gradient
  * carries over to the following lines until another emoji replaces it.
+ *
+ * `defaultColor` replaces DEFAULT_PROGRESS_COLOR before the first emoji
+ * (a song's own color, e.g. Lyricsfile metadata.progress_color).
  */
 export function applyEmojiProgressColors<T extends {text: string}>(
   lines: T[],
+  defaultColor: string = DEFAULT_PROGRESS_COLOR,
 ): (T & ProgressColorState)[] {
   let carried: ProgressColorState = {
-    progressColor: DEFAULT_PROGRESS_COLOR,
+    progressColor: defaultColor,
     progressTrackColor: DEFAULT_PROGRESS_TRACK_COLOR,
     progressColors: undefined,
   };

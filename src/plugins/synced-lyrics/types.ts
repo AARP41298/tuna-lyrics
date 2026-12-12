@@ -49,6 +49,8 @@ export interface LyricResult {
 
   /** Per-song emoji → image URL overrides (e.g. a specific vendor's emoji art) */
   emojiImages?: Record<string, string>;
+  /** Progress color for lines before any voice emoji (Lyricsfile metadata.progress_color) */
+  progressColor?: string;
 }
 
 // prettier-ignore
