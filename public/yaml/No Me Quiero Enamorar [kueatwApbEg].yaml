@@ -6,7 +6,20 @@ metadata:
   album: Aerosoul
   duration_ms: 218000
   language: es
+  progress_color: "#c54446"
 lines:
+  - text: Oh
+    words: []
+    start_ms: 32207
+    end_ms: 34081
+  - text: Oh
+    words: []
+    start_ms: 36481
+    end_ms: 37579
+  - text: Uh
+    words: []
+    start_ms: 38386
+    end_ms: 39630
   - text: Yo no quería quererte
     words:
       - text: "Yo "
@@ -475,7 +488,7 @@ lines:
         end_ms: 167894
     start_ms: 161648
     end_ms: 167894
-  - text: Y yo no sé mi amor que hago besándote,
+  - text: Y yo no sé mi amor que hago besándote
     words:
       - text: "Y "
         start_ms: 168210
@@ -493,7 +506,7 @@ lines:
         start_ms: 169757
       - text: "hago "
         start_ms: 169888
-      - text: besándote,
+      - text: besándote
         start_ms: 170825
         end_ms: 172468
     start_ms: 168210
@@ -560,6 +573,9 @@ lines:
     start_ms: 193105
     end_ms: 196502
 plain: |-
+  Oh
+  Oh
+  Uh
   Yo no quería quererte
   Y no lo pude evitar
   Creí poder defenderme
@@ -586,7 +602,7 @@ plain: |-
   Oh no no...
   (Y yo no sé mi amor que hago buscándote)
   (Si te gano pierdo libertad, yeah)
-  Y yo no sé mi amor que hago besándote,
+  Y yo no sé mi amor que hago besándote
   Oh
   Si yo no me quiero enamo-rar
   Si yo no me quiero enamo...
