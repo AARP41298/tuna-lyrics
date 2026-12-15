@@ -1,0 +1,723 @@
+version: "1.0"
+metadata:
+  title: anymore
+  artist: GARNiDELiA
+  instrumental: false
+  album: Error
+  duration_ms: 243000
+lines:
+  - text: いつからか
+    words:
+      - text: いつ
+        start_ms: 28354
+        end_ms: 28771
+      - text: から
+        start_ms: 28771
+        end_ms: 29191
+      - text: か
+        start_ms: 29191
+        end_ms: 29604
+    start_ms: 28354
+    end_ms: 29604
+  - text: 間違えて
+    words: []
+    start_ms: 30009
+    end_ms: 31261
+  - text: 待ち続けて
+    words:
+      - text: 待ち
+        start_ms: 31733
+        end_ms: 32152
+      - text: 続けて
+        start_ms: 32152
+    start_ms: 31733
+    end_ms: 32870
+  - text: 出かけてた
+    words: []
+    start_ms: 33479
+    end_ms: 34676
+  - text: 明ける空
+    words:
+      - text: 明ける
+        start_ms: 35174
+        end_ms: 35714
+      - text: 空
+        start_ms: 35714
+        end_ms: 36368
+    start_ms: 35174
+    end_ms: 36368
+  - text: 理解して
+    words:
+      - text: 理解
+        start_ms: 36911
+        end_ms: 37456
+      - text: して
+        start_ms: 37456
+        end_ms: 38101
+    start_ms: 36911
+    end_ms: 38101
+  - text: 額縁まで
+    words:
+      - text: 額縁
+        start_ms: 38622
+        end_ms: 39510
+      - text: まで
+        start_ms: 39510
+        end_ms: 40123
+    start_ms: 38622
+    end_ms: 40123
+  - text: 溶かして
+    words: []
+    start_ms: 40354
+    end_ms: 41246
+  - text: 傾く月から
+    words:
+      - text: 傾く
+        start_ms: 41442
+        end_ms: 42215
+      - text: 月
+        start_ms: 42215
+        end_ms: 42894
+      - text: から
+        start_ms: 42894
+        end_ms: 44065
+    start_ms: 41442
+    end_ms: 44065
+  - text: なにがみえる？
+    words:
+      - text: なに
+        start_ms: 45223
+        end_ms: 46329
+      - text: が
+        start_ms: 46329
+        end_ms: 46587
+      - text: みえる？
+        start_ms: 46587
+        end_ms: 47889
+    start_ms: 45223
+    end_ms: 47889
+  - text: 出た目の分だけ
+    words:
+      - text: 出た
+        start_ms: 48258
+        end_ms: 48702
+      - text: 目
+        start_ms: 48702
+        end_ms: 48909
+      - text: の
+        start_ms: 48909
+        end_ms: 49108
+      - text: 分
+        start_ms: 49108
+        end_ms: 49763
+      - text: だけ
+        start_ms: 49763
+        end_ms: 50986
+    start_ms: 48258
+    end_ms: 50986
+  - text: 手探り
+    words: []
+    start_ms: 52129
+    end_ms: 53815
+  - text: I don't say anymore
+    words:
+      - text: "I "
+        start_ms: 54032
+        end_ms: 54230
+      - text: "don't "
+        start_ms: 54230
+        end_ms: 54427
+      - text: "say "
+        start_ms: 54427
+        end_ms: 54700
+      - text: anymore
+        start_ms: 54700
+        end_ms: 56208
+    start_ms: 54032
+    end_ms: 56208
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 56418
+        end_ms: 57041
+      - text: more
+        start_ms: 57041
+        end_ms: 57900
+    start_ms: 56418
+    end_ms: 57900
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 58115
+        end_ms: 58787
+      - text: "more, "
+        start_ms: 58787
+        end_ms: 59872
+      - text: any-
+        start_ms: 59872
+        end_ms: 60488
+      - text: more
+        start_ms: 60488
+        end_ms: 60861
+    start_ms: 58115
+    end_ms: 60861
+  - text: I don't cry anymore
+    words:
+      - text: "I "
+        start_ms: 60906
+        end_ms: 61140
+      - text: "don't "
+        start_ms: 61140
+        end_ms: 61360
+      - text: "cry "
+        start_ms: 61360
+        end_ms: 61555
+      - text: anymore
+        start_ms: 61555
+    start_ms: 60906
+    end_ms: 62996
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 63236
+        end_ms: 63880
+      - text: more
+        start_ms: 63880
+        end_ms: 64735
+    start_ms: 63236
+    end_ms: 64735
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 64960
+        end_ms: 65569
+      - text: "more, "
+        start_ms: 65569
+        end_ms: 66729
+      - text: any-
+        start_ms: 66729
+        end_ms: 67269
+      - text: more
+        start_ms: 67269
+        end_ms: 67749
+    start_ms: 64960
+    end_ms: 67749
+  - text: I don't cry any...
+    words:
+      - text: "I "
+        start_ms: 67774
+        end_ms: 68014
+      - text: "don't "
+        start_ms: 68014
+        end_ms: 68209
+      - text: "cry "
+        start_ms: 68209
+        end_ms: 68429
+      - text: any...
+        start_ms: 68429
+        end_ms: 69054
+    start_ms: 67774
+    end_ms: 69054
+  - text: ""
+    words: []
+    start_ms: 69054
+    end_ms: 83202
+  - text: ことのほか
+    words:
+      - text: こと
+        start_ms: 83202
+        end_ms: 83656
+      - text: の
+        start_ms: 83656
+        end_ms: 83779
+      - text: ほか
+        start_ms: 83779
+        end_ms: 84375
+    start_ms: 83202
+    end_ms: 84375
+  - text: 冷静な
+    words:
+      - text: 冷静
+        start_ms: 84844
+        end_ms: 85807
+      - text: な
+        start_ms: 85807
+        end_ms: 86089
+    start_ms: 84844
+    end_ms: 86089
+  - text: 片想いは
+    words:
+      - text: 片想い
+        start_ms: 86615
+        end_ms: 87703
+      - text: は
+        start_ms: 87703
+        end_ms: 88177
+    start_ms: 86615
+    end_ms: 88177
+  - text: 落書きで
+    words:
+      - text: 落書き
+        start_ms: 88279
+        end_ms: 89214
+      - text: で
+        start_ms: 89214
+        end_ms: 89535
+    start_ms: 88279
+    end_ms: 89535
+  - text: 夜がまた
+    words:
+      - text: 夜
+        start_ms: 90044
+        end_ms: 90477
+      - text: が
+        start_ms: 90477
+        end_ms: 90612
+      - text: また
+        start_ms: 90612
+        end_ms: 91197
+    start_ms: 90044
+    end_ms: 91197
+  - text: 朗々と
+    words:
+      - text: 朗々
+        start_ms: 91726
+        end_ms: 92645
+      - text: と
+        start_ms: 92645
+        end_ms: 92958
+    start_ms: 91726
+    end_ms: 92958
+  - text: 幸せを
+    words:
+      - text: 幸せ
+        start_ms: 93397
+        end_ms: 94354
+      - text: を
+        start_ms: 94354
+        end_ms: 95007
+    start_ms: 93397
+    end_ms: 95007
+  - text: 口説くの
+    words:
+      - text: 口説く
+        start_ms: 95191
+        end_ms: 95841
+      - text: の
+        start_ms: 95841
+        end_ms: 96084
+    start_ms: 95191
+    end_ms: 96084
+  - text: きらめく星空
+    words:
+      - text: きらめく
+        start_ms: 96286
+        end_ms: 97085
+      - text: 星空
+        start_ms: 97085
+        end_ms: 98845
+    start_ms: 96286
+    end_ms: 98845
+  - text: 隠せないの
+    words:
+      - text: 隠せない
+        start_ms: 100096
+        end_ms: 102294
+      - text: の
+        start_ms: 102294
+        end_ms: 102712
+    start_ms: 100096
+    end_ms: 102712
+  - text: せつなさを紡いで
+    words:
+      - text: せつなさ
+        start_ms: 102929
+        end_ms: 103773
+      - text: を
+        start_ms: 103773
+        end_ms: 103907
+      - text: 紡いで
+        start_ms: 103907
+        end_ms: 105744
+    start_ms: 102929
+    end_ms: 105744
+  - text: 手招き
+    words: []
+    start_ms: 106991
+    end_ms: 108721
+  - text: I don't say anymore
+    words:
+      - text: "I "
+        start_ms: 108897
+        end_ms: 109166
+      - text: "don't "
+        start_ms: 109166
+        end_ms: 109398
+      - text: "say "
+        start_ms: 109398
+        end_ms: 109646
+      - text: anymore
+        start_ms: 109646
+        end_ms: 111236
+    start_ms: 108897
+    end_ms: 111236
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 111267
+        end_ms: 111863
+      - text: more
+        start_ms: 111863
+        end_ms: 113026
+    start_ms: 111267
+    end_ms: 113026
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 113028
+        end_ms: 113602
+      - text: "more, "
+        start_ms: 113602
+        end_ms: 114725
+      - text: any-
+        start_ms: 114725
+        end_ms: 115305
+      - text: more
+        start_ms: 115305
+        end_ms: 115761
+    start_ms: 113028
+    end_ms: 115761
+  - text: I don't cry anymore
+    words:
+      - text: "I "
+        start_ms: 115774
+        end_ms: 115990
+      - text: "don't "
+        start_ms: 115990
+        end_ms: 116185
+      - text: "cry "
+        start_ms: 116185
+        end_ms: 116354
+      - text: anymore
+        start_ms: 116354
+    start_ms: 115774
+    end_ms: 117831
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 118113
+        end_ms: 118782
+      - text: more
+        start_ms: 118782
+        end_ms: 119671
+    start_ms: 118113
+    end_ms: 119671
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 119869
+        end_ms: 120507
+      - text: "more, "
+        start_ms: 120507
+        end_ms: 121582
+      - text: any-
+        start_ms: 121582
+        end_ms: 122149
+      - text: more
+        start_ms: 122149
+        end_ms: 122443
+    start_ms: 119869
+    end_ms: 122443
+  - text: I don't say anymore
+    words:
+      - text: "I "
+        start_ms: 122546
+        end_ms: 122797
+      - text: "don't "
+        start_ms: 122797
+        end_ms: 123026
+      - text: "say "
+        start_ms: 123026
+        end_ms: 123269
+      - text: anymore
+        start_ms: 123269
+        end_ms: 124791
+    start_ms: 122546
+    end_ms: 124791
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 124971
+        end_ms: 125627
+      - text: more
+        start_ms: 125627
+        end_ms: 126720
+    start_ms: 124971
+    end_ms: 126720
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 126720
+        end_ms: 127320
+      - text: "more, "
+        start_ms: 127320
+        end_ms: 128427
+      - text: any-
+        start_ms: 128427
+        end_ms: 129001
+      - text: more
+        start_ms: 129001
+    start_ms: 126720
+    end_ms: 129464
+  - text: I don't cry anymore
+    words:
+      - text: "I "
+        start_ms: 129514
+        end_ms: 129716
+      - text: "don't "
+        start_ms: 129716
+        end_ms: 129905
+      - text: "cry "
+        start_ms: 129905
+        end_ms: 130127
+      - text: anymore
+        start_ms: 130127
+        end_ms: 131576
+    start_ms: 129514
+    end_ms: 131576
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 131851
+        end_ms: 132451
+      - text: more
+        start_ms: 132451
+        end_ms: 133386
+    start_ms: 131851
+    end_ms: 133386
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 133552
+        end_ms: 134210
+      - text: "more, "
+        start_ms: 134210
+        end_ms: 135295
+      - text: any-
+        start_ms: 135295
+        end_ms: 135923
+      - text: more
+        start_ms: 135923
+        end_ms: 136305
+    start_ms: 133552
+    end_ms: 136305
+  - text: I don't cry any...
+    words:
+      - text: "I "
+        start_ms: 136344
+        end_ms: 136559
+      - text: "don't "
+        start_ms: 136559
+        end_ms: 136803
+      - text: "cry "
+        start_ms: 136803
+        end_ms: 136932
+      - text: any...
+        start_ms: 136932
+    start_ms: 136344
+    end_ms: 137572
+  - text: ""
+    words: []
+    start_ms: 137572
+    end_ms: 151108
+  - text: Ah...
+    words: []
+    start_ms: 151108
+    end_ms: 159317
+  - text: Heh Yeah
+    words:
+      - text: "Heh "
+        start_ms: 160351
+        end_ms: 163532
+      - text: Yeah
+        start_ms: 163532
+        end_ms: 164100
+    start_ms: 160351
+    end_ms: 164100
+  - text: ""
+    words: []
+    start_ms: 164100
+    end_ms: 191192
+  - text: I don't say anymore
+    words:
+      - text: "I "
+        start_ms: 191192
+        end_ms: 191414
+      - text: "don't "
+        start_ms: 191414
+        end_ms: 191564
+      - text: "say "
+        start_ms: 191564
+        end_ms: 191813
+      - text: anymore
+        start_ms: 191813
+        end_ms: 193286
+    start_ms: 191192
+    end_ms: 193286
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 193553
+        end_ms: 194201
+      - text: more
+        start_ms: 194201
+        end_ms: 195284
+    start_ms: 193553
+    end_ms: 195284
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 195284
+        end_ms: 195921
+      - text: "more, "
+        start_ms: 195921
+        end_ms: 197026
+      - text: any-
+        start_ms: 197026
+        end_ms: 197635
+      - text: more
+        start_ms: 197635
+        end_ms: 198025
+    start_ms: 195284
+    end_ms: 198025
+  - text: I don't cry anymore
+    words:
+      - text: "I "
+        start_ms: 198066
+        end_ms: 198244
+      - text: "don't "
+        start_ms: 198244
+        end_ms: 198424
+      - text: "cry "
+        start_ms: 198424
+        end_ms: 198719
+      - text: anymore
+        start_ms: 198719
+        end_ms: 200107
+    start_ms: 198066
+    end_ms: 200107
+  - text: Any-more
+    words:
+      - text: Any-
+        start_ms: 200406
+        end_ms: 201078
+      - text: more
+        start_ms: 201078
+        end_ms: 201952
+    start_ms: 200406
+    end_ms: 201952
+  - text: Any-more, any-more
+    words:
+      - text: Any-
+        start_ms: 202140
+        end_ms: 202792
+      - text: "more, "
+        start_ms: 202792
+        end_ms: 203876
+      - text: any-
+        start_ms: 203876
+        end_ms: 204430
+      - text: more
+        start_ms: 204430
+        end_ms: 204863
+    start_ms: 202140
+    end_ms: 204863
+  - text: I don't say anymore
+    words:
+      - text: "I "
+        start_ms: 204876
+        end_ms: 205144
+      - text: "don't "
+        start_ms: 205144
+        end_ms: 205346
+      - text: "say "
+        start_ms: 205346
+        end_ms: 205513
+      - text: anymore
+        start_ms: 205513
+        end_ms: 206994
+    start_ms: 204876
+    end_ms: 206994
+  - text: Anymore, anymore...
+    words:
+      - text: "Anymore, "
+        start_ms: 206656
+        end_ms: 208469
+      - text: anymore...
+        start_ms: 208469
+        end_ms: 212626
+    start_ms: 206656
+    end_ms: 212626
+  - text: Heh...
+    words: []
+    start_ms: 215693
+    end_ms: 217431
+plain: |-
+  いつからか
+  間違えて
+  待ち続けて
+  出かけてた
+  明ける空
+  理解して
+  額縁まで
+  溶かして
+  傾く月から
+  なにがみえる？
+  出た目の分だけ
+  手探り
+  I don't say anymore
+  Any-more
+  Any-more, any-more
+  I don't cry anymore
+  Any-more
+  Any-more, any-more
+  I don't cry any...
+
+  ことのほか
+  冷静な
+  片想いは
+  落書きで
+  夜がまた
+  朗々と
+  幸せを
+  口説くの
+  きらめく星空
+  隠せないの
+  せつなさを紡いで
+  手招き
+  I don't say anymore
+  Any-more
+  Any-more, any-more
+  I don't cry anymore
+  Any-more
+  Any-more, any-more
+  I don't say anymore
+  Any-more
+  Any-more, any-more
+  I don't cry anymore
+  Any-more
+  Any-more, any-more
+  I don't cry any...
+
+  Ah...
+  Heh Yeah
+
+  I don't say anymore
+  Any-more
+  Any-more, any-more
+  I don't cry anymore
+  Any-more
+  Any-more, any-more
+  I don't say anymore
+  Anymore, anymore...
+  Heh...
