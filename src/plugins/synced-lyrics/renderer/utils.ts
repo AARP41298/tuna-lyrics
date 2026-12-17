@@ -132,6 +132,66 @@ export const romanizeJapanese = async (line: string) =>
   }) ?? line;
 
 /**
+ * One romanization per timed word. The line is analyzed whole, so readings keep
+ * their context, and each token goes to the word it belongs to. A token that
+ * spans several words can't be divided, so those words are romanized alone.
+ */
+const romanizeJapaneseWords = async (words: string[]): Promise<string[]> => {
+  const line = words.join('');
+  const tokens = (await (await kuroshiro.get())._analyzer?.parse(line)) ?? [];
+  const romanizeAlone = async (word: string) =>
+    canonicalize((await romanizeJapanese(word.trim())).replaceAll(' ', ''));
+
+  if (tokens.map((token) => token.surface_form).join('') !== line) {
+    return Promise.all(words.map(romanizeAlone));
+  }
+
+  const ends: number[] = [];
+  words.reduce((end, word) => (ends.push(end + word.length), end + word.length), 0);
+
+  // Kana per word, split where tokens can be converted separately.
+  const kana: string[][] = words.map(() => []);
+  const divided = new Set<number>();
+  let start = 0;
+  for (const token of tokens) {
+    const end = start + token.surface_form.length;
+    const first = ends.findIndex((wordEnd) => start < wordEnd);
+    const last = ends.findIndex((wordEnd) => end <= wordEnd);
+    start = end;
+    if (first !== last) {
+      for (let i = first; i <= last; i++) divided.add(i);
+      continue;
+    }
+
+    const parts = kana[first]!;
+    const previous = parts.at(-1);
+    // Volitional う lengthens the verb (行こう → ikō), like kuroshiro does.
+    const lengthens = token.pos === '助動詞' && token.surface_form === 'う';
+    const sound = lengthens
+      ? 'ー'
+      : Kuroshiro.Util.hasJapanese(token.surface_form)
+        ? (token.pronunciation ?? token.reading ?? token.surface_form)
+        : token.surface_form;
+    // っ doubles the consonant after it (待っ + て → matte).
+    if (previous && (lengthens || /[っッ]$/.test(previous))) {
+      parts[parts.length - 1] = previous + sound;
+    } else {
+      parts.push(sound);
+    }
+  }
+
+  return Promise.all(
+    words.map((word, i) =>
+      divided.has(i)
+        ? romanizeAlone(word)
+        : canonicalize(
+            kana[i]!.map((part) => Kuroshiro.Util.kanaToRomaji(part, 'hepburn')).join(''),
+          ),
+    ),
+  );
+};
+
+/**
  * Korean has two romanizers:
  *  - 'laotouzi' (default): McCune-Reischauer with sound changes, as sung.
  *  - 'es-hangul': Revised Romanization, spelling-based.
@@ -207,4 +267,23 @@ export const romanize = async (line: string) => {
   if (hasThai([line])) line = romanizeThai(line);
 
   return line;
+};
+
+/**
+ * Romanization of a word-synced line, always one entry per timed word so each
+ * one has its own timing. `romanizedLine` is the whole line's romanization.
+ */
+export const romanizeWords = async (
+  words: string[],
+  romanizedLine: string,
+): Promise<string[]> => {
+  const line = words.join('');
+  const lang = detect(line);
+  if (lang === 'ja' || (!handlers[lang] && hasJapanese([line]) && !hasKorean([line]))) {
+    return romanizeJapaneseWords(words);
+  }
+
+  const split = romanizedLine.split(' ');
+  if (split.length === words.length) return split;
+  return Promise.all(words.map(async (word) => canonicalize(await romanize(word.trim()))));
 };

@@ -5,8 +5,14 @@ metadata:
   instrumental: false
   album: Error
   duration_ms: 243000
+  progress_color: "#b4c1d2"
+  progress_track_color: "#00111c"
+  progress_glitter: true
 lines:
   - text: いつからか
+    translations:
+      es: ¿Desde cuándo?
+      en: Since when?
     words:
       - text: いつ
         start_ms: 28354
@@ -20,10 +26,16 @@ lines:
     start_ms: 28354
     end_ms: 29604
   - text: 間違えて
+    translations:
+      es: por error
+      en: by mistake
     words: []
     start_ms: 30009
     end_ms: 31261
   - text: 待ち続けて
+    translations:
+      es: sigue esperando
+      en: keep waiting
     words:
       - text: 待ち
         start_ms: 31733
@@ -33,10 +45,16 @@ lines:
     start_ms: 31733
     end_ms: 32870
   - text: 出かけてた
+    translations:
+      es: yo estaba fuera
+      en: I was out
     words: []
     start_ms: 33479
     end_ms: 34676
   - text: 明ける空
+    translations:
+      es: el cielo amanece
+      en: The sky dawns
     words:
       - text: 明ける
         start_ms: 35174
@@ -47,6 +65,9 @@ lines:
     start_ms: 35174
     end_ms: 36368
   - text: 理解して
+    translations:
+      es: entender
+      en: Understand
     words:
       - text: 理解
         start_ms: 36911
@@ -57,6 +78,9 @@ lines:
     start_ms: 36911
     end_ms: 38101
   - text: 額縁まで
+    translations:
+      es: hasta el marco
+      en: up to the frame
     words:
       - text: 額縁
         start_ms: 38622
@@ -67,10 +91,16 @@ lines:
     start_ms: 38622
     end_ms: 40123
   - text: 溶かして
+    translations:
+      es: Derretirlo
+      en: Melt it
     words: []
     start_ms: 40354
     end_ms: 41246
   - text: 傾く月から
+    translations:
+      es: De la luna inclinada
+      en: From the tilting moon
     words:
       - text: 傾く
         start_ms: 41442
@@ -84,6 +114,9 @@ lines:
     start_ms: 41442
     end_ms: 44065
   - text: なにがみえる？
+    translations:
+      es: ¿Qué ves?
+      en: What do you see?
     words:
       - text: なに
         start_ms: 45223
@@ -97,6 +130,9 @@ lines:
     start_ms: 45223
     end_ms: 47889
   - text: 出た目の分だけ
+    translations:
+      es: Tanto como marque el dado
+      en: As many as the dice show
     words:
       - text: 出た
         start_ms: 48258
@@ -116,10 +152,15 @@ lines:
     start_ms: 48258
     end_ms: 50986
   - text: 手探り
+    translations:
+      es: a tientas
+      en: feeling my way
     words: []
     start_ms: 52129
     end_ms: 53815
   - text: I don't say anymore
+    translations:
+      es: no digo mas
     words:
       - text: "I "
         start_ms: 54032
@@ -136,6 +177,8 @@ lines:
     start_ms: 54032
     end_ms: 56208
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 56418
@@ -146,6 +189,8 @@ lines:
     start_ms: 56418
     end_ms: 57900
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 58115
@@ -162,6 +207,8 @@ lines:
     start_ms: 58115
     end_ms: 60861
   - text: I don't cry anymore
+    translations:
+      es: ya no lloro
     words:
       - text: "I "
         start_ms: 60906
@@ -177,6 +224,8 @@ lines:
     start_ms: 60906
     end_ms: 62996
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 63236
@@ -187,6 +236,8 @@ lines:
     start_ms: 63236
     end_ms: 64735
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 64960
@@ -203,6 +254,8 @@ lines:
     start_ms: 64960
     end_ms: 67749
   - text: I don't cry any...
+    translations:
+      es: No lloro nada...
     words:
       - text: "I "
         start_ms: 67774
@@ -223,6 +276,9 @@ lines:
     start_ms: 69054
     end_ms: 83202
   - text: ことのほか
+    translations:
+      es: además de eso
+      en: Besides that
     words:
       - text: こと
         start_ms: 83202
@@ -236,6 +292,9 @@ lines:
     start_ms: 83202
     end_ms: 84375
   - text: 冷静な
+    translations:
+      es: calma
+      en: Calm
     words:
       - text: 冷静
         start_ms: 84844
@@ -246,6 +305,9 @@ lines:
     start_ms: 84844
     end_ms: 86089
   - text: 片想いは
+    translations:
+      es: El amor no correspondido es
+      en: Unrequited love is
     words:
       - text: 片想い
         start_ms: 86615
@@ -256,6 +318,9 @@ lines:
     start_ms: 86615
     end_ms: 88177
   - text: 落書きで
+    translations:
+      es: con grafitis
+      en: with graffiti
     words:
       - text: 落書き
         start_ms: 88279
@@ -266,6 +331,9 @@ lines:
     start_ms: 88279
     end_ms: 89535
   - text: 夜がまた
+    translations:
+      es: es de noche otra vez
+      en: It's night again
     words:
       - text: 夜
         start_ms: 90044
@@ -279,6 +347,9 @@ lines:
     start_ms: 90044
     end_ms: 91197
   - text: 朗々と
+    translations:
+      es: con voz clara
+      en: in a clear, ringing voice
     words:
       - text: 朗々
         start_ms: 91726
@@ -289,6 +360,9 @@ lines:
     start_ms: 91726
     end_ms: 92958
   - text: 幸せを
+    translations:
+      es: felicidad
+      en: happiness
     words:
       - text: 幸せ
         start_ms: 93397
@@ -299,6 +373,9 @@ lines:
     start_ms: 93397
     end_ms: 95007
   - text: 口説くの
+    translations:
+      es: cortejar
+      en: woo
     words:
       - text: 口説く
         start_ms: 95191
@@ -309,6 +386,9 @@ lines:
     start_ms: 95191
     end_ms: 96084
   - text: きらめく星空
+    translations:
+      es: cielo estrellado brillante
+      en: sparkling starry sky
     words:
       - text: きらめく
         start_ms: 96286
@@ -319,6 +399,9 @@ lines:
     start_ms: 96286
     end_ms: 98845
   - text: 隠せないの
+    translations:
+      es: no puedo ocultarlo
+      en: I can't hide it
     words:
       - text: 隠せない
         start_ms: 100096
@@ -329,6 +412,9 @@ lines:
     start_ms: 100096
     end_ms: 102712
   - text: せつなさを紡いで
+    translations:
+      es: Hilando la tristeza
+      en: Weaving the sadness
     words:
       - text: せつなさ
         start_ms: 102929
@@ -342,10 +428,15 @@ lines:
     start_ms: 102929
     end_ms: 105744
   - text: 手招き
+    translations:
+      es: haciendo señas
+      en: beckoning
     words: []
     start_ms: 106991
     end_ms: 108721
   - text: I don't say anymore
+    translations:
+      es: no digo mas
     words:
       - text: "I "
         start_ms: 108897
@@ -362,6 +453,8 @@ lines:
     start_ms: 108897
     end_ms: 111236
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 111267
@@ -372,6 +465,8 @@ lines:
     start_ms: 111267
     end_ms: 113026
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 113028
@@ -388,6 +483,8 @@ lines:
     start_ms: 113028
     end_ms: 115761
   - text: I don't cry anymore
+    translations:
+      es: ya no lloro
     words:
       - text: "I "
         start_ms: 115774
@@ -403,6 +500,8 @@ lines:
     start_ms: 115774
     end_ms: 117831
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 118113
@@ -413,6 +512,8 @@ lines:
     start_ms: 118113
     end_ms: 119671
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 119869
@@ -429,6 +530,8 @@ lines:
     start_ms: 119869
     end_ms: 122443
   - text: I don't say anymore
+    translations:
+      es: no digo mas
     words:
       - text: "I "
         start_ms: 122546
@@ -445,6 +548,8 @@ lines:
     start_ms: 122546
     end_ms: 124791
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 124971
@@ -455,6 +560,8 @@ lines:
     start_ms: 124971
     end_ms: 126720
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 126720
@@ -470,6 +577,8 @@ lines:
     start_ms: 126720
     end_ms: 129464
   - text: I don't cry anymore
+    translations:
+      es: ya no lloro
     words:
       - text: "I "
         start_ms: 129514
@@ -486,6 +595,8 @@ lines:
     start_ms: 129514
     end_ms: 131576
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 131851
@@ -496,6 +607,8 @@ lines:
     start_ms: 131851
     end_ms: 133386
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 133552
@@ -512,6 +625,8 @@ lines:
     start_ms: 133552
     end_ms: 136305
   - text: I don't cry any...
+    translations:
+      es: No lloro nada...
     words:
       - text: "I "
         start_ms: 136344
@@ -535,6 +650,8 @@ lines:
     start_ms: 151108
     end_ms: 159317
   - text: Heh Yeah
+    translations:
+      es: Je si
     words:
       - text: "Heh "
         start_ms: 160351
@@ -549,6 +666,8 @@ lines:
     start_ms: 164100
     end_ms: 191192
   - text: I don't say anymore
+    translations:
+      es: no digo mas
     words:
       - text: "I "
         start_ms: 191192
@@ -565,6 +684,8 @@ lines:
     start_ms: 191192
     end_ms: 193286
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 193553
@@ -575,6 +696,8 @@ lines:
     start_ms: 193553
     end_ms: 195284
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 195284
@@ -591,6 +714,8 @@ lines:
     start_ms: 195284
     end_ms: 198025
   - text: I don't cry anymore
+    translations:
+      es: ya no lloro
     words:
       - text: "I "
         start_ms: 198066
@@ -607,6 +732,8 @@ lines:
     start_ms: 198066
     end_ms: 200107
   - text: Any-more
+    translations:
+      es: Ya no
     words:
       - text: Any-
         start_ms: 200406
@@ -617,6 +744,8 @@ lines:
     start_ms: 200406
     end_ms: 201952
   - text: Any-more, any-more
+    translations:
+      es: Ya no, ya no
     words:
       - text: Any-
         start_ms: 202140
@@ -633,6 +762,8 @@ lines:
     start_ms: 202140
     end_ms: 204863
   - text: I don't say anymore
+    translations:
+      es: no digo mas
     words:
       - text: "I "
         start_ms: 204876
@@ -649,6 +780,8 @@ lines:
     start_ms: 204876
     end_ms: 206994
   - text: Anymore, anymore...
+    translations:
+      es: Ya no, ya no...
     words:
       - text: "Anymore, "
         start_ms: 206656
@@ -659,6 +792,8 @@ lines:
     start_ms: 206656
     end_ms: 212626
   - text: Heh...
+    translations:
+      es: Je...
     words: []
     start_ms: 215693
     end_ms: 217431

@@ -25,6 +25,8 @@ export type LyricsfileRawLine = {
   start_ms: number;
   end_ms?: number | undefined;
   words?: LyricsfileWord[] | undefined;
+  /** Non-standard: language code → translation, written by scripts/translate.js */
+  translations?: Record<string, string> | undefined;
 };
 
 export type LyricsfileMetadata = {
@@ -39,6 +41,10 @@ export type LyricsfileMetadata = {
   emoji_images?: Record<string, string> | undefined;
   /** Non-standard: progress color for lines before any voice emoji (CSS color) */
   progress_color?: string | undefined;
+  /** Non-standard: color of the part not sung yet, when progress_color needs contrast */
+  progress_track_color?: string | undefined;
+  /** Non-standard: adds glitter to progress_color */
+  progress_glitter?: boolean | undefined;
 };
 
 export type LyricsfileDocument = {
@@ -54,6 +60,7 @@ export type LyricsfileParsedLine = {
   duration: number;
   text: string;
   words: NonNullable<LineLyrics['words']>;
+  translations?: Record<string, string> | undefined;
 };
 
 export type LyricsfileParseResult = {
@@ -156,6 +163,7 @@ function parseLine(value: unknown, path: string): LyricsfileRawLine {
     start_ms: startMs,
     end_ms: optionalEndMs(value.end_ms, startMs, `${path}.end_ms`),
     words: words?.map((word, index) => parseWord(word, `${path}.words[${index}]`)),
+    translations: parseStringMap(value.translations, `${path}.translations`),
   };
 }
 
@@ -177,19 +185,24 @@ function parseMetadata(value: unknown): LyricsfileMetadata {
     offset_ms: optionalInteger(value.offset_ms, 'metadata.offset_ms'),
     language: optionalString(value.language, 'metadata.language'),
     instrumental: optionalBoolean(value.instrumental, 'metadata.instrumental'),
-    emoji_images: parseEmojiImages(value.emoji_images),
+    emoji_images: parseStringMap(value.emoji_images, 'metadata.emoji_images'),
     progress_color: optionalString(value.progress_color, 'metadata.progress_color'),
+    progress_track_color: optionalString(
+      value.progress_track_color,
+      'metadata.progress_track_color',
+    ),
+    progress_glitter: optionalBoolean(value.progress_glitter, 'metadata.progress_glitter'),
   };
 }
 
-function parseEmojiImages(value: unknown): Record<string, string> | undefined {
+function parseStringMap(value: unknown, path: string): Record<string, string> | undefined {
   if (value === undefined || value === null) return undefined;
   if (!isPlainObject(value)) {
-    throw new LyricsfileError('metadata.emoji_images must be a mapping');
+    throw new LyricsfileError(`${path} must be a mapping`);
   }
   const out: Record<string, string> = {};
-  for (const [emoji, url] of Object.entries(value)) {
-    out[emoji] = requireString(url, `metadata.emoji_images.${emoji}`);
+  for (const [key, text] of Object.entries(value)) {
+    out[key] = requireString(text, `${path}.${key}`);
   }
   return out;
 }
@@ -281,7 +294,7 @@ function lineDuration(
 }
 
 function toParsedLines(doc: LyricsfileDocument): LyricsfileParsedLine[] {
-  const lines = doc.lines.map((line, index) => {
+  const lines: LyricsfileParsedLine[] = doc.lines.map((line, index) => {
     const words = (line.words ?? []).map((word, wordIndex, allWords) => ({
       timeInMs: word.start_ms,
       word: word.text,
@@ -294,6 +307,7 @@ function toParsedLines(doc: LyricsfileDocument): LyricsfileParsedLine[] {
       duration: lineDuration(line, index, doc.lines, doc.metadata.duration_ms),
       text: line.text,
       words,
+      translations: line.translations,
     };
   });
 
@@ -394,6 +408,14 @@ export const Lyricsfile = {
 
     if (parsed.metadata.progress_color) {
       result.progressColor = parsed.metadata.progress_color;
+    }
+
+    if (parsed.metadata.progress_track_color) {
+      result.progressTrackColor = parsed.metadata.progress_track_color;
+    }
+
+    if (parsed.metadata.progress_glitter) {
+      result.progressGlitter = true;
     }
 
     const duration = resolveDurationSeconds(parsed);

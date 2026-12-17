@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import {computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, useId, watch} from 'vue'
 
+import GlitterGrains from "components/GlitterGrains.vue";
 import type {LineLyrics} from "src/plugins/synced-lyrics/types";
 import {
   canonicalize,
   needsRomanization,
   romanize,
+  romanizeWords,
   simplifyUnicode
 } from "src/plugins/synced-lyrics/renderer/utils";
 import {
@@ -339,12 +341,14 @@ const showsUnderscores = computed(
     hasWordSync.value,
 );
 
-const romanjiWords = computed(() => romanization.value.split(' '));
+/** One per timed word on word-synced lines, so they line up with the original. */
+const romanjiWords = computed(() => timedRomanization.value ?? romanization.value.split(' '));
 
 /**
  * Underscores go under the big row: the romanization when ?smallKanji shrinks
- * the original. Its words have to line up one to one with the timed words,
- * otherwise they stay under the original.
+ * the original. Its words line up one to one with the timed words, except on
+ * lines with a (kanji|reading) override that splits differently; those keep
+ * them under the original.
  */
 const underscoresOnRomanji = computed(
   () =>
@@ -771,10 +775,48 @@ const displayWords = computed(() => {
 });
 
 
+/**
+ * Space after a word. Japanese and Chinese are written without spaces, so
+ * their timed words only get one where the lyrics have it.
+ */
+function wordGap(index: number): string {
+  const word = displayWords.value[index] ?? '';
+  if (word.endsWith('-')) return '';
+  const spaced = props.line.words?.length
+    ? /\s$/.test(props.line.words[index]?.word ?? '')
+    : index < displayWords.value.length - 1;
+  return !spaced && endsInCjk(word) ? '' : '\u2002';
+}
+
+function endsInCjk(word: string): boolean {
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、。！？…」』）]$/u.test(word);
+}
+
+/**
+ * Small kanji above the romaji: words the romaji separates get a little room
+ * too, so each group can be matched to the romaji below it.
+ */
+function followsRomanjiGap(index: number): boolean {
+  return (
+    underscoresOnRomanji.value &&
+    !wordGap(index) &&
+    !romanjiWords.value[index]?.endsWith('-')
+  );
+}
+
+const translateTo = computed(() => {
+  const param = route.query.translate;
+  return (Array.isArray(param) ? param[0] : param) ?? '';
+});
+const translation = computed(() =>
+  isLeadingSilence.value || isClosingSilence.value ? '' : (props.line.translations?.[translateTo.value]?.trim() ?? ''),
+);
+
 let onlyFurigana = "";
 const onlyKanjis = ref("");
 
 const romanization = ref('')
+const timedRomanization = ref<string[] | null>(null)
 
 
 const showRomanji = ref(false);
@@ -806,6 +848,13 @@ onBeforeMount(async () => {
   if (needsRomanization(input)) {
     romanization.value = canonicalize(await romanize(input))
     showRomanji.value = simplifyUnicode(input) !== simplifyUnicode(romanization.value)
+    // A (kanji|reading) override keeps the reading written in the line's text.
+    if (showRomanji.value && props.line.words?.length && onlyFurigana === onlyKanjis.value) {
+      timedRomanization.value = await romanizeWords(
+        props.line.words.map((word) => word.word),
+        romanization.value,
+      )
+    }
   } else {
     romanization.value = input
     showRomanji.value = false
@@ -842,7 +891,19 @@ const progressStyle = computed(() => ({
  * Multi-voice lines ("🌹🎸…"): the sung part of each underscore is an LED strip
  * cycling through every voice's color, scrolling along the line.
  */
+const glitter = computed(() => !!props.line.progressGlitter);
+/** Light and shade over the glitter's color, like folds in a metallic fabric. */
+const GLITTER_SHEEN = [
+  'rgba(255, 255, 255, 0.55)',
+  'rgba(16, 36, 60, 0.35)',
+  'rgba(255, 255, 255, 0.15)',
+  'rgba(16, 36, 60, 0.5)',
+];
+/** Glitter flake size, vh. */
+const GLITTER_GRAIN_VH = 0.22;
+const glitterGrainPx = computed(() => GLITTER_GRAIN_VH * viewportH.value / 100);
 const gradientColors = computed(() => {
+  if (glitter.value) return GLITTER_SHEEN;
   const colors = props.line.progressColors;
   return colors && colors.length >= 2 ? colors : null;
 });
@@ -850,9 +911,12 @@ const gradientColors = computed(() => {
 const GRADIENT_PERIOD_VH = 0.4;
 /** ms for the colors to travel one period; driven by song time so frame renders are deterministic. */
 const GRADIENT_CYCLE_MS = 1200;
+const GLITTER_CYCLE_MS = 5000;
+const gradientCycleMs = computed(() => glitter.value ? GLITTER_CYCLE_MS : GRADIENT_CYCLE_MS);
 const gradientPeriodPx = computed(() => Math.max(40, heightStore.height * GRADIENT_PERIOD_VH));
 /** Share of each color's slot that stays solid; the rest blends into the next color. */
 const GRADIENT_SOLID = 0.65;
+const gradientSolid = computed(() => glitter.value ? 0 : GRADIENT_SOLID);
 const gradientStrip = computed(() => {
   const colors = gradientColors.value;
   if (!colors) return null;
@@ -861,15 +925,16 @@ const gradientStrip = computed(() => {
   const slot = 100 / colors.length;
   const stops = colors.flatMap((color, i) => {
     const start = i * slot;
-    return [`${color} ${start.toFixed(2)}%`, `${color} ${(start + slot * GRADIENT_SOLID).toFixed(2)}%`];
+    return [`${color} ${start.toFixed(2)}%`, `${color} ${(start + slot * gradientSolid.value).toFixed(2)}%`];
   });
   stops.push(`${colors[0]!} 100%`);
   return `linear-gradient(to right, ${stops.join(', ')})`;
 });
 /** Strip offset in line coordinates; every bar samples the same moving strip. */
 const gradientShiftPx = computed(() => {
-  const ms = ((props.current % GRADIENT_CYCLE_MS) + GRADIENT_CYCLE_MS) % GRADIENT_CYCLE_MS;
-  return (ms / GRADIENT_CYCLE_MS) * gradientPeriodPx.value;
+  const cycle = gradientCycleMs.value;
+  const ms = ((props.current % cycle) + cycle) % cycle;
+  return (ms / cycle) * gradientPeriodPx.value;
 });
 
 /**
@@ -880,6 +945,9 @@ const gradientShiftPx = computed(() => {
 const RING_SIZE_VH = maxFont + 1;
 /** Arc center radius as a share of the ring's half size (Quasar: 1 - thickness / 2, thickness 0.26). */
 const RING_MID_RADIUS = 0.87;
+const ringSizePx = computed(() => RING_SIZE_VH * viewportH.value / 100);
+/** Skips the drawing on lines that show no progress. */
+const showsRingGlitter = computed(() => glitter.value && prog3.value > 0 && opacity.value > 0);
 const ringGradientStyle = computed(() => {
   const colors = gradientColors.value;
   if (!colors) return null;
@@ -890,15 +958,18 @@ const ringGradientStyle = computed(() => {
   for (let r = 0; r < repeats; r++) {
     colors.forEach((color, i) => {
       const start = (r * colors.length + i) * slotDeg;
-      stops.push(`${color} ${start.toFixed(2)}deg`, `${color} ${(start + slotDeg * GRADIENT_SOLID).toFixed(2)}deg`);
+      stops.push(`${color} ${start.toFixed(2)}deg`, `${color} ${(start + slotDeg * gradientSolid.value).toFixed(2)}deg`);
     });
   }
   stops.push(`${colors[0]!} 360deg`);
   // Underscore strip moves right (clockwise along the ring's top).
   const turnDeg = (gradientShiftPx.value / gradientPeriodPx.value) * (360 / repeats);
   return {
-    background: `conic-gradient(from ${turnDeg.toFixed(2)}deg, ${stops.join(', ')})`,
+    backgroundImage: `conic-gradient(from ${turnDeg.toFixed(2)}deg, ${stops.join(', ')})`,
+    backgroundColor: progressColor.value,
     '--ring-progress': `${prog3.value}%`,
+    // The pie slice leaves a notch at the top of a full ring.
+    ...(prog3.value >= 100 ? {'--pie-mask': 'linear-gradient(#000, #000)'} : {}),
   };
 });
 
@@ -914,6 +985,7 @@ function underscoreFill(u: WordUnderscore): Record<string, string> {
   const period = gradientPeriodPx.value;
   const offset = (((gradientShiftPx.value - u.x) % period) + period) % period;
   return {
+    backgroundColor: progressColor.value,
     backgroundImage: `linear-gradient(to ${dir}, transparent ${pct}, ${progressTrackColor.value} ${pct}), ${strip}`,
     backgroundSize: `100% 100%, ${period.toFixed(2)}px 100%`,
     backgroundPosition: `0 0, ${offset.toFixed(2)}px 0`,
@@ -1069,8 +1141,27 @@ function wordParts(word: string): WordPart[] {
                   zIndex: u.active ? 2 : 1,
                   ...underscoreFill(u),
                 }"
-              />
+              >
+                <div
+                  v-if="glitter && u.progress > 0"
+                  class="lyric-underscore-glitter"
+                  :style="{clipPath: `inset(0 ${u.rtl ? 0 : (1 - u.progress) * 100}% 0 ${u.rtl ? (1 - u.progress) * 100 : 0}%)`}"
+                >
+                  <GlitterGrains
+                    :width="u.width"
+                    :height="u.height"
+                    :grain="glitterGrainPx"
+                    :time="current"
+                    :seed="index * 100 + u.index"
+                  />
+                </div>
+              </div>
             </div>
+          <div
+            v-if="translation"
+            class="lyric-translation"
+            :style="{fontSize: `${heightStore.smallFont}vh`, filter: `url(#${outlineId})`}"
+          >{{ translation }}</div>
           <div ref="kanjiRow" class="row justify-center items-center" :style="kanjiRowPad">
             <!--              color="teal"-->
             <q-circular-progress
@@ -1091,7 +1182,16 @@ function wordParts(word: string): WordPart[] {
                 class="emoji-progress-gradient"
                 :style="ringGradientStyle"
                 aria-hidden="true"
-              />
+              >
+                <GlitterGrains
+                  v-if="showsRingGlitter"
+                  :width="ringSizePx"
+                  :height="ringSizePx"
+                  :grain="glitterGrainPx"
+                  :time="current"
+                  :seed="index"
+                />
+              </div>
               <span
                 class="emoji-progress-value"
                 :style="{filter: `url(#${countdownOutlineId})`}"
@@ -1104,6 +1204,10 @@ function wordParts(word: string): WordPart[] {
               />
               <span
                 class="lyric-word"
+                :class="{
+                  'lyric-word--joined': !wordGap(index) && endsInCjk(word),
+                  'lyric-word--spaced': followsRomanjiGap(index),
+                }"
                 :ref="el=>setWordRef(el,index)"
               >
                     <template v-for="(part, partIndex) in wordParts(word)" :key="partIndex"><img
@@ -1111,7 +1215,7 @@ function wordParts(word: string): WordPart[] {
                         class="lyric-emoji-img"
                         :src="part.src"
                         :alt="part.text"
-                      ><template v-else>{{ part.text }}</template></template>{{ word.endsWith('-') ? '' : '\u2002' }}
+                      ><template v-else>{{ part.text }}</template></template>{{ wordGap(index) }}
               </span>
             </template>
             <img
@@ -1146,7 +1250,16 @@ function wordParts(word: string): WordPart[] {
                 class="emoji-progress-gradient"
                 :style="ringGradientStyle"
                 aria-hidden="true"
-              />
+              >
+                <GlitterGrains
+                  v-if="showsRingGlitter"
+                  :width="ringSizePx"
+                  :height="ringSizePx"
+                  :grain="glitterGrainPx"
+                  :time="current"
+                  :seed="index"
+                />
+              </div>
               <span
                 class="emoji-progress-value"
                 :style="{filter: `url(#${countdownOutlineId})`}"
@@ -1290,6 +1403,13 @@ function wordParts(word: string): WordPart[] {
   pointer-events: none;
   border-style: solid;
   border-color: #000;
+  overflow: hidden;
+}
+
+/* Cuts the glitter to the sung part of the bar. */
+.lyric-underscore-glitter {
+  position: absolute;
+  inset: 0;
 }
 
 .lyric-line-break {
@@ -1328,6 +1448,23 @@ function wordParts(word: string): WordPart[] {
 
 .lyric-word {
   display: inline-block;
+}
+
+/* Keeps the next word's outline off this word's last glyph. */
+.lyric-word--joined:not(:last-child) {
+  margin-right: 0.1em;
+}
+
+.lyric-word--spaced:not(:last-child) {
+  margin-right: 0.4em;
+}
+
+/* Fixed size and weight, so it stays still while the line is sung. */
+.lyric-translation {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-weight: normal;
 }
 
 .lyric-line-host > .row {

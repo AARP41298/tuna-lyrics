@@ -36,6 +36,7 @@ Ported to be used with https://github.com/dtinth/html5-animation-video-renderer
 | height      | Height target of the generated video                                      | 1080    |                                                                                           | height=1440                                                                                                    |
 | width       | Width target of the generated video                                       | 1920    |                                                                                           | width=2160                                                                                                     |
 | koreanRomanizer | Korean romanization: `laotouzi` ([McCune-Reischauer with sound changes](https://github.com/AARP41298/laotouzi2), as sung) or `es-hangul` (Revised Romanization) | laotouzi | <img src="docs/screenshots/ko-laotouzi.png" width="400" alt="laotouzi: sigani chinado naega sŏllel su itke"> | koreanRomanizer=es-hangul <br> <img src="docs/screenshots/ko-es-hangul.png" width="400" alt="es-hangul: siganni jinado naega seollel su itge"> |
+| translate   | With `yaml`: shows the song's translation in that language above each line. See [Translations](#translations) | off | | translate=es |
 | seek        | In browser: Load the lyrics at this frame (at `fps`), like the renderer does |  |                                                                                         | seek=480                                                                                                       |
 | debugTime   | In browser: Visualize the desired timestamp of the lyrics (seconds). Edit it and press Enter to jump, no reload needed. |         |                                                                                           | debugTime=12.75                                                                                                |
 | debugPreview | In browser: Play the lyrics in real time. Optional start in seconds; without one it starts at `debugTime` or 0. |         |                                                                                           | debugPreview <br> debugPreview=60                                                                              |
@@ -68,8 +69,40 @@ A song without voice emojis can set its own color in `metadata.progress_color` (
 metadata:
   progress_color: "#c54446"
 ```
+`progress_track_color` changes the part that isn't filled yet (light gray by default), for colors too light to stand out on it.
+`progress_glitter: true` gives the color a metallic sheen with glitter, e.g. silver:
+```yaml
+metadata:
+  progress_color: "#b4c1d2"
+  progress_track_color: "#1d3a52"
+  progress_glitter: true
+```
 
 <img src="docs/screenshots/underscore-voices.png" alt="Duet line '🌹🎸Cú-ra-me' with underscores cycling between the rose's red and the guitar's orange; the guitar is SoftBank 2014 emoji art">
+
+
+### Translations
+A Lyricsfile can hold a translation of each line in any number of languages:
+```yaml
+lines:
+  - text: 待ち続けて
+    translations:
+      es: Sigue esperando
+      en: Keep waiting
+```
+`translate=es` in the URL shows the Spanish one, without animation. Lines without a translation show only the lyrics.
+
+[`scripts/translate.js`](scripts/translate.js) fills them in with Google Translate (the lyrics are sent to Google). It takes a song from `public/yaml`
+and the [language codes](https://cloud.google.com/translate/docs/languages), by default `es en`:
+```
+node scripts/translate.js "Anymore [TxdEVClPK-8]"
+node scripts/translate.js "Anymore [TxdEVClPK-8]" fr pt-BR
+node scripts/translate.js "Anymore [TxdEVClPK-8]" es -force
+```
+It only translates the lines that miss a translation, so the ones you corrected by hand stay.
+`-force` replaces all of them in the given languages, corrections included.
+
+Google gets short lyric lines wrong often, Japanese above all: check them in the file before rendering.
 
 
 ## How to use?

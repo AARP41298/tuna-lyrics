@@ -176,6 +176,15 @@ export type ProgressColorState = {
   progressTrackColor: string;
   /** Two or more colors when the line starts with several voice emojis (animated gradient). */
   progressColors?: string[] | undefined;
+  /** Only the song's own color glitters; a voice emoji's color replaces it. */
+  progressGlitter?: boolean | undefined;
+};
+
+/** A song's own progress color, used before the first voice emoji. */
+export type SongProgressStyle = {
+  progressColor?: string;
+  progressTrackColor?: string;
+  progressGlitter?: boolean;
 };
 
 function gradientColors(emojis: string[]): string[] | undefined {
@@ -236,17 +245,18 @@ function findUpcomingEmojiState<T extends {text: string}>(
  * for an animated multi-color underline. Like a single color, that gradient
  * carries over to the following lines until another emoji replaces it.
  *
- * `defaultColor` replaces DEFAULT_PROGRESS_COLOR before the first emoji
- * (a song's own color, e.g. Lyricsfile metadata.progress_color).
+ * `song` replaces the default colors before the first emoji (a song's own
+ * style, e.g. Lyricsfile metadata.progress_color).
  */
 export function applyEmojiProgressColors<T extends {text: string}>(
   lines: T[],
-  defaultColor: string = DEFAULT_PROGRESS_COLOR,
+  song: SongProgressStyle = {},
 ): (T & ProgressColorState)[] {
   let carried: ProgressColorState = {
-    progressColor: defaultColor,
-    progressTrackColor: DEFAULT_PROGRESS_TRACK_COLOR,
+    progressColor: song.progressColor ?? DEFAULT_PROGRESS_COLOR,
+    progressTrackColor: song.progressTrackColor ?? DEFAULT_PROGRESS_TRACK_COLOR,
     progressColors: undefined,
+    progressGlitter: song.progressGlitter,
   };
 
   return lines.map((line, index) => {

@@ -85,7 +85,7 @@ async function fetch_data() {
     const parsed = Lyricsfile.parse(await response.text());
     const result = Lyricsfile.toLyricResult(parsed);
     if (result.lines) {
-      result.lines = applyEmojiProgressColors(result.lines, result.progressColor);
+      result.lines = applyEmojiProgressColors(result.lines, result);
     }
 
     durationMs.value = parsed.metadata.duration_ms ?? Math.round((result.duration ?? 0) * 1000);
@@ -245,6 +245,13 @@ async function getInfo() {
    romanizedStore.extraPlus()
   await fetch_data()
   romanizedStore.extraReady()
+  // Better to stop here than to render a whole video without the translation.
+  const translateTo = firstQuery('translate')
+  if (translateTo && !lines.value?.some((line) => line.translations?.[translateTo])) {
+    throw new Error(
+      `The song has no "${translateTo}" translation. Add it with: node scripts/translate.js "${firstQuery('yaml')}" ${translateTo}`,
+    )
+  }
   await seekToFrame(0)
   // await sleep(2000)
   await waitUntilAllReady()
@@ -384,6 +391,22 @@ watch(() => route.query.seek, async () => {
   if (Number.isFinite(seek)) await seekToFrame(seek)
 })
 
+const container = ref<HTMLDivElement | null>(null)
+
+/**
+ * Makes Chrome paint every line from scratch. By default it repaints only what
+ * changed, and a blurred shadow cut by the edge of that area comes out slightly
+ * different, so a frame depended on which frames its render worker drew before.
+ * Nothing is drawn in between, so the lyrics never actually disappear.
+ */
+function repaintLyrics() {
+  const el = container.value
+  if (!el) return
+  el.style.display = 'none'
+  void el.offsetHeight
+  el.style.display = ''
+}
+
 async function seekToFrame(frame: number) {
 
   rFrame.value = frame
@@ -395,6 +418,7 @@ async function seekToFrame(frame: number) {
   await nextTick(updateLineHeights)
   // await sleep(2000)
   await nextTick()
+  repaintLyrics()
 }
 
 function waitUntilAllReady(): Promise<void> {
@@ -673,6 +697,7 @@ const offsetYAnimated = computed(() => {
 
 <template>
   <div
+    ref="container"
     class="lyric-container"
     :style="{
         transform: `translateY(${offsetYAnimated}px)`}">

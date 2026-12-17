@@ -27,6 +27,8 @@ export type LineLyrics = {
   status: LineLyricsStatus;
   /** Word- or segment-level sync; used for timed highlighting when present. */
   words?: LineWord[];
+  /** Language code → translation; ?translate= picks the one shown above the line. */
+  translations?: Record<string, string> | undefined;
 
   /** Circular-progress arc color derived from section emojis */
   progressColor?: string;
@@ -34,6 +36,8 @@ export type LineLyrics = {
   progressTrackColor?: string;
   /** 2+ colors for lines that start with several voice emojis (animated gradient) */
   progressColors?: string[] | undefined;
+  /** Draws the progress color with a metallic sheen and glitter */
+  progressGlitter?: boolean | undefined;
 };
 
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';
@@ -51,6 +55,10 @@ export interface LyricResult {
   emojiImages?: Record<string, string>;
   /** Progress color for lines before any voice emoji (Lyricsfile metadata.progress_color) */
   progressColor?: string;
+  /** Track color that goes with it (metadata.progress_track_color) */
+  progressTrackColor?: string;
+  /** Glitter on it (metadata.progress_glitter) */
+  progressGlitter?: boolean;
 }
 
 // prettier-ignore

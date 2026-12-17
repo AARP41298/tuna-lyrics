@@ -6,7 +6,14 @@ declare class KuromojiAnalyzer {
 
   init(): Promise<void>;
 
-  parse(str: string): Promise<unknown>;
+  parse(str: string): Promise<
+    {
+      surface_form: string;
+      pos?: string;
+      reading?: string;
+      pronunciation?: string;
+    }[]
+  >;
 }
 
 declare module 'kuroshiro-analyzer-kuromoji' {
