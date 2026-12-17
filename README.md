@@ -44,6 +44,10 @@ Ported to be used with https://github.com/dtinth/html5-animation-video-renderer
 
 Parameters go after `#/?` and are joined with `&`, e.g. `http://localhost:9000/#/?yaml=Degs - Healing&debugPreview=19&debugBg`.
 
+### Silences
+The intro before the first lyrics shows `defaultText` (♪) with the seconds left until they start, while the ring fills.
+Mid-song silences (an empty line in the lyrics) first count 1, 2, 3 while their ring fills, like any line, then count down to the next lyrics while it empties. Silences under 2.5 seconds keep the 3.
+
 ### Word-synced lyrics
 With word timing (Lyricsfile `yaml`), every word gets an underscore that fills with the line's progress color as it's sung.
 Its length follows how long the word is sung, so quick words get short bars and held notes long ones;

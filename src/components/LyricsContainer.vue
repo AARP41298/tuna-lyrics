@@ -447,6 +447,18 @@ const centerOffset = heightStore.height / 2
 /** Consecutive lines whose times overlap render as a left/right split. */
 const lyricBlocks = computed(() => buildLyricBlocks(lines.value ?? []))
 
+/** For each line, when the next line with lyrics starts. */
+const nextLyricMs = computed(() => {
+  const all = lines.value ?? []
+  const starts: (number | undefined)[] = []
+  let next: number | undefined
+  for (let i = all.length - 1; i >= 0; i--) {
+    starts[i] = next
+    if (all[i]!.text.trim()) next = all[i]!.timeInMs
+  }
+  return starts
+})
+
 const currentBlockIndex = computed(() => {
   const checkLines = lines.value ?? [];
   const blocks = lyricBlocks.value;
@@ -736,6 +748,7 @@ const offsetYAnimated = computed(() => {
                 :current="currentTime"
                 :durationMs="durationMs"
                 :next-duration="lines[i + 1]?.duration ?? Number.POSITIVE_INFINITY"
+                :next-lyric-ms="nextLyricMs[i]"
                 :artists="searchResult?.artists ?? []"
                 :emoji-images="searchResult?.emojiImages"
                 split-side="left"
@@ -757,6 +770,7 @@ const offsetYAnimated = computed(() => {
                 :current="currentTime"
                 :durationMs="durationMs"
                 :next-duration="lines[i + 1]?.duration ?? Number.POSITIVE_INFINITY"
+                :next-lyric-ms="nextLyricMs[i]"
                 :artists="searchResult?.artists ?? []"
                 :emoji-images="searchResult?.emojiImages"
                 split-side="right"
@@ -772,6 +786,7 @@ const offsetYAnimated = computed(() => {
           :current="currentTime"
           :durationMs="durationMs"
           :next-duration="lines[block.indices[0] + 1]?.duration ?? Number.POSITIVE_INFINITY"
+          :next-lyric-ms="nextLyricMs[block.indices[0]]"
           :artists="searchResult?.artists ?? []"
           :emoji-images="searchResult?.emojiImages"
         />

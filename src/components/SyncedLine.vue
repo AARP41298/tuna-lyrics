@@ -34,6 +34,8 @@ const props = defineProps<{
   splitSide?: 'left' | 'right';
   /** Per-song emoji → image URL; matching emojis render as images. */
   emojiImages?: Record<string, string> | undefined;
+  /** When the next line with lyrics starts; a silence counts down to it. */
+  nextLyricMs?: number | undefined;
 }>()
 
 const isSplitLine = computed(() => props.splitSide === 'left' || props.splitSide === 'right');
@@ -54,15 +56,13 @@ const status = computed(() => {
   return 'current';
 });
 
-/** Injected empty line at t=0 — keep for timing, hide ♪ + countdown (always showed "3"). */
-const isLeadingSilence = computed(
-  () => props.index === 0 && !props.line.text.trim(),
-);
-
 /** Final empty silence → thank-you message instead of ♪. */
 const isClosingSilence = computed(
   () => !!props.isLast && !props.line.text.trim(),
 );
+
+/** Empty line before the first lyrics or mid-song: shows ♪ and counts down to the next lyrics. */
+const isSilence = computed(() => !isClosingSilence.value && !props.line.text.trim());
 
 const CLOSING_HOLD_MS = 4000;
 const CLOSING_FADE_MS = 1000;
@@ -101,6 +101,63 @@ const prog3 = computed(() => {
   const progress = (props.current - start) / window
   return progress * 100
 })
+
+/** A silence's first number stays at least this long, so none flashes by. */
+const SILENCE_MIN_COUNT_MS = 500;
+
+/** ms from the silence's start to the next lyrics. */
+const silenceMs = computed(
+  () => (props.nextLyricMs ?? props.line.timeInMs + props.line.duration) - props.line.timeInMs,
+);
+const silenceStarted = computed(
+  () => isSilence.value && props.current >= props.line.timeInMs && Number.isFinite(silenceMs.value),
+);
+
+/** The intro's silence starts at 0:00, so it has no 1, 2, 3 before it. */
+const isIntro = computed(() => isSilence.value && props.line.timeInMs <= 0);
+/**
+ * First number of a silence's countdown. The partial second at the start goes
+ * to the number before it: the lead-in's "3" holds until a whole second begins.
+ * 0: too short for a whole 3, 2, 1, 0, so the "3" stays.
+ */
+const silenceFirstCount = computed(() => {
+  const count = Math.floor((silenceMs.value - SILENCE_MIN_COUNT_MS) / 1000);
+  return count >= 2 ? count : 0;
+});
+const silenceLeftMs = computed(() => props.line.timeInMs + silenceMs.value - props.current);
+const silenceCountingDown = computed(
+  () => silenceStarted.value && !isIntro.value && silenceLeftMs.value <= silenceFirstCount.value * 1000 && silenceFirstCount.value > 0,
+);
+
+/**
+ * Countdown ring. Every line counts 1, 2, 3 while it fills. A mid-song silence
+ * then counts the seconds left down to 0 while it empties. The intro only
+ * counts down, and fills until the first lyrics.
+ */
+const ringProgress = computed(() => {
+  if (silenceCountingDown.value) {
+    return Math.max(0, silenceLeftMs.value / (silenceFirstCount.value * 1000)) * 100;
+  }
+  if (isIntro.value && silenceStarted.value && silenceMs.value > 0) {
+    return Math.min(100, (props.current / silenceMs.value) * 100);
+  }
+  return prog3.value;
+});
+const ringCount = computed(() => {
+  const secondsLeft = Math.max(0, Math.ceil(silenceLeftMs.value / 1000));
+  if (silenceCountingDown.value) return String(secondsLeft);
+  if (isIntro.value && silenceStarted.value) {
+    // Starts on a whole second too, instead of flashing the partial one.
+    const first = Math.max(0, Math.ceil((silenceMs.value - SILENCE_MIN_COUNT_MS) / 1000));
+    return String(Math.min(secondsLeft, first));
+  }
+  return cuenta3.value;
+});
+/** Shrinks numbers of two or more digits to fit inside the ring. */
+const ringCountStyle = computed(() => ({
+  filter: `url(#${countdownOutlineId})`,
+  ...(ringCount.value.length > 1 ? {fontSize: `${(1.2 / ringCount.value.length).toFixed(3)}em`} : {}),
+}));
 
 
 /**
@@ -336,7 +393,6 @@ function underscoreSize(
 const showsUnderscores = computed(
   () =>
     !isClosingSilence.value &&
-    !isLeadingSilence.value &&
     !!props.line.text.trim() &&
     hasWordSync.value,
 );
@@ -383,7 +439,6 @@ function updateUnderscores(current: number) {
     !showsUnderscores.value ||
     opacity.value <= 0 ||
     isClosingSilence.value ||
-    isLeadingSilence.value ||
     !props.line.text.trim()
   ) {
     underscores.value = [];
@@ -529,7 +584,8 @@ function popWord(
 
   if (!el) return;
   el.style.fontSize = small === 'small' ? `${heightStore.smallFont}vh` : `${maxFont}vh`;
-  el.style.fontWeight = small === 'small' ? '' : 'bold';
+  // Small kanji too: thin ones look fainter than the romaji while the line fades in.
+  el.style.fontWeight = 'bold';
 
   const lineFinished = status.value === 'previous';
   const startTime = wordStartMs(index);
@@ -765,7 +821,7 @@ const text = computed(() => {
 });
 
 const displayWords = computed(() => {
-  if (isClosingSilence.value || isLeadingSilence.value) {
+  if (isClosingSilence.value) {
     return onlyKanjis.value.split(' ');
   }
   if (props.line.words?.length) {
@@ -809,7 +865,7 @@ const translateTo = computed(() => {
   return (Array.isArray(param) ? param[0] : param) ?? '';
 });
 const translation = computed(() =>
-  isLeadingSilence.value || isClosingSilence.value ? '' : (props.line.translations?.[translateTo.value]?.trim() ?? ''),
+  isSilence.value || isClosingSilence.value ? '' : (props.line.translations?.[translateTo.value]?.trim() ?? ''),
 );
 
 let onlyFurigana = "";
@@ -822,12 +878,6 @@ const timedRomanization = ref<string[] | null>(null)
 const showRomanji = ref(false);
 const small = ref('')
 onBeforeMount(async () => {
-  if (isLeadingSilence.value) {
-    romWorkDone = true
-    signalLineReady()
-    return
-  }
-
   if (isClosingSilence.value) {
     onlyKanjis.value = text.value
     onlyFurigana = text.value
@@ -947,7 +997,7 @@ const RING_SIZE_VH = maxFont + 1;
 const RING_MID_RADIUS = 0.87;
 const ringSizePx = computed(() => RING_SIZE_VH * viewportH.value / 100);
 /** Skips the drawing on lines that show no progress. */
-const showsRingGlitter = computed(() => glitter.value && prog3.value > 0 && opacity.value > 0);
+const showsRingGlitter = computed(() => glitter.value && ringProgress.value > 0 && opacity.value > 0);
 const ringGradientStyle = computed(() => {
   const colors = gradientColors.value;
   if (!colors) return null;
@@ -967,9 +1017,9 @@ const ringGradientStyle = computed(() => {
   return {
     backgroundImage: `conic-gradient(from ${turnDeg.toFixed(2)}deg, ${stops.join(', ')})`,
     backgroundColor: progressColor.value,
-    '--ring-progress': `${prog3.value}%`,
+    '--ring-progress': `${ringProgress.value}%`,
     // The pie slice leaves a notch at the top of a full ring.
-    ...(prog3.value >= 100 ? {'--pie-mask': 'linear-gradient(#000, #000)'} : {}),
+    ...(ringProgress.value >= 100 ? {'--pie-mask': 'linear-gradient(#000, #000)'} : {}),
   };
 });
 
@@ -1033,14 +1083,12 @@ function wordParts(word: string): WordPart[] {
     :class="{
       'col-12': !isSplitLine,
       'lyric-split-line': isSplitLine,
-      'leading-silence': isLeadingSilence,
       'lyric-line-current': status === 'current',
       'lyric-line-previous': status === 'previous',
     }"
-    :style="{ opacity: isLeadingSilence ? 0 : opacity }"
-    :aria-hidden="isLeadingSilence || (isClosingSilence && opacity <= 0)"
+    :style="{ opacity }"
+    :aria-hidden="isClosingSilence && opacity <= 0"
   >
-    <template v-if="!isLeadingSilence">
     <svg class="lyric-outline-defs" width="0" height="0" aria-hidden="true">
       <filter
         v-for="f in wordFilters"
@@ -1169,7 +1217,7 @@ function wordParts(word: string): WordPart[] {
               show-value
               instant-feedback
               :font-size="(maxFont-1)+'vh'"
-              :value="prog3"
+              :value="ringProgress"
               :size="(maxFont+1)+'vh'"
               :thickness="0.26"
               track-color="grey-3"
@@ -1194,8 +1242,8 @@ function wordParts(word: string): WordPart[] {
               </div>
               <span
                 class="emoji-progress-value"
-                :style="{filter: `url(#${countdownOutlineId})`}"
-              >{{ cuenta3 }}</span>
+                :style="ringCountStyle"
+              >{{ ringCount }}</span>
             </q-circular-progress>
             <template v-for="(word, index) in displayWords" :key="'k-'+index">
               <div
@@ -1237,7 +1285,7 @@ function wordParts(word: string): WordPart[] {
               show-value
               instant-feedback
               :font-size="(maxFont-1)+'vh'"
-              :value="prog3"
+              :value="ringProgress"
               :size="(maxFont+1)+'vh'"
               :thickness="0.26"
               track-color="grey-3"
@@ -1262,8 +1310,8 @@ function wordParts(word: string): WordPart[] {
               </div>
               <span
                 class="emoji-progress-value"
-                :style="{filter: `url(#${countdownOutlineId})`}"
-              >{{ cuenta3 }}</span>
+                :style="ringCountStyle"
+              >{{ ringCount }}</span>
             </q-circular-progress>
             <template v-for="(word, index) in romanjiWords" :key="'r-'+index">
               <div
@@ -1291,7 +1339,6 @@ function wordParts(word: string): WordPart[] {
       </div>
 
     </div>
-    </template>
   </div>
 
 
@@ -1350,12 +1397,6 @@ function wordParts(word: string): WordPart[] {
   width: 100%;
 }
 
-.leading-silence {
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .text-lyrics {
   position: relative;
   line-height: 1.45;
@@ -1403,6 +1444,8 @@ function wordParts(word: string): WordPart[] {
   pointer-events: none;
   border-style: solid;
   border-color: #000;
+  /* Like the words' white drop shadow, smaller. */
+  box-shadow: 0.3vh 0.3vh 0.4vh #fff;
   overflow: hidden;
 }
 
