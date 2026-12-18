@@ -604,7 +604,8 @@ function popWord(
       glow = Math.max(0, 1 - sinceEnd / GLOW_FADE_MS);
     } else {
       glow = fadeT;
-      if (hasWordSync.value) duck = duckAmount(elapsed);
+      // The first word stays still: the line has just scrolled into place.
+      if (hasWordSync.value && index > 0) duck = duckAmount(elapsed);
     }
   }
 
@@ -1445,7 +1446,7 @@ function wordParts(word: string): WordPart[] {
   border-style: solid;
   border-color: #000;
   /* Like the words' white drop shadow, smaller. */
-  box-shadow: 0.3vh 0.3vh 0.4vh #fff;
+  box-shadow: 0.2vh 0.2vh 0.8vh rgba(255, 255, 255, 0.55);
   overflow: hidden;
 }
 
