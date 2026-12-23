@@ -7,101 +7,101 @@ metadata:
   progress_color: "#57aedb"
 lines:
   - text: "De Sena Bolato vengo, dicen que nací en el doble."
-    start_ms: 24460
-    end_ms: 27800
+    start_ms: 24430
+    end_ms: 27770
   - text: "Me dicen que soy arriero, porque le chiflo y se"
-    start_ms: 27800
-    end_ms: 30360
+    start_ms: 27770
+    end_ms: 30410
   - text: "para."
-    start_ms: 30440
-    end_ms: 30640
+    start_ms: 30410
+    end_ms: 31090
   - text: "Que les aviento el sombrero, ya verán cómo repara."
-    start_ms: 31120
-    end_ms: 33760
+    start_ms: 31090
+    end_ms: 34070
   - text: "¡Ay, ay, aaay!"
-    start_ms: 34100
-    end_ms: 37220
+    start_ms: 34070
+    end_ms: 37720
   - text: "Ay, mamá, por Dios."
-    start_ms: 39160
-    end_ms: 40100
+    start_ms: 39120
+    end_ms: 40390
   - text: "Por Dios, qué borracho vengo."
-    start_ms: 40420
-    end_ms: 41760
+    start_ms: 40390
+    end_ms: 42110
   - text: "Que me siga la tambora, que me toquen el quelite."
-    start_ms: 42160
-    end_ms: 44700
+    start_ms: 42110
+    end_ms: 44750
   - text: "Después el hiyo perdido."
-    start_ms: 44780
-    end_ms: 46480
+    start_ms: 44750
+    end_ms: 46910
   - text: "Por último, el torito para que vean cómo me pinto."
-    start_ms: 46940
-    end_ms: 49620
+    start_ms: 46910
+    end_ms: 50050
   - text: "¡Ay, ay, aaay!"
-    start_ms: 50100
-    end_ms: 53360
+    start_ms: 50050
+    end_ms: 54320
   - text: "Ay, mamá, por Dios."
-    start_ms: 55040
-    end_ms: 56560
+    start_ms: 54980
+    end_ms: 56940
   - text: "¡Jura,"
-    start_ms: 57460
-    end_ms: 57680
+    start_ms: 57450
+    end_ms: 57750
   - text: "Sinaloa!"
-    start_ms: 57780
-    end_ms: 72600
+    start_ms: 57750
+    end_ms: 73520
   - text: "Señoras y señores, muy amables."
     start_ms: 75140
-    end_ms: 76520
+    end_ms: 76550
   - text: "A nombre de la banda Recodo."
-    start_ms: 76580
-    end_ms: 77720
+    start_ms: 76550
+    end_ms: 78130
   - text: "Muchísimas gracias."
-    start_ms: 78160
-    end_ms: 79180
+    start_ms: 78130
+    end_ms: 79910
   - text: "Soy deeel..."
-    start_ms: 79960
-    end_ms: 83980
+    start_ms: 79910
+    end_ms: 84200
   - text: "Soy del mero Sinaloa, donde se rompen las olas."
-    start_ms: 84480
-    end_ms: 88020
+    start_ms: 84450
+    end_ms: 88350
   - text: "Me gusta una que ande sola y que no tenga"
-    start_ms: 88380
-    end_ms: 90780
+    start_ms: 88350
+    end_ms: 90810
   - text: "marido."
-    start_ms: 90840
-    end_ms: 91180
+    start_ms: 90810
+    end_ms: 91610
   - text: "Cuando esté comprometido, cuando resulte la bola."
-    start_ms: 91660
-    end_ms: 94280
+    start_ms: 91610
+    end_ms: 94650
   - text: "¡Ay, ay, aaay!"
-    start_ms: 94680
-    end_ms: 97240
+    start_ms: 94650
+    end_ms: 97840
   - text: "Ay, mamá, por Dios."
-    start_ms: 99720
-    end_ms: 100600
+    start_ms: 99640
+    end_ms: 100950
   - text: "Por Dios, qué borracho vengo."
-    start_ms: 100980
-    end_ms: 102340
+    start_ms: 100950
+    end_ms: 102670
   - text: "Que me siga la tambora, que me"
-    start_ms: 102700
-    end_ms: 104500
+    start_ms: 102670
+    end_ms: 104530
   - text: "toquen el quelite."
-    start_ms: 104560
-    end_ms: 105440
+    start_ms: 104530
+    end_ms: 105930
   - text: "Pues estoy yo perdido."
-    start_ms: 105960
-    end_ms: 107040
+    start_ms: 105930
+    end_ms: 107450
   - text: "Por último, el torito para que vean cómo me pinto."
-    start_ms: 107480
-    end_ms: 110100
+    start_ms: 107450
+    end_ms: 110550
   - text: "¡Ay, ay, aaay!"
-    start_ms: 110580
-    end_ms: 113800
+    start_ms: 110550
+    end_ms: 114380
   - text: "¡Ay, ay, aaay!"
-    start_ms: 116540
-    end_ms: 120600
+    start_ms: 116380
+    end_ms: 120730
   - text: "¡Muchísimas gracias!"
-    start_ms: 120760
-    end_ms: 122160
+    start_ms: 120730
+    end_ms: 122320
 plain: |-
   De Sena Bolato vengo, dicen que nací en el doble.
   Me dicen que soy arriero, porque le chiflo y se

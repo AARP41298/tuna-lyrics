@@ -7,93 +7,97 @@ metadata:
   progress_color: "#d07d2c"
 lines:
   - text: "Tú vives tan rodeada de pobreza"
-    start_ms: 24360
-    end_ms: 29600
+    start_ms: 24330
+    end_ms: 29140
   - text: "No tengas pena, no tengas vergüenza"
-    start_ms: 29600
-    end_ms: 33800
+    start_ms: 29570
+    end_ms: 33505
   - text: "Qué es muy triste y muy dura está vida"
-    start_ms: 35120
-    end_ms: 39420
+    start_ms: 33505
+    end_ms: 34260
+  - text: ""
+    start_ms: 34260
+    end_ms: 40150
   - text: "Y deja a los demás y ponte a luchar"
-    start_ms: 40180
-    end_ms: 44740
+    start_ms: 40150
+    end_ms: 45240
   - text: "También soy pobre y soy pobre cómo tú"
-    start_ms: 46120
-    end_ms: 49980
+    start_ms: 46100
+    end_ms: 51240
   - text: "Tengo a mi madre a mi esposa y a mis hijos"
     start_ms: 51520
-    end_ms: 56140
+    end_ms: 56520
   - text: "Qué me piden algo y no les puedo dar"
-    start_ms: 56860
-    end_ms: 61480
+    start_ms: 56830
+    end_ms: 62040
   - text: "Qué me piden algo y no les puedo dar"
-    start_ms: 62360
-    end_ms: 66640
+    start_ms: 62340
+    end_ms: 67350
   - text: "Pero se luchar, se luchar y triunfare"
-    start_ms: 67400
-    end_ms: 71620
+    start_ms: 67350
+    end_ms: 72120
   - text: "Y un destino cruel mi vida a de tener"
-    start_ms: 72820
-    end_ms: 77040
+    start_ms: 72800
+    end_ms: 78170
   - text: "Se que solo así luchando triunfare"
-    start_ms: 78200
-    end_ms: 82740
+    start_ms: 78170
+    end_ms: 83730
   - text: "Se que solo así luchando triunfare"
-    start_ms: 83760
-    end_ms: 88300
+    start_ms: 83730
+    end_ms: 89540
   - text: "Hay Dios mío"
-    start_ms: 91805
-    end_ms: 98300
+    start_ms: 92520
+    end_ms: 96260
   - text: "Cuánto los quiero"
-    start_ms: 98300
-    end_ms: 99720
+    start_ms: 98270
+    end_ms: 99960
   - text: "Tú vives tan rodeada de pobreza"
     start_ms: 102540
-    end_ms: 106800
+    end_ms: 107420
   - text: "No tengas pena, no tengas vergüenza"
-    start_ms: 107920
-    end_ms: 112160
+    start_ms: 107890
+    end_ms: 112680
   - text: "Qué es muy triste y muy dura está vida"
     start_ms: 113480
-    end_ms: 117680
+    end_ms: 118510
   - text: "Y deja a los demás y ponte a luchar"
-    start_ms: 118540
-    end_ms: 123200
+    start_ms: 118510
+    end_ms: 123740
   - text: "También soy pobre y soy pobre cómo tú"
-    start_ms: 124620
-    end_ms: 128660
+    start_ms: 124600
+    end_ms: 129480
   - text: "Tengo a mi madre a mi esposa y a mis hijos"
     start_ms: 130120
-    end_ms: 134520
+    end_ms: 134700
   - text: "Qué me piden algo y no les puedo dar"
-    start_ms: 135020
-    end_ms: 139880
+    start_ms: 134990
+    end_ms: 140570
   - text: "Qué me piden algo y no les puedo dar"
-    start_ms: 140600
-    end_ms: 145640
+    start_ms: 140570
+    end_ms: 146190
   - text: "Pero se luchar, se luchar y triunfare"
-    start_ms: 146220
-    end_ms: 150520
+    start_ms: 146190
+    end_ms: 151000
   - text: "Y un destino cruel mi vida a de tener"
     start_ms: 151660
-    end_ms: 156060
+    end_ms: 157110
   - text: "Se que solo así luchando triunfare"
-    start_ms: 157140
-    end_ms: 161640
+    start_ms: 157110
+    end_ms: 162690
   - text: "Se que solo así luchando triunfare"
-    start_ms: 162720
-    end_ms: 167280
+    start_ms: 162690
+    end_ms: 168500
   - text: "Dios mío que vida tan dura"
-    start_ms: 171420
-    end_ms: 174520
+    start_ms: 171400
+    end_ms: 174580
   - text: "Para esta pobreza"
-    start_ms: 175380
-    end_ms: 176680
+    start_ms: 175400
+    end_ms: 176540
 plain: |-
   Tú vives tan rodeada de pobreza
   No tengas pena, no tengas vergüenza
   Qué es muy triste y muy dura está vida
+
   Y deja a los demás y ponte a luchar
   También soy pobre y soy pobre cómo tú
   Tengo a mi madre a mi esposa y a mis hijos

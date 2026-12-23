@@ -7,160 +7,173 @@ metadata:
   progress_color: "#c82a39"
 lines:
   - text: "Y arriba yo, mi apá y la Chona"
-    start_ms: 4860
-    end_ms: 7520
+    start_ms: 4830
+    end_ms: 7980
+  - text: ""
+    start_ms: 7980
+    end_ms: 27020
   - text: "Contare la historia de una famosa persona"
     start_ms: 27020
-    end_ms: 29800
+    end_ms: 30290
   - text: "Todos la conocen con el apodo de Chona"
-    start_ms: 30320
-    end_ms: 33120
+    start_ms: 30290
+    end_ms: 33610
   - text: "Todos la conocen con el apodo de Chona"
-    start_ms: 33640
-    end_ms: 36440
+    start_ms: 33610
+    end_ms: 36870
   - text: "Su marido dice: \"ya no sé qué hacer con ella\""
-    start_ms: 36900
-    end_ms: 39720
+    start_ms: 36870
+    end_ms: 40230
   - text: "Diario va los bailes y se compra una botella"
-    start_ms: 40260
-    end_ms: 43040
+    start_ms: 40230
+    end_ms: 43530
   - text: "Diario va los bailes y se compra una botella"
-    start_ms: 43560
-    end_ms: 46340
+    start_ms: 43530
+    end_ms: 46830
   - text: "Se arranca la banda con la primera cancion"
-    start_ms: 46860
-    end_ms: 49560
+    start_ms: 46830
+    end_ms: 50210
   - text: "Y la Chona luego, luego busca bailador"
-    start_ms: 50240
-    end_ms: 52840
+    start_ms: 50210
+    end_ms: 53530
   - text: "Y la Chona luego, luego busca bailador"
-    start_ms: 53560
-    end_ms: 56160
+    start_ms: 53530
+    end_ms: 56790
   - text: "La gente la mira y le empieza gritar"
-    start_ms: 56820
-    end_ms: 59540
+    start_ms: 56790
+    end_ms: 60070
   - text: "Bravo, bravo Chona nadie te puede igualar"
-    start_ms: 60120
-    end_ms: 62840
+    start_ms: 60070
+    end_ms: 63350
   - text: "Bravo, bravo Chona nadie te puede igualar"
-    start_ms: 63380
-    end_ms: 66100
+    start_ms: 63350
+    end_ms: 66720
   - text: "Y la Chona se mueve"
-    start_ms: 66960
-    end_ms: 67920
+    start_ms: 66940
+    end_ms: 68530
   - text: "Y la gente le grita"
-    start_ms: 68560
-    end_ms: 69540
+    start_ms: 68530
+    end_ms: 70170
   - text: "No hay mejor que la Chona"
-    start_ms: 70200
-    end_ms: 71180
+    start_ms: 70170
+    end_ms: 71810
   - text: "Para la quebradita"
-    start_ms: 71840
-    end_ms: 72840
+    start_ms: 71810
+    end_ms: 73470
   - text: "Y la Chona se mueve"
-    start_ms: 73500
-    end_ms: 74420
+    start_ms: 73470
+    end_ms: 75090
   - text: "Al ritmo que le toquen"
-    start_ms: 75120
-    end_ms: 76140
+    start_ms: 75090
+    end_ms: 76790
   - text: "Ella baila de todo"
-    start_ms: 76820
-    end_ms: 77860
+    start_ms: 76790
+    end_ms: 78430
   - text: "Nunca pierde su trote"
-    start_ms: 78460
-    end_ms: 79440
+    start_ms: 78430
+    end_ms: 79940
+  - text: ""
+    start_ms: 79940
+    end_ms: 84780
   - text: "Y gózamelo, dijo ella"
     start_ms: 84780
-    end_ms: 85780
+    end_ms: 86220
+  - text: ""
+    start_ms: 86220
+    end_ms: 103120
   - text: "Contare la historia de una famosa persona"
-    start_ms: 103100
-    end_ms: 105920
+    start_ms: 103120
+    end_ms: 106410
   - text: "Todos la conocen con el apodo de Chona"
-    start_ms: 106440
-    end_ms: 109240
+    start_ms: 106410
+    end_ms: 109730
   - text: "Todos la conocen con el apodo de Chona"
-    start_ms: 109760
-    end_ms: 112560
+    start_ms: 109730
+    end_ms: 113010
   - text: "Su marido dice: \"ya no sé qué hacer con ella\""
-    start_ms: 113040
-    end_ms: 115860
+    start_ms: 113010
+    end_ms: 116370
   - text: "Diario va los bailes y se compra una botella"
-    start_ms: 116400
-    end_ms: 119160
+    start_ms: 116370
+    end_ms: 119670
   - text: "Diario va los bailes y se compra una botella"
-    start_ms: 119700
-    end_ms: 122460
+    start_ms: 119670
+    end_ms: 122950
   - text: "Se arranca la banda con la primera canción"
-    start_ms: 122980
-    end_ms: 125660
+    start_ms: 122950
+    end_ms: 126330
   - text: "Y la Chona luego, luego busca bailador"
-    start_ms: 126380
-    end_ms: 128960
+    start_ms: 126330
+    end_ms: 129670
   - text: "Y la Chona luego, luego busca bailador"
-    start_ms: 129700
-    end_ms: 132280
+    start_ms: 129670
+    end_ms: 132870
   - text: "La gente la mira y le empieza a gritar"
-    start_ms: 132900
-    end_ms: 135620
+    start_ms: 132870
+    end_ms: 136170
   - text: "Bravo, bravo Chona nadie te puede igualar"
-    start_ms: 136200
-    end_ms: 138940
+    start_ms: 136170
+    end_ms: 139490
   - text: "Bravo, bravo Chona nadie te puede igualar"
-    start_ms: 139520
-    end_ms: 142200
+    start_ms: 139490
+    end_ms: 142860
   - text: "Y la chona se mueve"
     start_ms: 143060
-    end_ms: 143940
+    end_ms: 144630
   - text: "Y la gente le grita"
-    start_ms: 144660
-    end_ms: 145660
+    start_ms: 144630
+    end_ms: 146270
   - text: "No hay mejor que la Chona"
-    start_ms: 146300
-    end_ms: 147320
+    start_ms: 146270
+    end_ms: 147930
   - text: "Para la quebradita"
-    start_ms: 147960
-    end_ms: 148960
+    start_ms: 147930
+    end_ms: 149530
   - text: "Y la Chona se mueve"
-    start_ms: 149560
-    end_ms: 150600
+    start_ms: 149530
+    end_ms: 151210
   - text: "Al ritmo que le toquen"
-    start_ms: 151240
-    end_ms: 152280
+    start_ms: 151210
+    end_ms: 152890
   - text: "Ella baila de todo"
-    start_ms: 152920
-    end_ms: 153980
+    start_ms: 152890
+    end_ms: 154510
   - text: "Nunca pierde su trote"
-    start_ms: 154540
-    end_ms: 155520
+    start_ms: 154510
+    end_ms: 156080
   - text: "Ritmo y sabor, Los Tucanes de Tijuana"
-    start_ms: 158500
-    end_ms: 162520
+    start_ms: 158490
+    end_ms: 163080
+  - text: ""
+    start_ms: 163080
+    end_ms: 179480
   - text: "Y la Chona se mueve"
-    start_ms: 179460
-    end_ms: 180420
+    start_ms: 179480
+    end_ms: 181050
   - text: "Y la gente le grita"
-    start_ms: 181080
-    end_ms: 182100
+    start_ms: 181050
+    end_ms: 182690
   - text: "No hay mejor que la Chona"
-    start_ms: 182720
-    end_ms: 183700
+    start_ms: 182690
+    end_ms: 184350
   - text: "Para la quebradita"
-    start_ms: 184380
-    end_ms: 185360
+    start_ms: 184350
+    end_ms: 185970
   - text: "Y la Chona se mueve"
-    start_ms: 186000
-    end_ms: 187040
+    start_ms: 185970
+    end_ms: 187710
   - text: "Al ritmo que le toquen"
-    start_ms: 187740
-    end_ms: 188720
+    start_ms: 187710
+    end_ms: 189370
   - text: "Ella baila de todo"
-    start_ms: 189400
-    end_ms: 190360
+    start_ms: 189370
+    end_ms: 190910
   - text: "Nunca pierde su trote"
-    start_ms: 190940
-    end_ms: 191960
+    start_ms: 190910
+    end_ms: 192520
 plain: |-
   Y arriba yo, mi apá y la Chona
+
   Contare la historia de una famosa persona
   Todos la conocen con el apodo de Chona
   Todos la conocen con el apodo de Chona
@@ -181,7 +194,9 @@ plain: |-
   Al ritmo que le toquen
   Ella baila de todo
   Nunca pierde su trote
+
   Y gózamelo, dijo ella
+
   Contare la historia de una famosa persona
   Todos la conocen con el apodo de Chona
   Todos la conocen con el apodo de Chona
@@ -203,6 +218,7 @@ plain: |-
   Ella baila de todo
   Nunca pierde su trote
   Ritmo y sabor, Los Tucanes de Tijuana
+
   Y la Chona se mueve
   Y la gente le grita
   No hay mejor que la Chona

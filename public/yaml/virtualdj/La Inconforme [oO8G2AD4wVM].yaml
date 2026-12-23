@@ -7,71 +7,71 @@ metadata:
   progress_color: "#2c70ce"
 lines:
   - text: "Siempre es la misma situación"
-    start_ms: 40240
-    end_ms: 42460
+    start_ms: 40960
+    end_ms: 42610
   - text: "Cuando paso por mi chava para salir a pasear"
-    start_ms: 42640
-    end_ms: 45080
+    start_ms: 42610
+    end_ms: 45130
   - text: "Piensa que cualquier detalle la ridiculizará"
-    start_ms: 45160
-    end_ms: 47480
+    start_ms: 45130
+    end_ms: 47650
   - text: "Que la falda está muy corta, que prefiere un pantalón"
-    start_ms: 47680
-    end_ms: 50040
+    start_ms: 47650
+    end_ms: 50170
   - text: "Que con esa minifalda pensaran que es de lo peor"
-    start_ms: 50200
-    end_ms: 52680
+    start_ms: 50170
+    end_ms: 52630
   - text: "Que ve muy grande su boca con ese lápiz labial"
-    start_ms: 52740
-    end_ms: 55160
+    start_ms: 52630
+    end_ms: 55250
   - text: "Va de nuevo al tocador y se lo tiene que cambiar"
-    start_ms: 55260
-    end_ms: 57680
+    start_ms: 55250
+    end_ms: 57710
   - text: "Que el color de los zapatos no va nada con el top"
-    start_ms: 57740
-    end_ms: 60160
+    start_ms: 57710
+    end_ms: 60290
   - text: "Que una blusa más clarita le combinaria mejor"
-    start_ms: 60320
-    end_ms: 62680
+    start_ms: 60290
+    end_ms: 62810
   - text: "Que la manos no le lucen con uñas al natural"
-    start_ms: 62840
-    end_ms: 65280
+    start_ms: 62810
+    end_ms: 65350
   - text: "Va corriendo por esmalte y se las empieza a pintar (oh)"
-    start_ms: 65380
-    end_ms: 95020
+    start_ms: 65350
+    end_ms: 100850
   - text: "Siempre es la misma situación"
-    start_ms: 100880
-    end_ms: 103040
+    start_ms: 100850
+    end_ms: 103230
   - text: "Cuando paso por mi chava para salir a pasear"
-    start_ms: 103260
-    end_ms: 105640
+    start_ms: 103230
+    end_ms: 105750
   - text: "Piensa que cualquier detalle la ridiculizara"
-    start_ms: 105780
-    end_ms: 108120
+    start_ms: 105750
+    end_ms: 108270
   - text: "Se empieza a soltar el pelo, se lo empieza a alborotar"
-    start_ms: 108300
-    end_ms: 110840
+    start_ms: 108270
+    end_ms: 110830
   - text: "Se le va para adelante, se lo fija con spray"
-    start_ms: 110860
-    end_ms: 113340
+    start_ms: 110830
+    end_ms: 113350
   - text: "Que su piel esta reseca, se la empieza a humectar"
-    start_ms: 113380
-    end_ms: 115740
+    start_ms: 113350
+    end_ms: 115890
   - text: "Saca mil cremas del bolso y se las empieza aplicar"
-    start_ms: 115920
-    end_ms: 118300
+    start_ms: 115890
+    end_ms: 118370
   - text: "Ya vamos a cinco cuadras, pues me hace regresar"
-    start_ms: 118400
-    end_ms: 120760
+    start_ms: 118370
+    end_ms: 120870
   - text: "Que se le olvido el perfume que le regalo mamá"
-    start_ms: 120960
-    end_ms: 123280
+    start_ms: 120870
+    end_ms: 123450
   - text: "Y aprovechando la vuelta se pondrá los pupilentes"
-    start_ms: 123480
-    end_ms: 125980
+    start_ms: 123450
+    end_ms: 125990
   - text: "Se depilara las cejas y se lavara los dientes"
-    start_ms: 126020
-    end_ms: 129980
+    start_ms: 125990
+    end_ms: 130980
 plain: |-
   Siempre es la misma situación
   Cuando paso por mi chava para salir a pasear

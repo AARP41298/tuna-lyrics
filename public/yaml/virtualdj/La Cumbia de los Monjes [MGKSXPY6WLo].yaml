@@ -7,125 +7,131 @@ metadata:
   progress_color: "#bf6e29"
 lines:
   - text: "Vamos a bailar"
-    start_ms: 1240
-    end_ms: 3700
+    start_ms: 1190
+    end_ms: 3850
   - text: "Vamos a bailar la cumbia"
-    start_ms: 3880
-    end_ms: 7560
+    start_ms: 3850
+    end_ms: 9560
   - text: "Vamos a bailar"
-    start_ms: 11880
-    end_ms: 13520
+    start_ms: 11850
+    end_ms: 14550
   - text: "Vamos a bailar la cumbia"
-    start_ms: 14570
-    end_ms: 16440
+    start_ms: 14550
+    end_ms: 22500
   - text: "Vamos a bailar"
-    start_ms: 22540
-    end_ms: 25180
+    start_ms: 22500
+    end_ms: 25165
   - text: "Vamos a bailar la cumbia"
-    start_ms: 25240
-    end_ms: 28820
+    start_ms: 25165
+    end_ms: 30060
   - text: "Vamos a bailar"
-    start_ms: 33220
-    end_ms: 34840
+    start_ms: 33190
+    end_ms: 35210
   - text: "Vamos a bailar la cumbia"
-    start_ms: 35240
-    end_ms: 39500
+    start_ms: 35210
+    end_ms: 41120
   - text: "La cumbia, la cumbia llena mi vida"
-    start_ms: 43740
-    end_ms: 46120
+    start_ms: 43710
+    end_ms: 46210
   - text: "Esta noche saldré con mi novia a bailar"
-    start_ms: 46240
-    end_ms: 48660
+    start_ms: 46210
+    end_ms: 48850
   - text: "Dejaré todo lo que tenga que hacer ahora"
-    start_ms: 48880
-    end_ms: 51440
+    start_ms: 48850
+    end_ms: 51510
   - text: "Bailaré toda la noche hasta la madrugá"
-    start_ms: 51560
-    end_ms: 53960
+    start_ms: 51510
+    end_ms: 54410
   - text: "Escucho un susurro que a diario me llama"
-    start_ms: 54440
-    end_ms: 56760
+    start_ms: 54410
+    end_ms: 56990
   - text: "Me estoy volviendo loco o qué pasará"
-    start_ms: 57020
-    end_ms: 59300
+    start_ms: 56990
+    end_ms: 59690
   - text: "A un ritmo que te atrae, que es difícil negarse"
-    start_ms: 59720
-    end_ms: 62160
+    start_ms: 59690
+    end_ms: 62330
   - text: "Solo bailando cumbia, tranquilo puedo estar"
-    start_ms: 62360
+    start_ms: 62330
     end_ms: 64780
   - text: "Vamos a bailar"
-    start_ms: 65220
-    end_ms: 66880
+    start_ms: 65210
+    end_ms: 66950
   - text: "Vamos a bailar la cumbia"
-    start_ms: 67000
-    end_ms: 70420
+    start_ms: 66950
+    end_ms: 72380
   - text: "Vamos a bailar"
-    start_ms: 75900
-    end_ms: 77540
+    start_ms: 75870
+    end_ms: 77870
   - text: "Vamos a bailar la cumbia"
-    start_ms: 77700
-    end_ms: 81080
+    start_ms: 77870
+    end_ms: 83080
+  - text: ""
+    start_ms: 83080
+    end_ms: 107560
   - text: "Mi lema es gozar hasta que el cuerpo aguante"
-    start_ms: 107660
-    end_ms: 110180
+    start_ms: 107560
+    end_ms: 110330
   - text: "Soy hombre aguantador y muy enamorado"
-    start_ms: 110360
-    end_ms: 112760
+    start_ms: 110330
+    end_ms: 113250
   - text: "A pesar de todo el tiempo que llevo en esto"
-    start_ms: 113280
-    end_ms: 115540
+    start_ms: 113250
+    end_ms: 115670
   - text: "De ser el cumbiambero nunca me he fastidiado"
-    start_ms: 115700
-    end_ms: 118100
+    start_ms: 115670
+    end_ms: 118470
   - text: "Llevo en mi frente una cinta que dice"
-    start_ms: 118500
-    end_ms: 120760
+    start_ms: 118470
+    end_ms: 121010
   - text: "\"Que viva la cumbia por siempre, por siempre\""
-    start_ms: 121040
-    end_ms: 123500
+    start_ms: 121010
+    end_ms: 123850
   - text: "De todo lo que hago nunca me he arrepentido"
-    start_ms: 123880
-    end_ms: 126080
+    start_ms: 123850
+    end_ms: 126310
   - text: "Y el nombre de la cumbia siempre tengo en mi mente"
-    start_ms: 126340
-    end_ms: 128800
+    start_ms: 126310
+    end_ms: 129170
   - text: "Vamos a bailar"
-    start_ms: 129200
-    end_ms: 131740
+    start_ms: 129170
+    end_ms: 131930
   - text: "Vamos a bailar la cumbia"
-    start_ms: 131960
-    end_ms: 135780
+    start_ms: 131930
+    end_ms: 136520
   - text: "Bailaré toda la noche hasta la madrugá"
     start_ms: 136880
-    end_ms: 139280
+    end_ms: 139870
   - text: "Vamos a bailar"
-    start_ms: 139900
-    end_ms: 141520
+    start_ms: 139870
+    end_ms: 142570
   - text: "Vamos a bailar la cumbia"
-    start_ms: 141740
-    end_ms: 146220
+    start_ms: 142570
+    end_ms: 147220
   - text: "Y el nombre de la cumbia siempre tengo en mi mente"
-    start_ms: 147660
-    end_ms: 150160
+    start_ms: 147630
+    end_ms: 150680
+  - text: ""
+    start_ms: 150680
+    end_ms: 171850
   - text: "Vamos a bailar"
-    start_ms: 171880
-    end_ms: 173920
+    start_ms: 171850
+    end_ms: 174590
   - text: "Vamos a bailar la cumbia"
-    start_ms: 174620
-    end_ms: 178200
+    start_ms: 174590
+    end_ms: 179380
   - text: "Escucho un susurro que a diario me llama"
-    start_ms: 179780
-    end_ms: 182100
+    start_ms: 179750
+    end_ms: 182530
   - text: "Vamos a bailar"
-    start_ms: 182560
-    end_ms: 185100
+    start_ms: 182530
+    end_ms: 185210
   - text: "Vamos a bailar la cumbia"
-    start_ms: 185260
-    end_ms: 189060
+    start_ms: 185210
+    end_ms: 189680
   - text: "Que viva la cumbia por siempre, por siempre"
-    start_ms: 190380
-    end_ms: 192860
+    start_ms: 190350
+    end_ms: 194580
 plain: |-
   Vamos a bailar
   Vamos a bailar la cumbia
@@ -147,6 +153,7 @@ plain: |-
   Vamos a bailar la cumbia
   Vamos a bailar
   Vamos a bailar la cumbia
+
   Mi lema es gozar hasta que el cuerpo aguante
   Soy hombre aguantador y muy enamorado
   A pesar de todo el tiempo que llevo en esto
@@ -161,6 +168,7 @@ plain: |-
   Vamos a bailar
   Vamos a bailar la cumbia
   Y el nombre de la cumbia siempre tengo en mi mente
+
   Vamos a bailar
   Vamos a bailar la cumbia
   Escucho un susurro que a diario me llama

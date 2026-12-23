@@ -7,167 +7,182 @@ metadata:
   progress_color: "#b44822"
 lines:
   - text: "It's coming up"
-    start_ms: 1120
-    end_ms: 1860
+    start_ms: 1090
+    end_ms: 2090
   - text: "It's coming up"
-    start_ms: 2120
-    end_ms: 2840
+    start_ms: 2090
+    end_ms: 3090
   - text: "It's coming up"
-    start_ms: 3120
-    end_ms: 3840
+    start_ms: 3090
+    end_ms: 4090
   - text: "It's coming up"
-    start_ms: 4120
-    end_ms: 4840
+    start_ms: 4090
+    end_ms: 5090
   - text: "It's coming up"
-    start_ms: 5120
-    end_ms: 5840
+    start_ms: 5090
+    end_ms: 6090
   - text: "It's coming up"
-    start_ms: 6120
-    end_ms: 6840
+    start_ms: 6090
+    end_ms: 7390
   - text: "It's dare"
-    start_ms: 7420
-    end_ms: 8240
+    start_ms: 7390
+    end_ms: 8860
+  - text: ""
+    start_ms: 8860
+    end_ms: 16430
   - text: "It's dare"
-    start_ms: 16440
-    end_ms: 17280
+    start_ms: 16430
+    end_ms: 19280
+  - text: ""
+    start_ms: 19280
+    end_ms: 25210
   - text: "You've got to press it on you"
-    start_ms: 25240
-    end_ms: 28240
+    start_ms: 25210
+    end_ms: 29190
   - text: "You've just been thinking"
-    start_ms: 29220
-    end_ms: 31220
+    start_ms: 29190
+    end_ms: 31490
   - text: "That's what you do, baby"
-    start_ms: 31520
-    end_ms: 33780
+    start_ms: 31490
+    end_ms: 35450
   - text: "Hold it down, dare"
-    start_ms: 35480
-    end_ms: 38040
+    start_ms: 35450
+    end_ms: 38640
   - text: "Jump with them all and move it"
-    start_ms: 41220
-    end_ms: 44600
+    start_ms: 41170
+    end_ms: 45190
   - text: "Jump back and forth"
-    start_ms: 45220
-    end_ms: 46780
+    start_ms: 45190
+    end_ms: 47130
   - text: "It feels like you were there yourself, work it out"
-    start_ms: 47180
-    end_ms: 53260
+    start_ms: 47130
+    end_ms: 54180
+  - text: ""
+    start_ms: 54180
+    end_ms: 59190
   - text: "Never did no harm"
-    start_ms: 59240
-    end_ms: 61020
+    start_ms: 59190
+    end_ms: 61230
   - text: "Never did no harm"
-    start_ms: 61260
-    end_ms: 66280
+    start_ms: 61230
+    end_ms: 66350
   - text: "It's dare"
-    start_ms: 66380
-    end_ms: 67180
+    start_ms: 66350
+    end_ms: 68210
   - text: "It's coming up"
-    start_ms: 68260
-    end_ms: 68700
+    start_ms: 68210
+    end_ms: 68950
   - text: "It's coming up"
-    start_ms: 68980
-    end_ms: 69720
+    start_ms: 68950
+    end_ms: 69950
   - text: "It's coming up"
-    start_ms: 69980
-    end_ms: 70740
+    start_ms: 69950
+    end_ms: 70910
   - text: "It's coming up"
-    start_ms: 70940
-    end_ms: 71700
+    start_ms: 70910
+    end_ms: 71950
   - text: "It's coming up"
-    start_ms: 71980
-    end_ms: 73140
+    start_ms: 71950
+    end_ms: 73200
   - text: "It's dare"
-    start_ms: 73140
-    end_ms: 81140
+    start_ms: 73200
+    end_ms: 74700
+  - text: ""
+    start_ms: 74700
+    end_ms: 91090
   - text: "You've got to press it on you"
-    start_ms: 91120
-    end_ms: 94120
+    start_ms: 91090
+    end_ms: 95090
   - text: "You've just been thinking"
-    start_ms: 95120
-    end_ms: 97100
+    start_ms: 95090
+    end_ms: 97370
   - text: "That's what you do, baby"
-    start_ms: 97400
-    end_ms: 100460
+    start_ms: 97370
+    end_ms: 101310
   - text: "Hold it down, dare"
-    start_ms: 101340
-    end_ms: 104460
+    start_ms: 101310
+    end_ms: 104800
   - text: "Jump with them all and move it"
-    start_ms: 107100
-    end_ms: 110540
+    start_ms: 107050
+    end_ms: 111070
   - text: "Jump back and forth"
-    start_ms: 111100
-    end_ms: 112930
+    start_ms: 111070
+    end_ms: 113300
   - text: "It feels like you were there yourself, work it out"
-    start_ms: 112930
-    end_ms: 119680
+    start_ms: 113300
+    end_ms: 120060
   - text: "Never did no harm"
-    start_ms: 123110
-    end_ms: 125110
+    start_ms: 123060
+    end_ms: 125060
   - text: "Never did no harm"
-    start_ms: 125110
-    end_ms: 130060
+    start_ms: 125060
+    end_ms: 130030
   - text: "It's dare"
-    start_ms: 130060
-    end_ms: 132110
+    start_ms: 130030
+    end_ms: 132060
   - text: "It's coming up"
-    start_ms: 132110
-    end_ms: 140110
+    start_ms: 132060
+    end_ms: 133105
   - text: "It's coming up"
-    start_ms: 148860
-    end_ms: 149560
+    start_ms: 133105
+    end_ms: 134145
   - text: "It's coming up"
-    start_ms: 149860
-    end_ms: 150580
+    start_ms: 134145
+    end_ms: 135105
   - text: "It's coming up"
-    start_ms: 150780
-    end_ms: 150880
+    start_ms: 135105
+    end_ms: 136320
   - text: "It's coming up"
-    start_ms: 150780
-    end_ms: 150880
+    start_ms: 136320
+    end_ms: 136720
   - text: "It's dare"
-    start_ms: 150780
-    end_ms: 155960
+    start_ms: 137100
+    end_ms: 138200
+  - text: ""
+    start_ms: 138200
+    end_ms: 155950
   - text: "You've got to press it on you"
-    start_ms: 155960
-    end_ms: 158980
+    start_ms: 155950
+    end_ms: 159950
   - text: "You've just been thinking"
-    start_ms: 160000
-    end_ms: 161980
+    start_ms: 159950
+    end_ms: 162250
   - text: "That's what you do, baby"
-    start_ms: 162280
-    end_ms: 165020
+    start_ms: 162250
+    end_ms: 166190
   - text: "Hold it down, dare"
-    start_ms: 166220
-    end_ms: 169360
+    start_ms: 166190
+    end_ms: 169720
   - text: "Jump with them all and move it"
-    start_ms: 171980
-    end_ms: 175380
+    start_ms: 171950
+    end_ms: 175970
   - text: "Jump back and forth"
-    start_ms: 176000
-    end_ms: 177580
+    start_ms: 175970
+    end_ms: 178010
   - text: "It feels like you were there yourself, work it out"
-    start_ms: 178040
-    end_ms: 184580
+    start_ms: 178010
+    end_ms: 185020
   - text: "You've got to press it on you"
-    start_ms: 187920
-    end_ms: 191000
+    start_ms: 187890
+    end_ms: 191890
   - text: "You've just been thinking"
-    start_ms: 191920
-    end_ms: 194000
+    start_ms: 191890
+    end_ms: 194210
   - text: "That's what you do, baby"
-    start_ms: 194240
-    end_ms: 197340
+    start_ms: 194210
+    end_ms: 198170
   - text: "Hold it down, dare"
-    start_ms: 198200
-    end_ms: 201420
+    start_ms: 198170
+    end_ms: 201580
   - text: "Jump with them all and move it"
-    start_ms: 203920
-    end_ms: 207260
+    start_ms: 203890
+    end_ms: 207890
   - text: "Jump back and forth"
-    start_ms: 207920
-    end_ms: 209620
+    start_ms: 207890
+    end_ms: 209950
   - text: "It feels like you were there yourself, work it out"
-    start_ms: 209980
-    end_ms: 241860
+    start_ms: 209950
+    end_ms: 242960
 plain: |-
   It's coming up
   It's coming up
@@ -176,7 +191,27 @@ plain: |-
   It's coming up
   It's coming up
   It's dare
+
   It's dare
+
+  You've got to press it on you
+  You've just been thinking
+  That's what you do, baby
+  Hold it down, dare
+  Jump with them all and move it
+  Jump back and forth
+  It feels like you were there yourself, work it out
+
+  Never did no harm
+  Never did no harm
+  It's dare
+  It's coming up
+  It's coming up
+  It's coming up
+  It's coming up
+  It's coming up
+  It's dare
+
   You've got to press it on you
   You've just been thinking
   That's what you do, baby
@@ -193,22 +228,7 @@ plain: |-
   It's coming up
   It's coming up
   It's dare
-  You've got to press it on you
-  You've just been thinking
-  That's what you do, baby
-  Hold it down, dare
-  Jump with them all and move it
-  Jump back and forth
-  It feels like you were there yourself, work it out
-  Never did no harm
-  Never did no harm
-  It's dare
-  It's coming up
-  It's coming up
-  It's coming up
-  It's coming up
-  It's coming up
-  It's dare
+
   You've got to press it on you
   You've just been thinking
   That's what you do, baby

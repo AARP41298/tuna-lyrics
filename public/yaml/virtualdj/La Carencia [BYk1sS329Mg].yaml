@@ -8,165 +8,174 @@ metadata:
 lines:
   - text: "Por la mañana yo me levanto"
     start_ms: 31260
-    end_ms: 33700
+    end_ms: 33830
   - text: "No me dan ganas de ir a trabajar"
-    start_ms: 33860
-    end_ms: 36100
+    start_ms: 33830
+    end_ms: 36350
   - text: "Subo a la combi voy observando"
-    start_ms: 36380
-    end_ms: 38720
+    start_ms: 36350
+    end_ms: 38930
   - text: "Que toda la gente comienza a pasar"
-    start_ms: 38960
-    end_ms: 41200
+    start_ms: 38930
+    end_ms: 41450
   - text: "Por la avenida va circulando"
-    start_ms: 41480
-    end_ms: 43800
+    start_ms: 41450
+    end_ms: 44110
   - text: "El alma obrera de mi ciudad"
-    start_ms: 44140
-    end_ms: 46180
+    start_ms: 44110
+    end_ms: 46570
   - text: "Gente que siempre esta trabajando"
-    start_ms: 46600
-    end_ms: 48980
+    start_ms: 46570
+    end_ms: 49230
   - text: "Y su descanso lo ocupa pa' soñar"
-    start_ms: 49260
-    end_ms: 52100
+    start_ms: 49230
+    end_ms: 52400
   - text: "Pa' soñar carnal"
     start_ms: 54020
-    end_ms: 55420
+    end_ms: 55560
+  - text: ""
+    start_ms: 55560
+    end_ms: 61870
   - text: "Después de ocho horas de andar laborando"
-    start_ms: 61900
-    end_ms: 64200
+    start_ms: 61870
+    end_ms: 64450
   - text: "Desesperanza se siente en el hogar"
-    start_ms: 64480
-    end_ms: 66740
+    start_ms: 64450
+    end_ms: 67010
   - text: "Pues con la friega que hay a diario"
-    start_ms: 67040
-    end_ms: 69340
+    start_ms: 67010
+    end_ms: 69590
   - text: "Ya no alcanza pa' progresar"
-    start_ms: 69600
-    end_ms: 71680
+    start_ms: 69590
+    end_ms: 72070
   - text: "Y así han pasado decenas de años"
-    start_ms: 72100
-    end_ms: 76620
+    start_ms: 72070
+    end_ms: 76880
   - text: "Pues en un mundo globalizado"
-    start_ms: 77240
-    end_ms: 80580
+    start_ms: 77220
+    end_ms: 82370
   - text: "La gente pobre no tiene lugar"
-    start_ms: 82420
-    end_ms: 84520
+    start_ms: 82370
+    end_ms: 84680
+  - text: ""
+    start_ms: 84680
+    end_ms: 104370
   - text: "Y la carencia, arriba"
-    start_ms: 104400
-    end_ms: 105660
+    start_ms: 104370
+    end_ms: 105710
   - text: "Y los salarios, abajo"
-    start_ms: 105680
-    end_ms: 106880
+    start_ms: 105710
+    end_ms: 106950
   - text: "Con lo que gano en esta empresa no me alcanza pa' tragar"
-    start_ms: 106980
-    end_ms: 109540
+    start_ms: 106950
+    end_ms: 109550
   - text: "Y la carencia, arriba"
-    start_ms: 109580
-    end_ms: 110780
+    start_ms: 109550
+    end_ms: 110770
   - text: "Y los salarios abajo"
-    start_ms: 110800
-    end_ms: 112140
+    start_ms: 110770
+    end_ms: 112130
   - text: "Y yo le digo a mi Teresa no me voy a resignar"
-    start_ms: 112160
-    end_ms: 114560
+    start_ms: 112130
+    end_ms: 114650
   - text: "Y la carencia, arriba"
-    start_ms: 114680
-    end_ms: 115900
+    start_ms: 114650
+    end_ms: 116010
   - text: "Y los salarios, abajo"
-    start_ms: 116000
-    end_ms: 117100
+    start_ms: 116010
+    end_ms: 117130
   - text: "Con lo que gano es esta empresa no me alcanza pa' tragar"
-    start_ms: 117160
-    end_ms: 119700
+    start_ms: 117130
+    end_ms: 119770
   - text: "Y la carencia, arriba"
-    start_ms: 119800
-    end_ms: 121120
+    start_ms: 119770
+    end_ms: 121110
   - text: "Y los salarios, abajo"
-    start_ms: 121140
-    end_ms: 122400
+    start_ms: 121110
+    end_ms: 122390
   - text: "Y yo le digo a mi Teresa vente vamos a bailrar porque"
-    start_ms: 122420
-    end_ms: 125040
+    start_ms: 122390
+    end_ms: 125130
   - text: "Ahí viene antidoping"
-    start_ms: 125180
-    end_ms: 126360
+    start_ms: 125130
+    end_ms: 126430
   - text: "Ahí viene el salario"
-    start_ms: 126460
-    end_ms: 127600
+    start_ms: 126430
+    end_ms: 127730
   - text: "Ahí viene Santa Sabina"
-    start_ms: 127760
-    end_ms: 128780
+    start_ms: 127730
+    end_ms: 128970
   - text: "Ahí viene la maldita"
-    start_ms: 129000
-    end_ms: 130000
+    start_ms: 128970
+    end_ms: 130230
   - text: "Ahí viene los de abajo"
-    start_ms: 130260
-    end_ms: 131520
+    start_ms: 130230
+    end_ms: 131570
   - text: "Ahí viene el salón"
-    start_ms: 131600
-    end_ms: 132620
+    start_ms: 131570
+    end_ms: 132870
   - text: "Ahí viene quien viene"
-    start_ms: 132900
-    end_ms: 134660
+    start_ms: 132870
+    end_ms: 134590
   - text: "Ahí viene el chile que te mantiene"
-    start_ms: 134800
-    end_ms: 137020
+    start_ms: 134590
+    end_ms: 137070
   - text: "Y en la cama te entretiene y en la boca lo retienes"
-    start_ms: 137100
-    end_ms: 139580
+    start_ms: 137070
+    end_ms: 139770
   - text: "Mejor trae a tu pareja y sóplale una oreja"
-    start_ms: 139800
-    end_ms: 142140
+    start_ms: 139770
+    end_ms: 142190
   - text: "Pa'que mueva la cintura y le de la calentura y después"
-    start_ms: 142220
-    end_ms: 145240
+    start_ms: 142190
+    end_ms: 145230
   - text: "De la sobada ella ya no quiera nada y te diga"
-    start_ms: 145260
-    end_ms: 147880
+    start_ms: 145230
+    end_ms: 148070
   - text: "¡Que no, que no, que no, que no, que no, que no, que no!"
-    start_ms: 148100
-    end_ms: 153320
+    start_ms: 148070
+    end_ms: 154210
   - text: "Yo sí escucho Panteón Rococó México stadt no escucho el ska love"
-    start_ms: 153860
-    end_ms: 161660
+    start_ms: 154210
+    end_ms: 161800
   - text: "La junten, la junten, la junten, la junten"
-    start_ms: 162160
-    end_ms: 164500
+    start_ms: 162130
+    end_ms: 164670
   - text: "La junten, la junten, la junten, la junten"
-    start_ms: 164700
-    end_ms: 167060
+    start_ms: 164670
+    end_ms: 167230
   - text: "La junten, la junten, la junten, la junten"
-    start_ms: 167260
-    end_ms: 169580
+    start_ms: 167230
+    end_ms: 169750
   - text: "La junten, la junten, la junten, la junten"
-    start_ms: 169780
-    end_ms: 172120
+    start_ms: 169750
+    end_ms: 172290
   - text: "La joven, la joven, la joven, la joven"
-    start_ms: 172320
-    end_ms: 174700
+    start_ms: 172290
+    end_ms: 174870
   - text: "La joven, la joven, la joven, la joven"
-    start_ms: 174900
-    end_ms: 177280
+    start_ms: 174870
+    end_ms: 177410
   - text: "La joven, la joven, la joven, la joven"
-    start_ms: 177440
-    end_ms: 180480
+    start_ms: 177410
+    end_ms: 180630
   - text: "La joven, la joven, la joven, la joven"
-    start_ms: 180660
-    end_ms: 181100
+    start_ms: 180630
+    end_ms: 181070
   - text: "Springen, springen, springen, springen"
-    start_ms: 181100
-    end_ms: 184560
+    start_ms: 181070
+    end_ms: 185210
   - text: "Springen, springen, springen, springen"
-    start_ms: 184600
-    end_ms: 186860
+    start_ms: 185210
+    end_ms: 188150
   - text: "Springen, springen, springen, springen"
-    start_ms: 187000
-    end_ms: 190340
+    start_ms: 188150
+    end_ms: 193800
+  - text: ""
+    start_ms: 193800
+    end_ms: 213470
   - text: "Springen, springen, springen, springen"
-    start_ms: 213500
+    start_ms: 213470
     end_ms: 213813
 plain: |-
   Por la mañana yo me levanto
@@ -178,6 +187,7 @@ plain: |-
   Gente que siempre esta trabajando
   Y su descanso lo ocupa pa' soñar
   Pa' soñar carnal
+
   Después de ocho horas de andar laborando
   Desesperanza se siente en el hogar
   Pues con la friega que hay a diario
@@ -185,6 +195,7 @@ plain: |-
   Y así han pasado decenas de años
   Pues en un mundo globalizado
   La gente pobre no tiene lugar
+
   Y la carencia, arriba
   Y los salarios, abajo
   Con lo que gano en esta empresa no me alcanza pa' tragar
@@ -222,4 +233,5 @@ plain: |-
   Springen, springen, springen, springen
   Springen, springen, springen, springen
   Springen, springen, springen, springen
+
   Springen, springen, springen, springen
