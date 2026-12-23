@@ -47,7 +47,10 @@ lines:
     end_ms: 57750
   - text: "Sinaloa!"
     start_ms: 57750
-    end_ms: 73520
+    end_ms: 58540
+  - text: ""
+    start_ms: 58540
+    end_ms: 75140
   - text: "Señoras y señores, muy amables."
     start_ms: 75140
     end_ms: 76550
@@ -117,6 +120,7 @@ plain: |-
   Ay, mamá, por Dios.
   ¡Jura,
   Sinaloa!
+
   Señoras y señores, muy amables.
   A nombre de la banda Recodo.
   Muchísimas gracias.

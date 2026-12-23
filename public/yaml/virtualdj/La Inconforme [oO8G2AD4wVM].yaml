@@ -38,6 +38,9 @@ lines:
     end_ms: 65350
   - text: "Va corriendo por esmalte y se las empieza a pintar (oh)"
     start_ms: 65350
+    end_ms: 70280
+  - text: ""
+    start_ms: 70280
     end_ms: 100850
   - text: "Siempre es la misma situación"
     start_ms: 100850
@@ -84,6 +87,7 @@ plain: |-
   Que una blusa más clarita le combinaria mejor
   Que la manos no le lucen con uñas al natural
   Va corriendo por esmalte y se las empieza a pintar (oh)
+
   Siempre es la misma situación
   Cuando paso por mi chava para salir a pasear
   Piensa que cualquier detalle la ridiculizara
