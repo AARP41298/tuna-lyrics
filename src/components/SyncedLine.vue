@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {READY_LEAD_MS, READY_RAMP_MS} from "src/plugins/synced-lyrics/layout/timing";
 import {computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, useId, watch} from 'vue'
 
 import GlitterGrains from "components/GlitterGrains.vue";
@@ -68,10 +69,6 @@ const CLOSING_HOLD_MS = 4000;
 const CLOSING_FADE_MS = 1000;
 /** A finished line fades out over this long, or faster when the next line is shorter. */
 const PAST_FADE_MS = 1000;
-/** An upcoming line is fully visible this long before it becomes current… */
-const READY_LEAD_MS = 500;
-/** …after fading in from 0 over this long (starts 2s before the line). */
-const READY_RAMP_MS = 1500;
 
 const cuenta3 = computed(() => {
   const remaining = props.line.timeInMs - props.current

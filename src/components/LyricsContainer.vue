@@ -17,6 +17,7 @@ import {
   blockStartMs,
   buildLyricBlocks,
 } from "src/plugins/synced-lyrics/layout/blocks";
+import {READY_LEAD_MS, READY_RAMP_MS} from "src/plugins/synced-lyrics/layout/timing";
 import {useHeightStore} from "stores/height";
 import { useRomanizedStore} from "stores/romanized";
 
@@ -394,17 +395,21 @@ watch(() => route.query.seek, async () => {
 const container = ref<HTMLDivElement | null>(null)
 
 /**
- * Makes Chrome paint every line from scratch. By default it repaints only what
+ * Makes Chrome paint every visible line from scratch. By default it repaints only what
  * changed, and a blurred shadow cut by the edge of that area comes out slightly
  * different, so a frame depended on which frames its render worker drew before.
- * Nothing is drawn in between, so the lyrics never actually disappear.
+ * Nothing is drawn in between, so the lyrics never actually disappear. Hidden
+ * lines are skipped: redoing the whole song made every frame ~20% slower.
  */
 function repaintLyrics() {
   const el = container.value
   if (!el) return
-  el.style.display = 'none'
+  const visible = Array.from(
+    el.querySelectorAll<HTMLElement>('.lyric-block > div, .lyric-split-inner > div'),
+  ).filter((line) => line.style.opacity !== '0')
+  visible.forEach((line) => (line.style.display = 'none'))
   void el.offsetHeight
-  el.style.display = ''
+  visible.forEach((line) => (line.style.display = ''))
 }
 
 async function seekToFrame(frame: number) {
@@ -630,11 +635,49 @@ function blockFocusHeight(index: number): number {
   return singleHeights.value[index] || 0
 }
 
+/** Top of the current block: ?focus=top, or centered. For bottom see bottomOffset. */
 function offsetForBlock(idx: number): number {
   let sumPrev = 0
   for (let i = 0; i < idx; i++) sumPrev += blockLayoutHeight(i)
+  if (firstQuery('focus') === 'top') return -sumPrev
   return centerOffset - (sumPrev + blockFocusHeight(idx) / 2)
 }
+
+/** Space kept free under the lyrics with ?focus=bottom, relative to the height. */
+const BOTTOM_MARGIN = 0.05
+
+/** 0 → 1 as an upcoming line starts to fade in; as quick as a normal scroll. */
+function revealProgress(startMs: number): number {
+  const fadeStart = startMs - READY_LEAD_MS - READY_RAMP_MS
+  return easeProgress(currentTime.value, fadeStart, fadeStart + SCROLL_LEAD_MS + SCROLL_TAIL_MS)
+}
+
+/** Height of a block down to its lowest visible line. */
+function blockVisibleHeight(index: number): number {
+  const block = lyricBlocks.value[index]
+  if (!block) return 0
+  const checkLines = lines.value ?? []
+  if (block.kind === 'single') {
+    return blockLayoutHeight(index) * revealProgress(blockStartMs(block, checkLines))
+  }
+  const visible = (side: 'left' | 'right') =>
+    block[side].reduce((sum, line, i) => {
+      const height = paneHeights.value[index]?.[side][i] ?? 0
+      return sum + height * revealProgress(checkLines[line]?.timeInMs ?? 0)
+    }, -paneConsumed(index, side))
+  return Math.max(visible('left'), visible('right'))
+}
+
+/**
+ * ?focus=bottom: the lowest visible line sits at the bottom, like subtitles,
+ * and the lyrics move up only to make room for a line that fades in.
+ */
+const bottomOffset = computed(() =>
+  lyricBlocks.value.reduce(
+    (offset, _, index) => offset - blockVisibleHeight(index),
+    heightStore.height * (1 - BOTTOM_MARGIN),
+  ),
+)
 
 const SCROLL_LEAD_MS = 250
 const SCROLL_TAIL_MS = 250
@@ -676,6 +719,8 @@ const offsetY = computed(() => offsetForBlock(currentBlockIndex.value))
  * the scroll jumped from halfway to the end in one frame.
  */
 const offsetYAnimated = computed(() => {
+  if (firstQuery('focus') === 'bottom') return bottomOffset.value
+
   const idx = currentBlockIndex.value
   const checkLines = lines.value
   if (idx < 0 || !checkLines) return offsetY.value
