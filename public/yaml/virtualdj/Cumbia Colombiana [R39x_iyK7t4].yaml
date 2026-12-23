@@ -1,0 +1,973 @@
+version: "1.0"
+metadata:
+  progress_color: "#2591b1"
+  title: "Cumbia Colombiana"
+  artist: "Grupo Kual?"
+  instrumental: false
+  duration_ms: 244233
+lines:
+  - text: "¿Cómo dice?"
+    words:
+      - text: "¿Cómo "
+        start_ms: 14970
+        end_ms: 15100
+      - text: "dice?"
+        start_ms: 15210
+        end_ms: 16250
+    start_ms: 14970
+    end_ms: 16250
+  - text: "Wal, wal"
+    words:
+      - text: "Wal, "
+        start_ms: 17750
+        end_ms: 18370
+      - text: "wal"
+        start_ms: 18430
+        end_ms: 18730
+    start_ms: 17750
+    end_ms: 18730
+  - text: "¡Vaya sabor!"
+    words:
+      - text: "¡Vaya "
+        start_ms: 25640
+        end_ms: 25950
+      - text: "sabor!"
+        start_ms: 26030
+        end_ms: 27250
+    start_ms: 25640
+    end_ms: 27250
+  - text: "Bailemos muchachos esta cumbia colombiana, cumbia que se baila por"
+    words:
+      - text: "Bailemos "
+        start_ms: 28870
+        end_ms: 29430
+      - text: "muchachos "
+        start_ms: 29510
+        end_ms: 29950
+      - text: "esta "
+        start_ms: 29970
+        end_ms: 30250
+      - text: "cumbia "
+        start_ms: 30290
+        end_ms: 30570
+      - text: "colombiana, "
+        start_ms: 30630
+        end_ms: 31490
+      - text: "cumbia "
+        start_ms: 31630
+        end_ms: 31900
+      - text: "que "
+        start_ms: 31970
+        end_ms: 32070
+      - text: "se "
+        start_ms: 32110
+        end_ms: 32250
+      - text: "baila "
+        start_ms: 32270
+        end_ms: 32530
+      - text: "por"
+        start_ms: 32630
+        end_ms: 32750
+    start_ms: 28870
+    end_ms: 32750
+  - text: "todita la sabana."
+    words:
+      - text: "todita "
+        start_ms: 32810
+        end_ms: 33250
+      - text: "la "
+        start_ms: 33290
+        end_ms: 33390
+      - text: "sabana."
+        start_ms: 33470
+        end_ms: 34250
+    start_ms: 32810
+    end_ms: 34250
+  - text: "Bailemos muchachos esta cumbia colombiana, cumbia que se baila por"
+    words:
+      - text: "Bailemos "
+        start_ms: 34270
+        end_ms: 34710
+      - text: "muchachos "
+        start_ms: 34770
+        end_ms: 35230
+      - text: "esta "
+        start_ms: 35250
+        end_ms: 35530
+      - text: "cumbia "
+        start_ms: 35590
+        end_ms: 35870
+      - text: "colombiana, "
+        start_ms: 35930
+        end_ms: 36790
+      - text: "cumbia "
+        start_ms: 36970
+        end_ms: 37180
+      - text: "que "
+        start_ms: 37250
+        end_ms: 37330
+      - text: "se "
+        start_ms: 37390
+        end_ms: 37530
+      - text: "baila "
+        start_ms: 37550
+        end_ms: 37850
+      - text: "por"
+        start_ms: 37890
+        end_ms: 38030
+    start_ms: 34270
+    end_ms: 38030
+  - text: "todita la sabanaaa."
+    words:
+      - text: "todita "
+        start_ms: 38090
+        end_ms: 38490
+      - text: "la "
+        start_ms: 38530
+        end_ms: 38630
+      - text: "sabanaaa."
+        start_ms: 38690
+        end_ms: 41470
+    start_ms: 38090
+    end_ms: 41470
+  - text: "Cumbia, cumbia, colombiana."
+    words:
+      - text: "Cumbia, "
+        start_ms: 44410
+        end_ms: 44840
+      - text: "cumbia, "
+        start_ms: 44910
+        end_ms: 46450
+      - text: "colombiana."
+        start_ms: 46970
+        end_ms: 48490
+    start_ms: 44410
+    end_ms: 48490
+  - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
+    words:
+      - text: "Tráeme "
+        start_ms: 52550
+        end_ms: 52990
+      - text: "mi "
+        start_ms: 53050
+        end_ms: 53130
+      - text: "sombrero, "
+        start_ms: 53190
+        end_ms: 53650
+      - text: "mi "
+        start_ms: 53710
+        end_ms: 53830
+      - text: "mochila "
+        start_ms: 53890
+        end_ms: 54310
+      - text: "y "
+        start_ms: 54320
+        end_ms: 54320
+      - text: "mis "
+        start_ms: 54370
+        end_ms: 54530
+      - text: "alparcas, "
+        start_ms: 54590
+        end_ms: 55350
+      - text: "con "
+        start_ms: 55390
+        end_ms: 55530
+      - text: "Andrés"
+        start_ms: 55590
+        end_ms: 55840
+    start_ms: 52550
+    end_ms: 55840
+  - text: "Landero nos vamos pa la parranda."
+    words:
+      - text: "Landero "
+        start_ms: 55840
+        end_ms: 56310
+      - text: "nos "
+        start_ms: 56370
+        end_ms: 56490
+      - text: "vamos "
+        start_ms: 56530
+        end_ms: 56850
+      - text: "pa "
+        start_ms: 56890
+        end_ms: 56990
+      - text: "la "
+        start_ms: 57030
+        end_ms: 57130
+      - text: "parranda."
+        start_ms: 57210
+        end_ms: 58010
+    start_ms: 55840
+    end_ms: 58010
+  - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
+    words:
+      - text: "Tráeme "
+        start_ms: 58050
+        end_ms: 58290
+      - text: "mi "
+        start_ms: 58350
+        end_ms: 58430
+      - text: "sombrero, "
+        start_ms: 58490
+        end_ms: 58930
+      - text: "mi "
+        start_ms: 59010
+        end_ms: 59050
+      - text: "mochila "
+        start_ms: 59150
+        end_ms: 59530
+      - text: "y "
+        start_ms: 59610
+        end_ms: 59620
+      - text: "mis "
+        start_ms: 59630
+        end_ms: 59810
+      - text: "alparcas, "
+        start_ms: 59870
+        end_ms: 60650
+      - text: "con "
+        start_ms: 60670
+        end_ms: 60810
+      - text: "Andrés"
+        start_ms: 60830
+        end_ms: 61110
+    start_ms: 58050
+    end_ms: 61110
+  - text: "Landero nos vamos pa la parrandaaa."
+    words:
+      - text: "Landero "
+        start_ms: 61120
+        end_ms: 61530
+      - text: "nos "
+        start_ms: 61610
+        end_ms: 61730
+      - text: "vamos "
+        start_ms: 61740
+        end_ms: 62070
+      - text: "pa "
+        start_ms: 62130
+        end_ms: 62250
+      - text: "la "
+        start_ms: 62290
+        end_ms: 62390
+      - text: "parrandaaa."
+        start_ms: 62450
+        end_ms: 64890
+    start_ms: 61120
+    end_ms: 64890
+  - text: "Y nace a Pedraza."
+    words:
+      - text: "Y "
+        start_ms: 65230
+        end_ms: 65310
+      - text: "nace "
+        start_ms: 65350
+        end_ms: 65790
+      - text: "a "
+        start_ms: 65830
+        end_ms: 65910
+      - text: "Pedraza."
+        start_ms: 65990
+        end_ms: 67790
+    start_ms: 65230
+    end_ms: 67790
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 75810
+        end_ms: 76470
+      - text: "cumbia, "
+        start_ms: 76510
+        end_ms: 76990
+      - text: "cumbia."
+        start_ms: 77010
+        end_ms: 77600
+    start_ms: 75810
+    end_ms: 77600
+  - text: "Bailemos la cumbia colombianaaa."
+    words:
+      - text: "Bailemos "
+        start_ms: 77780
+        end_ms: 78290
+      - text: "la "
+        start_ms: 78300
+        end_ms: 78390
+      - text: "cumbia "
+        start_ms: 78490
+        end_ms: 78970
+      - text: "colombianaaa."
+        start_ms: 79110
+        end_ms: 81050
+    start_ms: 77780
+    end_ms: 81050
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 81090
+        end_ms: 81730
+      - text: "cumbia, "
+        start_ms: 81790
+        end_ms: 82270
+      - text: "cumbia."
+        start_ms: 82290
+        end_ms: 82890
+    start_ms: 81090
+    end_ms: 82890
+  - text: "Cumbia que se baila en la sabanaaa."
+    words:
+      - text: "Cumbia "
+        start_ms: 82910
+        end_ms: 83330
+      - text: "que "
+        start_ms: 83350
+        end_ms: 83490
+      - text: "se "
+        start_ms: 83500
+        end_ms: 83690
+      - text: "baila "
+        start_ms: 83750
+        end_ms: 84190
+      - text: "en "
+        start_ms: 84250
+        end_ms: 84310
+      - text: "la "
+        start_ms: 84350
+        end_ms: 84570
+      - text: "sabanaaa."
+        start_ms: 84650
+        end_ms: 86350
+    start_ms: 82910
+    end_ms: 86350
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 86370
+        end_ms: 86950
+      - text: "cumbia, "
+        start_ms: 87050
+        end_ms: 87510
+      - text: "cumbia."
+        start_ms: 87570
+        end_ms: 88190
+    start_ms: 86370
+    end_ms: 88190
+  - text: "Bailemos la cumbia colombianaaa."
+    words:
+      - text: "Bailemos "
+        start_ms: 88200
+        end_ms: 88840
+      - text: "la "
+        start_ms: 88990
+        end_ms: 89000
+      - text: "cumbia "
+        start_ms: 89050
+        end_ms: 89550
+      - text: "colombianaaa."
+        start_ms: 89650
+        end_ms: 91630
+    start_ms: 88200
+    end_ms: 91630
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 91650
+        end_ms: 92790
+      - text: "cumbia, "
+        start_ms: 92810
+        end_ms: 93240
+      - text: "cumbia."
+        start_ms: 93240
+        end_ms: 93470
+    start_ms: 91650
+    end_ms: 93470
+  - text: "Cumbia que se baila en la sabana."
+    words:
+      - text: "Cumbia "
+        start_ms: 93480
+        end_ms: 93890
+      - text: "que "
+        start_ms: 93910
+        end_ms: 94070
+      - text: "se "
+        start_ms: 94110
+        end_ms: 94250
+      - text: "baila "
+        start_ms: 94310
+        end_ms: 94710
+      - text: "en "
+        start_ms: 94750
+        end_ms: 94850
+      - text: "la "
+        start_ms: 94930
+        end_ms: 95190
+      - text: "sabana."
+        start_ms: 95230
+        end_ms: 96110
+    start_ms: 93480
+    end_ms: 96110
+  - text: "Oye cómo suenan los tambores, haciéndonos la rueda en la"
+    words:
+      - text: "Oye "
+        start_ms: 96190
+        end_ms: 96530
+      - text: "cómo "
+        start_ms: 96570
+        end_ms: 96790
+      - text: "suenan "
+        start_ms: 96910
+        end_ms: 97510
+      - text: "los "
+        start_ms: 97570
+        end_ms: 97870
+      - text: "tambores, "
+        start_ms: 97890
+        end_ms: 98810
+      - text: "haciéndonos "
+        start_ms: 98820
+        end_ms: 99370
+      - text: "la "
+        start_ms: 99410
+        end_ms: 99490
+      - text: "rueda "
+        start_ms: 99610
+        end_ms: 99990
+      - text: "en "
+        start_ms: 100050
+        end_ms: 100140
+      - text: "la"
+        start_ms: 100210
+        end_ms: 100350
+    start_ms: 96190
+    end_ms: 100350
+  - text: "cumbamba."
+    words:
+      - text: "cumbamba."
+        start_ms: 100490
+        end_ms: 101220
+    start_ms: 100490
+    end_ms: 101220
+  - text: "Bailemos la cumbia colombianaaa."
+    words:
+      - text: "Bailemos "
+        start_ms: 101370
+        end_ms: 102030
+      - text: "la "
+        start_ms: 102050
+        end_ms: 102190
+      - text: "cumbia "
+        start_ms: 102230
+        end_ms: 102710
+      - text: "colombianaaa."
+        start_ms: 102830
+        end_ms: 104840
+    start_ms: 101370
+    end_ms: 104840
+  - text: "Y desde Río Viejo..."
+    words:
+      - text: "Y "
+        start_ms: 109690
+        end_ms: 109750
+      - text: "desde "
+        start_ms: 109810
+        end_ms: 110080
+      - text: "Río "
+        start_ms: 110090
+        end_ms: 110350
+      - text: "Viejo..."
+        start_ms: 110410
+        end_ms: 111220
+    start_ms: 109690
+    end_ms: 111220
+  - text: "¡Vaya, compa!"
+    words:
+      - text: "¡Vaya, "
+        start_ms: 112830
+        end_ms: 113330
+      - text: "compa!"
+        start_ms: 113340
+        end_ms: 114310
+    start_ms: 112830
+    end_ms: 114310
+  - text: "Bailemos muchachos esta cumbia colombiana, cumbia que se baila por"
+    words:
+      - text: "Bailemos "
+        start_ms: 139620
+        end_ms: 140220
+      - text: "muchachos "
+        start_ms: 140260
+        end_ms: 140720
+      - text: "esta "
+        start_ms: 140780
+        end_ms: 141020
+      - text: "cumbia "
+        start_ms: 141060
+        end_ms: 141340
+      - text: "colombiana, "
+        start_ms: 141400
+        end_ms: 142400
+      - text: "cumbia "
+        start_ms: 142420
+        end_ms: 142660
+      - text: "que "
+        start_ms: 142720
+        end_ms: 142840
+      - text: "se "
+        start_ms: 142880
+        end_ms: 143020
+      - text: "baila "
+        start_ms: 143060
+        end_ms: 143280
+      - text: "por"
+        start_ms: 143400
+        end_ms: 143520
+    start_ms: 139620
+    end_ms: 143520
+  - text: "todita la sabana."
+    words:
+      - text: "todita "
+        start_ms: 143580
+        end_ms: 143960
+      - text: "la "
+        start_ms: 144060
+        end_ms: 144160
+      - text: "sabana."
+        start_ms: 144220
+        end_ms: 144890
+    start_ms: 143580
+    end_ms: 144890
+  - text: "Bailemos muchachos esta cumbia colombiana, cumbia que se baila por"
+    words:
+      - text: "Bailemos "
+        start_ms: 145040
+        end_ms: 145480
+      - text: "muchachos "
+        start_ms: 145520
+        end_ms: 145960
+      - text: "esta "
+        start_ms: 146020
+        end_ms: 146300
+      - text: "cumbia "
+        start_ms: 146360
+        end_ms: 146660
+      - text: "colombiana, "
+        start_ms: 146700
+        end_ms: 147740
+      - text: "cumbia "
+        start_ms: 147760
+        end_ms: 147950
+      - text: "que "
+        start_ms: 148020
+        end_ms: 148100
+      - text: "se "
+        start_ms: 148160
+        end_ms: 148300
+      - text: "baila "
+        start_ms: 148340
+        end_ms: 148620
+      - text: "por"
+        start_ms: 148660
+        end_ms: 148780
+    start_ms: 145040
+    end_ms: 148780
+  - text: "todita la sabanaaa"
+    words:
+      - text: "todita "
+        start_ms: 148860
+        end_ms: 149260
+      - text: "la "
+        start_ms: 149300
+        end_ms: 149400
+      - text: "sabanaaa"
+        start_ms: 149460
+        end_ms: 150760
+    start_ms: 148860
+    end_ms: 150760
+  - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
+    words:
+      - text: "Tráeme "
+        start_ms: 163290
+        end_ms: 163750
+      - text: "mi "
+        start_ms: 163810
+        end_ms: 163890
+      - text: "sombrero, "
+        start_ms: 163930
+        end_ms: 164430
+      - text: "mi "
+        start_ms: 164490
+        end_ms: 164570
+      - text: "mochila "
+        start_ms: 164630
+        end_ms: 165070
+      - text: "y "
+        start_ms: 165090
+        end_ms: 165100
+      - text: "mis "
+        start_ms: 165130
+        end_ms: 165270
+      - text: "alparcas, "
+        start_ms: 165350
+        end_ms: 166270
+      - text: "con "
+        start_ms: 166280
+        end_ms: 166320
+      - text: "Andrés"
+        start_ms: 166330
+        end_ms: 166700
+    start_ms: 163290
+    end_ms: 166700
+  - text: "Landero nos vamos pa la parranda."
+    words:
+      - text: "Landero "
+        start_ms: 166700
+        end_ms: 167090
+      - text: "nos "
+        start_ms: 167130
+        end_ms: 167270
+      - text: "vamos "
+        start_ms: 167290
+        end_ms: 167590
+      - text: "pa "
+        start_ms: 167670
+        end_ms: 167770
+      - text: "la "
+        start_ms: 167810
+        end_ms: 167890
+      - text: "parranda."
+        start_ms: 167970
+        end_ms: 168620
+    start_ms: 166700
+    end_ms: 168620
+  - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
+    words:
+      - text: "Tráeme "
+        start_ms: 168830
+        end_ms: 169010
+      - text: "mi "
+        start_ms: 169130
+        end_ms: 169190
+      - text: "sombrero, "
+        start_ms: 169250
+        end_ms: 169710
+      - text: "mi "
+        start_ms: 169770
+        end_ms: 169870
+      - text: "mochila "
+        start_ms: 169930
+        end_ms: 170370
+      - text: "y "
+        start_ms: 170380
+        end_ms: 170380
+      - text: "mis "
+        start_ms: 170430
+        end_ms: 170520
+      - text: "alparcas, "
+        start_ms: 170650
+        end_ms: 171430
+      - text: "con "
+        start_ms: 171450
+        end_ms: 171570
+      - text: "Andrés"
+        start_ms: 171590
+        end_ms: 171890
+    start_ms: 168830
+    end_ms: 171890
+  - text: "Landero nos vamos pa la parrandaaa"
+    words:
+      - text: "Landero "
+        start_ms: 171950
+        end_ms: 172330
+      - text: "nos "
+        start_ms: 172370
+        end_ms: 172510
+      - text: "vamos "
+        start_ms: 172530
+        end_ms: 172870
+      - text: "pa "
+        start_ms: 172910
+        end_ms: 173030
+      - text: "la "
+        start_ms: 173070
+        end_ms: 173150
+      - text: "parrandaaa"
+        start_ms: 173230
+        end_ms: 174090
+    start_ms: 171950
+    end_ms: 174090
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 186610
+        end_ms: 187230
+      - text: "cumbia, "
+        start_ms: 187250
+        end_ms: 187750
+      - text: "cumbia."
+        start_ms: 187790
+        end_ms: 188350
+    start_ms: 186610
+    end_ms: 188350
+  - text: "Bailemos la cumbia colombiana."
+    words:
+      - text: "Bailemos "
+        start_ms: 188410
+        end_ms: 189070
+      - text: "la "
+        start_ms: 189080
+        end_ms: 189170
+      - text: "cumbia "
+        start_ms: 189230
+        end_ms: 189770
+      - text: "colombiana."
+        start_ms: 189870
+        end_ms: 191550
+    start_ms: 188410
+    end_ms: 191550
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 191870
+        end_ms: 192430
+      - text: "cumbia, "
+        start_ms: 192550
+        end_ms: 192990
+      - text: "cumbia."
+        start_ms: 193070
+        end_ms: 193630
+    start_ms: 191870
+    end_ms: 193630
+  - text: "Cumbia que se baila en la sabana."
+    words:
+      - text: "Cumbia "
+        start_ms: 193690
+        end_ms: 194090
+      - text: "que "
+        start_ms: 194150
+        end_ms: 194250
+      - text: "se "
+        start_ms: 194290
+        end_ms: 194470
+      - text: "baila "
+        start_ms: 194530
+        end_ms: 194930
+      - text: "en "
+        start_ms: 194970
+        end_ms: 195070
+      - text: "la "
+        start_ms: 195130
+        end_ms: 195350
+      - text: "sabana."
+        start_ms: 195450
+        end_ms: 197110
+    start_ms: 193690
+    end_ms: 197110
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 197150
+        end_ms: 197770
+      - text: "cumbia, "
+        start_ms: 197810
+        end_ms: 198290
+      - text: "cumbia."
+        start_ms: 198330
+        end_ms: 198940
+    start_ms: 197150
+    end_ms: 198940
+  - text: "Bailemos la cumbia colombiana."
+    words:
+      - text: "Bailemos "
+        start_ms: 198940
+        end_ms: 199610
+      - text: "la "
+        start_ms: 199620
+        end_ms: 199710
+      - text: "cumbia "
+        start_ms: 199790
+        end_ms: 200350
+      - text: "colombiana."
+        start_ms: 200410
+        end_ms: 202410
+    start_ms: 198940
+    end_ms: 202410
+  - text: "Cumbia, cumbia, cumbia."
+    words:
+      - text: "Cumbia, "
+        start_ms: 202430
+        end_ms: 202990
+      - text: "cumbia, "
+        start_ms: 203090
+        end_ms: 203570
+      - text: "cumbia."
+        start_ms: 203590
+        end_ms: 204210
+    start_ms: 202430
+    end_ms: 204210
+  - text: "Cumbia que se baila en la sabana."
+    words:
+      - text: "Cumbia "
+        start_ms: 204230
+        end_ms: 204640
+      - text: "que "
+        start_ms: 204710
+        end_ms: 204810
+      - text: "se "
+        start_ms: 204850
+        end_ms: 205030
+      - text: "baila "
+        start_ms: 205070
+        end_ms: 205490
+      - text: "en "
+        start_ms: 205510
+        end_ms: 205630
+      - text: "la "
+        start_ms: 205690
+        end_ms: 205870
+      - text: "sabana."
+        start_ms: 205970
+        end_ms: 206850
+    start_ms: 204230
+    end_ms: 206850
+  - text: "Oye cómo suenan los tambores, haciéndonos la rueda en la"
+    words:
+      - text: "Oye "
+        start_ms: 206950
+        end_ms: 207250
+      - text: "cómo "
+        start_ms: 207330
+        end_ms: 207590
+      - text: "suenan "
+        start_ms: 207650
+        end_ms: 208270
+      - text: "los "
+        start_ms: 208330
+        end_ms: 208570
+      - text: "tambores, "
+        start_ms: 208700
+        end_ms: 209570
+      - text: "haciéndonos "
+        start_ms: 209590
+        end_ms: 210120
+      - text: "la "
+        start_ms: 210170
+        end_ms: 210270
+      - text: "rueda "
+        start_ms: 210350
+        end_ms: 210770
+      - text: "en "
+        start_ms: 210810
+        end_ms: 210910
+      - text: "la"
+        start_ms: 210970
+        end_ms: 211130
+    start_ms: 206950
+    end_ms: 211130
+  - text: "cumbamba."
+    words:
+      - text: "cumbamba."
+        start_ms: 211230
+        end_ms: 212130
+    start_ms: 211230
+    end_ms: 212130
+  - text: "Bailemos la cumbia colombianaaa."
+    words:
+      - text: "Bailemos "
+        start_ms: 212150
+        end_ms: 212770
+      - text: "la "
+        start_ms: 212810
+        end_ms: 212910
+      - text: "cumbia "
+        start_ms: 212990
+        end_ms: 213510
+      - text: "colombianaaa."
+        start_ms: 213610
+        end_ms: 216390
+    start_ms: 212150
+    end_ms: 216390
+  - text: "Ya se va..."
+    words:
+      - text: "Ya "
+        start_ms: 225060
+        end_ms: 225200
+      - text: "se "
+        start_ms: 225280
+        end_ms: 225460
+      - text: "va..."
+        start_ms: 225520
+        end_ms: 227580
+    start_ms: 225060
+    end_ms: 227580
+  - text: "El poder de la cumbia en México."
+    words:
+      - text: "El "
+        start_ms: 227640
+        end_ms: 227720
+      - text: "poder "
+        start_ms: 227840
+        end_ms: 228160
+      - text: "de "
+        start_ms: 228240
+        end_ms: 228300
+      - text: "la "
+        start_ms: 228340
+        end_ms: 228440
+      - text: "cumbia "
+        start_ms: 228500
+        end_ms: 228960
+      - text: "en "
+        start_ms: 229040
+        end_ms: 229160
+      - text: "México."
+        start_ms: 229220
+        end_ms: 232060
+    start_ms: 227640
+    end_ms: 232060
+plain: |-
+  ¿Cómo dice?
+  Wal, wal
+  ¡Vaya sabor!
+  Bailemos muchachos esta cumbia colombiana, cumbia que se baila por
+  todita la sabana.
+  Bailemos muchachos esta cumbia colombiana, cumbia que se baila por
+  todita la sabanaaa.
+  Cumbia, cumbia, colombiana.
+  Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés
+  Landero nos vamos pa la parranda.
+  Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés
+  Landero nos vamos pa la parrandaaa.
+  Y nace a Pedraza.
+  Cumbia, cumbia, cumbia.
+  Bailemos la cumbia colombianaaa.
+  Cumbia, cumbia, cumbia.
+  Cumbia que se baila en la sabanaaa.
+  Cumbia, cumbia, cumbia.
+  Bailemos la cumbia colombianaaa.
+  Cumbia, cumbia, cumbia.
+  Cumbia que se baila en la sabana.
+  Oye cómo suenan los tambores, haciéndonos la rueda en la
+  cumbamba.
+  Bailemos la cumbia colombianaaa.
+  Y desde Río Viejo...
+  ¡Vaya, compa!
+  Bailemos muchachos esta cumbia colombiana, cumbia que se baila por
+  todita la sabana.
+  Bailemos muchachos esta cumbia colombiana, cumbia que se baila por
+  todita la sabanaaa
+  Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés
+  Landero nos vamos pa la parranda.
+  Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés
+  Landero nos vamos pa la parrandaaa
+  Cumbia, cumbia, cumbia.
+  Bailemos la cumbia colombiana.
+  Cumbia, cumbia, cumbia.
+  Cumbia que se baila en la sabana.
+  Cumbia, cumbia, cumbia.
+  Bailemos la cumbia colombiana.
+  Cumbia, cumbia, cumbia.
+  Cumbia que se baila en la sabana.
+  Oye cómo suenan los tambores, haciéndonos la rueda en la
+  cumbamba.
+  Bailemos la cumbia colombianaaa.
+  Ya se va...
+  El poder de la cumbia en México.

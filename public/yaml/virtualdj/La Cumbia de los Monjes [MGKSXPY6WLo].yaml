@@ -1,0 +1,941 @@
+version: "1.0"
+metadata:
+  progress_color: "#bf6e29"
+  title: "La Cumbia de los Monjes"
+  artist: "Grupo G"
+  instrumental: false
+  duration_ms: 196201
+lines:
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 1250
+        end_ms: 1580
+      - text: "a "
+        start_ms: 1600
+        end_ms: 1840
+      - text: "bailar"
+        start_ms: 1900
+        end_ms: 3500
+    start_ms: 1250
+    end_ms: 3500
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 3580
+        end_ms: 4210
+      - text: "a "
+        start_ms: 4280
+        end_ms: 4480
+      - text: "bailar "
+        start_ms: 4540
+        end_ms: 5200
+      - text: "la "
+        start_ms: 5240
+        end_ms: 5460
+      - text: "cumbia"
+        start_ms: 5560
+        end_ms: 6860
+    start_ms: 3580
+    end_ms: 6860
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 11530
+        end_ms: 12230
+      - text: "a "
+        start_ms: 12310
+        end_ms: 12530
+      - text: "bailar"
+        start_ms: 12570
+        end_ms: 14190
+    start_ms: 11530
+    end_ms: 14190
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 14270
+        end_ms: 14730
+      - text: "a "
+        start_ms: 14970
+        end_ms: 15170
+      - text: "bailar "
+        start_ms: 15230
+        end_ms: 15890
+      - text: "la "
+        start_ms: 15950
+        end_ms: 16150
+      - text: "cumbia"
+        start_ms: 16270
+        end_ms: 17660
+    start_ms: 14270
+    end_ms: 17660
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 22220
+        end_ms: 22850
+      - text: "a "
+        start_ms: 22980
+        end_ms: 23180
+      - text: "bailar"
+        start_ms: 23220
+        end_ms: 23410
+    start_ms: 22220
+    end_ms: 23410
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 23410
+        end_ms: 23410
+      - text: "a "
+        start_ms: 24310
+        end_ms: 24580
+      - text: "bailar "
+        start_ms: 24610
+        end_ms: 25570
+      - text: "la "
+        start_ms: 25660
+        end_ms: 26070
+      - text: "cumbia"
+        start_ms: 26110
+        end_ms: 27070
+    start_ms: 23410
+    end_ms: 27070
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 31700
+        end_ms: 32610
+      - text: "a "
+        start_ms: 32700
+        end_ms: 33000
+      - text: "bailar"
+        start_ms: 33030
+        end_ms: 34100
+    start_ms: 31700
+    end_ms: 34100
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 34610
+        end_ms: 35430
+      - text: "a "
+        start_ms: 35510
+        end_ms: 35780
+      - text: "bailar "
+        start_ms: 35810
+        end_ms: 36770
+      - text: "la "
+        start_ms: 36860
+        end_ms: 37270
+      - text: "cumbia"
+        start_ms: 37310
+        end_ms: 39210
+    start_ms: 34610
+    end_ms: 39210
+  - text: "La cumbia, la cumbia llena mi vida"
+    words:
+      - text: "La "
+        start_ms: 43450
+        end_ms: 43530
+      - text: "cumbia, "
+        start_ms: 43590
+        end_ms: 44090
+      - text: "la "
+        start_ms: 44130
+        end_ms: 44210
+      - text: "cumbia "
+        start_ms: 44250
+        end_ms: 44610
+      - text: "llena "
+        start_ms: 44750
+        end_ms: 45190
+      - text: "mi "
+        start_ms: 45250
+        end_ms: 45510
+      - text: "vida"
+        start_ms: 45590
+        end_ms: 45880
+    start_ms: 43450
+    end_ms: 45880
+  - text: "Esta noche saldré con mi novia a bailar"
+    words:
+      - text: "Esta "
+        start_ms: 45930
+        end_ms: 46150
+      - text: "noche "
+        start_ms: 46250
+        end_ms: 46670
+      - text: "saldré "
+        start_ms: 46710
+        end_ms: 47110
+      - text: "con "
+        start_ms: 47170
+        end_ms: 47390
+      - text: "mi "
+        start_ms: 47430
+        end_ms: 47440
+      - text: "novia "
+        start_ms: 47610
+        end_ms: 47890
+      - text: "a "
+        start_ms: 47910
+        end_ms: 48010
+      - text: "bailar"
+        start_ms: 48070
+        end_ms: 48570
+    start_ms: 45930
+    end_ms: 48570
+  - text: "Dejaré todo lo que tenga que hacer ahora"
+    words:
+      - text: "Dejaré "
+        start_ms: 48590
+        end_ms: 49170
+      - text: "todo "
+        start_ms: 49230
+        end_ms: 49470
+      - text: "lo "
+        start_ms: 49550
+        end_ms: 49560
+      - text: "que "
+        start_ms: 49570
+        end_ms: 49810
+      - text: "tenga "
+        start_ms: 49910
+        end_ms: 50130
+      - text: "que "
+        start_ms: 50270
+        end_ms: 50290
+      - text: "hacer "
+        start_ms: 50310
+        end_ms: 50750
+      - text: "ahora"
+        start_ms: 50810
+        end_ms: 51270
+    start_ms: 48590
+    end_ms: 51270
+  - text: "Bailaré toda la noche hasta la madrugá"
+    words:
+      - text: "Bailaré "
+        start_ms: 51290
+        end_ms: 51690
+      - text: "toda "
+        start_ms: 51770
+        end_ms: 51970
+      - text: "la "
+        start_ms: 52070
+        end_ms: 52170
+      - text: "noche "
+        start_ms: 52230
+        end_ms: 52480
+      - text: "hasta "
+        start_ms: 52480
+        end_ms: 52870
+      - text: "la "
+        start_ms: 52910
+        end_ms: 53050
+      - text: "madrugá"
+        start_ms: 53110
+        end_ms: 54090
+    start_ms: 51290
+    end_ms: 54090
+  - text: "Escucho un susurro que a diario me llama"
+    words:
+      - text: "Escucho "
+        start_ms: 54130
+        end_ms: 54530
+      - text: "un "
+        start_ms: 54570
+        end_ms: 54710
+      - text: "susurro "
+        start_ms: 54750
+        end_ms: 55230
+      - text: "que "
+        start_ms: 55390
+        end_ms: 55490
+      - text: "a "
+        start_ms: 55510
+        end_ms: 55550
+      - text: "diario "
+        start_ms: 55590
+        end_ms: 56030
+      - text: "me "
+        start_ms: 56090
+        end_ms: 56190
+      - text: "llama"
+        start_ms: 56230
+        end_ms: 56730
+    start_ms: 54130
+    end_ms: 56730
+  - text: "Me estoy volviendo loco o qué pasará"
+    words:
+      - text: "Me "
+        start_ms: 56750
+        end_ms: 56850
+      - text: "estoy "
+        start_ms: 56860
+        end_ms: 57070
+      - text: "volviendo "
+        start_ms: 57110
+        end_ms: 57530
+      - text: "loco "
+        start_ms: 57570
+        end_ms: 57880
+      - text: "o "
+        start_ms: 57880
+        end_ms: 57880
+      - text: "qué "
+        start_ms: 57880
+        end_ms: 58310
+      - text: "pasará"
+        start_ms: 58470
+        end_ms: 59380
+    start_ms: 56750
+    end_ms: 59380
+  - text: "A un ritmo que te atrae, que es difícil negarse"
+    words:
+      - text: "A "
+        start_ms: 59410
+        end_ms: 59470
+      - text: "un "
+        start_ms: 59490
+        end_ms: 59570
+      - text: "ritmo "
+        start_ms: 59590
+        end_ms: 59830
+      - text: "que "
+        start_ms: 59870
+        end_ms: 59990
+      - text: "te "
+        start_ms: 60030
+        end_ms: 60090
+      - text: "atrae, "
+        start_ms: 60130
+        end_ms: 60530
+      - text: "que "
+        start_ms: 60530
+        end_ms: 60590
+      - text: "es "
+        start_ms: 60590
+        end_ms: 60690
+      - text: "difícil "
+        start_ms: 60750
+        end_ms: 61350
+      - text: "negarse"
+        start_ms: 61370
+        end_ms: 62050
+    start_ms: 59410
+    end_ms: 62050
+  - text: "Solo bailando cumbia, tranquilo puedo estar"
+    words:
+      - text: "Solo "
+        start_ms: 62110
+        end_ms: 62350
+      - text: "bailando "
+        start_ms: 62390
+        end_ms: 62850
+      - text: "cumbia, "
+        start_ms: 62870
+        end_ms: 63170
+      - text: "tranquilo "
+        start_ms: 63190
+        end_ms: 63670
+      - text: "puedo "
+        start_ms: 63770
+        end_ms: 64080
+      - text: "estar"
+        start_ms: 64110
+        end_ms: 64910
+    start_ms: 62110
+    end_ms: 64910
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 65110
+        end_ms: 65550
+      - text: "a "
+        start_ms: 65810
+        end_ms: 65830
+      - text: "bailar"
+        start_ms: 65910
+        end_ms: 66300
+    start_ms: 65110
+    end_ms: 66300
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 66300
+        end_ms: 66300
+      - text: "a "
+        start_ms: 67190
+        end_ms: 67460
+      - text: "bailar "
+        start_ms: 67490
+        end_ms: 68440
+      - text: "la "
+        start_ms: 68530
+        end_ms: 68940
+      - text: "cumbia"
+        start_ms: 68970
+        end_ms: 69930
+    start_ms: 66300
+    end_ms: 69930
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 74660
+        end_ms: 75570
+      - text: "a "
+        start_ms: 75650
+        end_ms: 75950
+      - text: "bailar"
+        start_ms: 75970
+        end_ms: 77040
+    start_ms: 74660
+    end_ms: 77040
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 77410
+        end_ms: 78230
+      - text: "a "
+        start_ms: 78300
+        end_ms: 78570
+      - text: "bailar "
+        start_ms: 78590
+        end_ms: 79550
+      - text: "la "
+        start_ms: 79630
+        end_ms: 80040
+      - text: "cumbia"
+        start_ms: 80080
+        end_ms: 81040
+    start_ms: 77410
+    end_ms: 81040
+  - text: "Mi lema es gozar hasta que el cuerpo aguante"
+    words:
+      - text: "Mi "
+        start_ms: 107370
+        end_ms: 107530
+      - text: "lema "
+        start_ms: 107540
+        end_ms: 107860
+      - text: "es "
+        start_ms: 107880
+        end_ms: 108060
+      - text: "gozar "
+        start_ms: 108080
+        end_ms: 108440
+      - text: "hasta "
+        start_ms: 108580
+        end_ms: 108810
+      - text: "que "
+        start_ms: 108900
+        end_ms: 108950
+      - text: "el "
+        start_ms: 109000
+        end_ms: 109060
+      - text: "cuerpo "
+        start_ms: 109140
+        end_ms: 109460
+      - text: "aguante"
+        start_ms: 109480
+        end_ms: 110080
+    start_ms: 107370
+    end_ms: 110080
+  - text: "Soy hombre aguantador y muy enamorado"
+    words:
+      - text: "Soy "
+        start_ms: 110120
+        end_ms: 110300
+      - text: "hombre "
+        start_ms: 110320
+        end_ms: 110480
+      - text: "aguantador "
+        start_ms: 110520
+        end_ms: 111100
+      - text: "y "
+        start_ms: 111280
+        end_ms: 111380
+      - text: "muy "
+        start_ms: 111420
+        end_ms: 111630
+      - text: "enamorado"
+        start_ms: 111640
+        end_ms: 112900
+    start_ms: 110120
+    end_ms: 112900
+  - text: "A pesar de todo el tiempo que llevo en esto"
+    words:
+      - text: "A "
+        start_ms: 112940
+        end_ms: 113040
+      - text: "pesar "
+        start_ms: 113100
+        end_ms: 113380
+      - text: "de "
+        start_ms: 113400
+        end_ms: 113480
+      - text: "todo "
+        start_ms: 113580
+        end_ms: 113780
+      - text: "el "
+        start_ms: 113790
+        end_ms: 113840
+      - text: "tiempo "
+        start_ms: 113900
+        end_ms: 114200
+      - text: "que "
+        start_ms: 114220
+        end_ms: 114340
+      - text: "llevo "
+        start_ms: 114440
+        end_ms: 114820
+      - text: "en "
+        start_ms: 114860
+        end_ms: 114940
+      - text: "esto"
+        start_ms: 115000
+        end_ms: 115380
+    start_ms: 112940
+    end_ms: 115380
+  - text: "De ser el cumbiambero nunca me he fastidiado"
+    words:
+      - text: "De "
+        start_ms: 115400
+        end_ms: 115520
+      - text: "ser "
+        start_ms: 115560
+        end_ms: 115720
+      - text: "el "
+        start_ms: 115760
+        end_ms: 115890
+      - text: "cumbiambero "
+        start_ms: 115890
+        end_ms: 116520
+      - text: "nunca "
+        start_ms: 116520
+        end_ms: 116860
+      - text: "me "
+        start_ms: 116880
+        end_ms: 117000
+      - text: "he "
+        start_ms: 117040
+        end_ms: 117050
+      - text: "fastidiado"
+        start_ms: 117080
+        end_ms: 118220
+    start_ms: 115400
+    end_ms: 118220
+  - text: "Llevo en mi frente una cinta que dice"
+    words:
+      - text: "Llevo "
+        start_ms: 118240
+        end_ms: 118520
+      - text: "en "
+        start_ms: 118580
+        end_ms: 118700
+      - text: "mi "
+        start_ms: 118740
+        end_ms: 118820
+      - text: "frente "
+        start_ms: 118900
+        end_ms: 119200
+      - text: "una "
+        start_ms: 119240
+        end_ms: 119540
+      - text: "cinta "
+        start_ms: 119580
+        end_ms: 120020
+      - text: "que "
+        start_ms: 120100
+        end_ms: 120200
+      - text: "dice"
+        start_ms: 120240
+        end_ms: 120760
+    start_ms: 118240
+    end_ms: 120760
+  - text: "\"Que viva la cumbia por siempre, por siempre\""
+    words:
+      - text: "\"Que "
+        start_ms: 120770
+        end_ms: 120870
+      - text: "viva "
+        start_ms: 120940
+        end_ms: 121260
+      - text: "la "
+        start_ms: 121420
+        end_ms: 121480
+      - text: "cumbia "
+        start_ms: 121600
+        end_ms: 121940
+      - text: "por "
+        start_ms: 122060
+        end_ms: 122180
+      - text: "siempre, "
+        start_ms: 122280
+        end_ms: 122650
+      - text: "por "
+        start_ms: 122740
+        end_ms: 122840
+      - text: "siempre\""
+        start_ms: 122900
+        end_ms: 123560
+    start_ms: 120770
+    end_ms: 123560
+  - text: "De todo lo que hago nunca me he arrepentido"
+    words:
+      - text: "De "
+        start_ms: 123580
+        end_ms: 123680
+      - text: "todo "
+        start_ms: 123740
+        end_ms: 123940
+      - text: "lo "
+        start_ms: 124000
+        end_ms: 124060
+      - text: "que "
+        start_ms: 124180
+        end_ms: 124240
+      - text: "hago "
+        start_ms: 124280
+        end_ms: 124490
+      - text: "nunca "
+        start_ms: 124540
+        end_ms: 124840
+      - text: "me "
+        start_ms: 124880
+        end_ms: 124960
+      - text: "he "
+        start_ms: 124970
+        end_ms: 125030
+      - text: "arrepentido"
+        start_ms: 125030
+        end_ms: 125820
+    start_ms: 123580
+    end_ms: 125820
+  - text: "Y el nombre de la cumbia siempre tengo en mi mente"
+    words:
+      - text: "Y "
+        start_ms: 125980
+        end_ms: 126040
+      - text: "el "
+        start_ms: 126120
+        end_ms: 126220
+      - text: "nombre "
+        start_ms: 126240
+        end_ms: 126520
+      - text: "de "
+        start_ms: 126560
+        end_ms: 126660
+      - text: "la "
+        start_ms: 126700
+        end_ms: 126820
+      - text: "cumbia "
+        start_ms: 126900
+        end_ms: 127180
+      - text: "siempre "
+        start_ms: 127220
+        end_ms: 127520
+      - text: "tengo "
+        start_ms: 127600
+        end_ms: 127860
+      - text: "en "
+        start_ms: 127920
+        end_ms: 128040
+      - text: "mi "
+        start_ms: 128080
+        end_ms: 128200
+      - text: "mente"
+        start_ms: 128240
+        end_ms: 128740
+    start_ms: 125980
+    end_ms: 128740
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 129100
+        end_ms: 129580
+      - text: "a "
+        start_ms: 129720
+        end_ms: 129840
+      - text: "bailar"
+        start_ms: 129900
+        end_ms: 130540
+    start_ms: 129100
+    end_ms: 130540
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 131620
+        end_ms: 132100
+      - text: "a "
+        start_ms: 132320
+        end_ms: 132500
+      - text: "bailar "
+        start_ms: 132560
+        end_ms: 133180
+      - text: "la "
+        start_ms: 133520
+        end_ms: 134460
+      - text: "cumbia"
+        start_ms: 134820
+        end_ms: 136540
+    start_ms: 131620
+    end_ms: 136540
+  - text: "Bailaré toda la noche hasta la madrugá"
+    words:
+      - text: "Bailaré "
+        start_ms: 136600
+        end_ms: 137040
+      - text: "toda "
+        start_ms: 137080
+        end_ms: 137360
+      - text: "la "
+        start_ms: 137400
+        end_ms: 137500
+      - text: "noche "
+        start_ms: 137580
+        end_ms: 137840
+      - text: "hasta "
+        start_ms: 137920
+        end_ms: 138200
+      - text: "la "
+        start_ms: 138240
+        end_ms: 138360
+      - text: "madrugá"
+        start_ms: 138440
+        end_ms: 139380
+    start_ms: 136600
+    end_ms: 139380
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 139910
+        end_ms: 140140
+      - text: "a "
+        start_ms: 140340
+        end_ms: 140520
+      - text: "bailar"
+        start_ms: 140580
+        end_ms: 140830
+    start_ms: 139910
+    end_ms: 140830
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 140940
+        end_ms: 142200
+      - text: "a "
+        start_ms: 143020
+        end_ms: 143180
+      - text: "bailar "
+        start_ms: 143220
+        end_ms: 143810
+      - text: "la "
+        start_ms: 143860
+        end_ms: 143870
+      - text: "cumbia"
+        start_ms: 144200
+        end_ms: 145940
+    start_ms: 140940
+    end_ms: 145940
+  - text: "Y el nombre de la cumbia siempre tengo en mi mente"
+    words:
+      - text: "Y "
+        start_ms: 147120
+        end_ms: 147230
+      - text: "el "
+        start_ms: 147260
+        end_ms: 147340
+      - text: "nombre "
+        start_ms: 147560
+        end_ms: 147860
+      - text: "de "
+        start_ms: 147900
+        end_ms: 147960
+      - text: "la "
+        start_ms: 148060
+        end_ms: 148120
+      - text: "cumbia "
+        start_ms: 148240
+        end_ms: 148540
+      - text: "siempre "
+        start_ms: 148560
+        end_ms: 148840
+      - text: "tengo "
+        start_ms: 148940
+        end_ms: 149200
+      - text: "en "
+        start_ms: 149300
+        end_ms: 149380
+      - text: "mi "
+        start_ms: 149420
+        end_ms: 149540
+      - text: "mente"
+        start_ms: 149580
+        end_ms: 151040
+    start_ms: 147120
+    end_ms: 151040
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 171620
+        end_ms: 172170
+      - text: "a "
+        start_ms: 172300
+        end_ms: 172460
+      - text: "bailar"
+        start_ms: 172580
+        end_ms: 174280
+    start_ms: 171620
+    end_ms: 174280
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 174940
+        end_ms: 175290
+      - text: "a "
+        start_ms: 175290
+        end_ms: 175290
+      - text: "bailar "
+        start_ms: 175290
+        end_ms: 175860
+      - text: "la "
+        start_ms: 175920
+        end_ms: 176140
+      - text: "cumbia"
+        start_ms: 176240
+        end_ms: 177630
+    start_ms: 174940
+    end_ms: 177630
+  - text: "Escucho un susurro que a diario me llama"
+    words:
+      - text: "Escucho "
+        start_ms: 179460
+        end_ms: 179880
+      - text: "un "
+        start_ms: 179920
+        end_ms: 180020
+      - text: "susurro "
+        start_ms: 180100
+        end_ms: 180560
+      - text: "que "
+        start_ms: 180740
+        end_ms: 180820
+      - text: "a "
+        start_ms: 180840
+        end_ms: 180900
+      - text: "diario "
+        start_ms: 180920
+        end_ms: 181240
+      - text: "me "
+        start_ms: 181400
+        end_ms: 181540
+      - text: "llama"
+        start_ms: 181560
+        end_ms: 182220
+    start_ms: 179460
+    end_ms: 182220
+  - text: "Vamos a bailar"
+    words:
+      - text: "Vamos "
+        start_ms: 182220
+        end_ms: 183120
+      - text: "a "
+        start_ms: 183590
+        end_ms: 183890
+      - text: "bailar"
+        start_ms: 184040
+        end_ms: 185090
+    start_ms: 182220
+    end_ms: 185090
+  - text: "Vamos a bailar la cumbia"
+    words:
+      - text: "Vamos "
+        start_ms: 186410
+        end_ms: 186410
+      - text: "a "
+        start_ms: 186410
+        end_ms: 186440
+      - text: "bailar "
+        start_ms: 186460
+        end_ms: 186520
+      - text: "la "
+        start_ms: 186600
+        end_ms: 186780
+      - text: "cumbia"
+        start_ms: 186860
+        end_ms: 187970
+    start_ms: 186410
+    end_ms: 187970
+  - text: "Que viva la cumbia por siempre, por siempre"
+    words:
+      - text: "Que "
+        start_ms: 190120
+        end_ms: 190240
+      - text: "viva "
+        start_ms: 190280
+        end_ms: 190680
+      - text: "la "
+        start_ms: 190740
+        end_ms: 190880
+      - text: "cumbia "
+        start_ms: 190920
+        end_ms: 191260
+      - text: "por "
+        start_ms: 191400
+        end_ms: 191530
+      - text: "siempre, "
+        start_ms: 191620
+        end_ms: 192020
+      - text: "por "
+        start_ms: 192060
+        end_ms: 192180
+      - text: "siempre"
+        start_ms: 192260
+        end_ms: 193280
+    start_ms: 190120
+    end_ms: 193280
+plain: |-
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  La cumbia, la cumbia llena mi vida
+  Esta noche saldré con mi novia a bailar
+  Dejaré todo lo que tenga que hacer ahora
+  Bailaré toda la noche hasta la madrugá
+  Escucho un susurro que a diario me llama
+  Me estoy volviendo loco o qué pasará
+  A un ritmo que te atrae, que es difícil negarse
+  Solo bailando cumbia, tranquilo puedo estar
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Mi lema es gozar hasta que el cuerpo aguante
+  Soy hombre aguantador y muy enamorado
+  A pesar de todo el tiempo que llevo en esto
+  De ser el cumbiambero nunca me he fastidiado
+  Llevo en mi frente una cinta que dice
+  "Que viva la cumbia por siempre, por siempre"
+  De todo lo que hago nunca me he arrepentido
+  Y el nombre de la cumbia siempre tengo en mi mente
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Bailaré toda la noche hasta la madrugá
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Y el nombre de la cumbia siempre tengo en mi mente
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Escucho un susurro que a diario me llama
+  Vamos a bailar
+  Vamos a bailar la cumbia
+  Que viva la cumbia por siempre, por siempre

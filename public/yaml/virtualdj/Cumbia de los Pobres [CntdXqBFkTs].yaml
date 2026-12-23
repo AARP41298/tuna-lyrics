@@ -1,0 +1,764 @@
+version: "1.0"
+metadata:
+  progress_color: "#d07d2c"
+  title: "Cumbia de los Pobres"
+  artist: "A Mover La Colita Cumbias"
+  instrumental: false
+  duration_ms: 191341
+lines:
+  - text: "Tú vives tan rodeada de pobreza"
+    words:
+      - text: "Tú "
+        start_ms: 23560
+        end_ms: 23860
+      - text: "vives "
+        start_ms: 23940
+        end_ms: 24740
+      - text: "tan "
+        start_ms: 24820
+        end_ms: 25020
+      - text: "rodeada "
+        start_ms: 25120
+        end_ms: 26060
+      - text: "de "
+        start_ms: 26180
+        end_ms: 26320
+      - text: "pobreza"
+        start_ms: 26440
+        end_ms: 27560
+    start_ms: 23560
+    end_ms: 27560
+  - text: "No tengas pena, no tengas vergüenza"
+    words:
+      - text: "No "
+        start_ms: 28360
+        end_ms: 28690
+      - text: "tengas "
+        start_ms: 29020
+        end_ms: 29350
+      - text: "pena, "
+        start_ms: 29460
+        end_ms: 30380
+      - text: "no "
+        start_ms: 30440
+        end_ms: 30620
+      - text: "tengas "
+        start_ms: 30760
+        end_ms: 31760
+      - text: "vergüenza"
+        start_ms: 31760
+        end_ms: 32800
+    start_ms: 28360
+    end_ms: 32800
+  - text: "Qué es muy triste y muy dura está vida"
+    words:
+      - text: "Qué "
+        start_ms: 33640
+        end_ms: 34190
+      - text: "es "
+        start_ms: 34210
+        end_ms: 34620
+      - text: "muy "
+        start_ms: 34640
+        end_ms: 34840
+      - text: "triste "
+        start_ms: 34860
+        end_ms: 35640
+      - text: "y "
+        start_ms: 35760
+        end_ms: 35860
+      - text: "muy "
+        start_ms: 36020
+        end_ms: 36200
+      - text: "dura "
+        start_ms: 36260
+        end_ms: 36980
+      - text: "está "
+        start_ms: 37160
+        end_ms: 37580
+      - text: "vida"
+        start_ms: 37640
+        end_ms: 39020
+    start_ms: 33640
+    end_ms: 39020
+  - text: "Y deja a los demás y ponte a luchar"
+    words:
+      - text: "Y "
+        start_ms: 39380
+        end_ms: 39520
+      - text: "deja "
+        start_ms: 39560
+        end_ms: 39960
+      - text: "a "
+        start_ms: 39970
+        end_ms: 39970
+      - text: "los "
+        start_ms: 40000
+        end_ms: 40140
+      - text: "demás "
+        start_ms: 40180
+        end_ms: 41400
+      - text: "y "
+        start_ms: 41440
+        end_ms: 41620
+      - text: "ponte "
+        start_ms: 41740
+        end_ms: 42580
+      - text: "a "
+        start_ms: 42620
+        end_ms: 42700
+      - text: "luchar"
+        start_ms: 42780
+        end_ms: 45300
+    start_ms: 39380
+    end_ms: 45300
+  - text: "También soy pobre y soy pobre cómo tú"
+    words:
+      - text: "También "
+        start_ms: 45380
+        end_ms: 45620
+      - text: "soy "
+        start_ms: 45700
+        end_ms: 45840
+      - text: "pobre "
+        start_ms: 45900
+        end_ms: 46660
+      - text: "y "
+        start_ms: 46840
+        end_ms: 46850
+      - text: "soy "
+        start_ms: 46900
+        end_ms: 47140
+      - text: "pobre "
+        start_ms: 47260
+        end_ms: 47980
+      - text: "cómo "
+        start_ms: 48120
+        end_ms: 48540
+      - text: "tú"
+        start_ms: 48640
+        end_ms: 50060
+    start_ms: 45380
+    end_ms: 50060
+  - text: "Tengo a mi madre a mi esposa y a mis hijos"
+    words:
+      - text: "Tengo "
+        start_ms: 50820
+        end_ms: 51020
+      - text: "a "
+        start_ms: 51060
+        end_ms: 51120
+      - text: "mi "
+        start_ms: 51140
+        end_ms: 51300
+      - text: "madre "
+        start_ms: 51360
+        end_ms: 52260
+      - text: "a "
+        start_ms: 52280
+        end_ms: 52380
+      - text: "mi "
+        start_ms: 52460
+        end_ms: 52540
+      - text: "esposa "
+        start_ms: 52560
+        end_ms: 53500
+      - text: "y "
+        start_ms: 53540
+        end_ms: 53620
+      - text: "a "
+        start_ms: 53700
+        end_ms: 53780
+      - text: "mis "
+        start_ms: 53840
+        end_ms: 54100
+      - text: "hijos"
+        start_ms: 54120
+        end_ms: 55520
+    start_ms: 50820
+    end_ms: 55520
+  - text: "Qué me piden algo y no les puedo dar"
+    words:
+      - text: "Qué "
+        start_ms: 56140
+        end_ms: 56240
+      - text: "me "
+        start_ms: 56280
+        end_ms: 56420
+      - text: "piden "
+        start_ms: 56440
+        end_ms: 56820
+      - text: "algo "
+        start_ms: 56920
+        end_ms: 57920
+      - text: "y "
+        start_ms: 57960
+        end_ms: 58080
+      - text: "no "
+        start_ms: 58180
+        end_ms: 58600
+      - text: "les "
+        start_ms: 58680
+        end_ms: 58940
+      - text: "puedo "
+        start_ms: 59020
+        end_ms: 59400
+      - text: "dar"
+        start_ms: 59500
+        end_ms: 61560
+    start_ms: 56140
+    end_ms: 61560
+  - text: "Qué me piden algo y no les puedo dar"
+    words:
+      - text: "Qué "
+        start_ms: 61620
+        end_ms: 61740
+      - text: "me "
+        start_ms: 61780
+        end_ms: 61880
+      - text: "piden "
+        start_ms: 61940
+        end_ms: 62320
+      - text: "algo "
+        start_ms: 62440
+        end_ms: 63480
+      - text: "y "
+        start_ms: 63520
+        end_ms: 63600
+      - text: "no "
+        start_ms: 63720
+        end_ms: 64140
+      - text: "les "
+        start_ms: 64220
+        end_ms: 64480
+      - text: "puedo "
+        start_ms: 64580
+        end_ms: 65000
+      - text: "dar"
+        start_ms: 65080
+        end_ms: 66140
+    start_ms: 61620
+    end_ms: 66140
+  - text: "Pero se luchar, se luchar y triunfare"
+    words:
+      - text: "Pero "
+        start_ms: 66640
+        end_ms: 67040
+      - text: "se "
+        start_ms: 67100
+        end_ms: 67360
+      - text: "luchar, "
+        start_ms: 67440
+        end_ms: 68300
+      - text: "se "
+        start_ms: 68520
+        end_ms: 68720
+      - text: "luchar "
+        start_ms: 68760
+        end_ms: 69320
+      - text: "y "
+        start_ms: 69380
+        end_ms: 69660
+      - text: "triunfare"
+        start_ms: 69800
+        end_ms: 71120
+    start_ms: 66640
+    end_ms: 71120
+  - text: "Y un destino cruel mi vida a de tener"
+    words:
+      - text: "Y "
+        start_ms: 72080
+        end_ms: 72160
+      - text: "un "
+        start_ms: 72220
+        end_ms: 72300
+      - text: "destino "
+        start_ms: 72360
+        end_ms: 73140
+      - text: "cruel "
+        start_ms: 73200
+        end_ms: 73700
+      - text: "mi "
+        start_ms: 74280
+        end_ms: 74540
+      - text: "vida "
+        start_ms: 74620
+        end_ms: 75220
+      - text: "a "
+        start_ms: 75510
+        end_ms: 75790
+      - text: "de "
+        start_ms: 75870
+        end_ms: 76290
+      - text: "tener"
+        start_ms: 76410
+        end_ms: 77240
+    start_ms: 72080
+    end_ms: 77240
+  - text: "Se que solo así luchando triunfare"
+    words:
+      - text: "Se "
+        start_ms: 77480
+        end_ms: 77720
+      - text: "que "
+        start_ms: 77800
+        end_ms: 77920
+      - text: "solo "
+        start_ms: 78020
+        end_ms: 78380
+      - text: "así "
+        start_ms: 78460
+        end_ms: 79700
+      - text: "luchando "
+        start_ms: 79760
+        end_ms: 80840
+      - text: "triunfare"
+        start_ms: 80920
+        end_ms: 82920
+    start_ms: 77480
+    end_ms: 82920
+  - text: "Se que solo así luchando triunfare"
+    words:
+      - text: "Se "
+        start_ms: 83060
+        end_ms: 83260
+      - text: "que "
+        start_ms: 83360
+        end_ms: 83460
+      - text: "solo "
+        start_ms: 83580
+        end_ms: 83940
+      - text: "así "
+        start_ms: 84000
+        end_ms: 85260
+      - text: "luchando "
+        start_ms: 85340
+        end_ms: 86360
+      - text: "triunfare"
+        start_ms: 86460
+        end_ms: 88560
+    start_ms: 83060
+    end_ms: 88560
+  - text: "Hay Dios mío"
+    words:
+      - text: "Hay "
+        start_ms: 91640
+        end_ms: 92340
+      - text: "Dios "
+        start_ms: 92410
+        end_ms: 93290
+      - text: "mío"
+        start_ms: 93380
+        end_ms: 94080
+    start_ms: 91640
+    end_ms: 94080
+  - text: "Cuánto los quiero"
+    words:
+      - text: "Cuánto "
+        start_ms: 97550
+        end_ms: 98270
+      - text: "los "
+        start_ms: 98310
+        end_ms: 98510
+      - text: "quiero"
+        start_ms: 98590
+        end_ms: 100010
+    start_ms: 97550
+    end_ms: 100010
+  - text: "Tú vives tan rodeada de pobreza"
+    words:
+      - text: "Tú "
+        start_ms: 101800
+        end_ms: 102100
+      - text: "vives "
+        start_ms: 102180
+        end_ms: 103040
+      - text: "tan "
+        start_ms: 103060
+        end_ms: 103300
+      - text: "rodeada "
+        start_ms: 103340
+        end_ms: 104380
+      - text: "de "
+        start_ms: 104440
+        end_ms: 104620
+      - text: "pobreza"
+        start_ms: 104740
+        end_ms: 107140
+    start_ms: 101800
+    end_ms: 107140
+  - text: "No tengas pena, no tengas vergüenza"
+    words:
+      - text: "No "
+        start_ms: 107200
+        end_ms: 107260
+      - text: "tengas "
+        start_ms: 107360
+        end_ms: 107760
+      - text: "pena, "
+        start_ms: 107800
+        end_ms: 108700
+      - text: "no "
+        start_ms: 108780
+        end_ms: 108980
+      - text: "tengas "
+        start_ms: 109140
+        end_ms: 110120
+      - text: "vergüenza"
+        start_ms: 110140
+        end_ms: 112600
+    start_ms: 107200
+    end_ms: 112600
+  - text: "Qué es muy triste y muy dura está vida"
+    words:
+      - text: "Qué "
+        start_ms: 112740
+        end_ms: 112820
+      - text: "es "
+        start_ms: 112840
+        end_ms: 113000
+      - text: "muy "
+        start_ms: 113020
+        end_ms: 113200
+      - text: "triste "
+        start_ms: 113240
+        end_ms: 114060
+      - text: "y "
+        start_ms: 114160
+        end_ms: 114360
+      - text: "muy "
+        start_ms: 114440
+        end_ms: 114620
+      - text: "dura "
+        start_ms: 114720
+        end_ms: 115420
+      - text: "está "
+        start_ms: 115580
+        end_ms: 116020
+      - text: "vida"
+        start_ms: 116080
+        end_ms: 117140
+    start_ms: 112740
+    end_ms: 117140
+  - text: "Y deja a los demás y ponte a luchar"
+    words:
+      - text: "Y "
+        start_ms: 117720
+        end_ms: 117880
+      - text: "deja "
+        start_ms: 117980
+        end_ms: 118400
+      - text: "a "
+        start_ms: 118410
+        end_ms: 118410
+      - text: "los "
+        start_ms: 118440
+        end_ms: 118560
+      - text: "demás "
+        start_ms: 118600
+        end_ms: 119840
+      - text: "y "
+        start_ms: 119920
+        end_ms: 120100
+      - text: "ponte "
+        start_ms: 120260
+        end_ms: 121080
+      - text: "a "
+        start_ms: 121120
+        end_ms: 121180
+      - text: "luchar"
+        start_ms: 121280
+        end_ms: 123840
+    start_ms: 117720
+    end_ms: 123840
+  - text: "También soy pobre y soy pobre cómo tú"
+    words:
+      - text: "También "
+        start_ms: 123860
+        end_ms: 124110
+      - text: "soy "
+        start_ms: 124180
+        end_ms: 124300
+      - text: "pobre "
+        start_ms: 124400
+        end_ms: 125180
+      - text: "y "
+        start_ms: 125260
+        end_ms: 125320
+      - text: "soy "
+        start_ms: 125440
+        end_ms: 125700
+      - text: "pobre "
+        start_ms: 125820
+        end_ms: 126580
+      - text: "cómo "
+        start_ms: 126700
+        end_ms: 127020
+      - text: "tú"
+        start_ms: 127200
+        end_ms: 128260
+    start_ms: 123860
+    end_ms: 128260
+  - text: "Tengo a mi madre a mi esposa y a mis hijos"
+    words:
+      - text: "Tengo "
+        start_ms: 129420
+        end_ms: 129620
+      - text: "a "
+        start_ms: 129640
+        end_ms: 129680
+      - text: "mi "
+        start_ms: 129740
+        end_ms: 129880
+      - text: "madre "
+        start_ms: 129960
+        end_ms: 130760
+      - text: "a "
+        start_ms: 130980
+        end_ms: 131000
+      - text: "mi "
+        start_ms: 131060
+        end_ms: 131120
+      - text: "esposa "
+        start_ms: 131160
+        end_ms: 132080
+      - text: "y "
+        start_ms: 132160
+        end_ms: 132260
+      - text: "a "
+        start_ms: 132320
+        end_ms: 132380
+      - text: "mis "
+        start_ms: 132440
+        end_ms: 132700
+      - text: "hijos"
+        start_ms: 132720
+        end_ms: 133820
+    start_ms: 129420
+    end_ms: 133820
+  - text: "Qué me piden algo y no les puedo dar"
+    words:
+      - text: "Qué "
+        start_ms: 134280
+        end_ms: 134520
+      - text: "me "
+        start_ms: 134580
+        end_ms: 134720
+      - text: "piden "
+        start_ms: 134780
+        end_ms: 135440
+      - text: "algo "
+        start_ms: 135540
+        end_ms: 136740
+      - text: "y "
+        start_ms: 136820
+        end_ms: 137000
+      - text: "no "
+        start_ms: 137100
+        end_ms: 137260
+      - text: "les "
+        start_ms: 137320
+        end_ms: 137520
+      - text: "puedo "
+        start_ms: 137600
+        end_ms: 138060
+      - text: "dar"
+        start_ms: 138140
+        end_ms: 139780
+    start_ms: 134280
+    end_ms: 139780
+  - text: "Qué me piden algo y no les puedo dar"
+    words:
+      - text: "Qué "
+        start_ms: 139860
+        end_ms: 140060
+      - text: "me "
+        start_ms: 140140
+        end_ms: 140260
+      - text: "piden "
+        start_ms: 140360
+        end_ms: 140980
+      - text: "algo "
+        start_ms: 141160
+        end_ms: 142220
+      - text: "y "
+        start_ms: 142260
+        end_ms: 142380
+      - text: "no "
+        start_ms: 142420
+        end_ms: 142720
+      - text: "les "
+        start_ms: 142820
+        end_ms: 143020
+      - text: "puedo "
+        start_ms: 143140
+        end_ms: 143640
+      - text: "dar"
+        start_ms: 143700
+        end_ms: 145440
+    start_ms: 139860
+    end_ms: 145440
+  - text: "Pero se luchar, se luchar y triunfare"
+    words:
+      - text: "Pero "
+        start_ms: 145480
+        end_ms: 145840
+      - text: "se "
+        start_ms: 145980
+        end_ms: 146180
+      - text: "luchar, "
+        start_ms: 146280
+        end_ms: 147260
+      - text: "se "
+        start_ms: 147340
+        end_ms: 147540
+      - text: "luchar "
+        start_ms: 147600
+        end_ms: 148200
+      - text: "y "
+        start_ms: 148240
+        end_ms: 148480
+      - text: "triunfare"
+        start_ms: 148640
+        end_ms: 149880
+    start_ms: 145480
+    end_ms: 149880
+  - text: "Y un destino cruel mi vida a de tener"
+    words:
+      - text: "Y "
+        start_ms: 150960
+        end_ms: 151020
+      - text: "un "
+        start_ms: 151060
+        end_ms: 151160
+      - text: "destino "
+        start_ms: 151200
+        end_ms: 152020
+      - text: "cruel "
+        start_ms: 152060
+        end_ms: 152600
+      - text: "mi "
+        start_ms: 153140
+        end_ms: 153420
+      - text: "vida "
+        start_ms: 153480
+        end_ms: 154120
+      - text: "a "
+        start_ms: 154400
+        end_ms: 154650
+      - text: "de "
+        start_ms: 154770
+        end_ms: 155140
+      - text: "tener"
+        start_ms: 155320
+        end_ms: 156070
+    start_ms: 150960
+    end_ms: 156070
+  - text: "Se que solo así luchando triunfare"
+    words:
+      - text: "Se "
+        start_ms: 156420
+        end_ms: 156660
+      - text: "que "
+        start_ms: 156740
+        end_ms: 156860
+      - text: "solo "
+        start_ms: 156960
+        end_ms: 157360
+      - text: "así "
+        start_ms: 157400
+        end_ms: 158640
+      - text: "luchando "
+        start_ms: 158720
+        end_ms: 159820
+      - text: "triunfare"
+        start_ms: 159860
+        end_ms: 161020
+    start_ms: 156420
+    end_ms: 161020
+  - text: "Se que solo así luchando triunfare"
+    words:
+      - text: "Se "
+        start_ms: 162020
+        end_ms: 162240
+      - text: "que "
+        start_ms: 162320
+        end_ms: 162420
+      - text: "solo "
+        start_ms: 162540
+        end_ms: 162920
+      - text: "así "
+        start_ms: 162960
+        end_ms: 164220
+      - text: "luchando "
+        start_ms: 164280
+        end_ms: 165360
+      - text: "triunfare"
+        start_ms: 165440
+        end_ms: 168320
+    start_ms: 162020
+    end_ms: 168320
+  - text: "Dios mío que vida tan dura"
+    words:
+      - text: "Dios "
+        start_ms: 169060
+        end_ms: 169800
+      - text: "mío "
+        start_ms: 169840
+        end_ms: 170430
+      - text: "que "
+        start_ms: 170460
+        end_ms: 171050
+      - text: "vida "
+        start_ms: 171080
+        end_ms: 171820
+      - text: "tan "
+        start_ms: 171860
+        end_ms: 172450
+      - text: "dura"
+        start_ms: 172480
+        end_ms: 173220
+    start_ms: 169060
+    end_ms: 173220
+  - text: "Para esta pobreza"
+    words:
+      - text: "Para "
+        start_ms: 175470
+        end_ms: 176100
+      - text: "esta "
+        start_ms: 176140
+        end_ms: 176770
+      - text: "pobreza"
+        start_ms: 176800
+        end_ms: 177820
+    start_ms: 175470
+    end_ms: 177820
+plain: |-
+  Tú vives tan rodeada de pobreza
+  No tengas pena, no tengas vergüenza
+  Qué es muy triste y muy dura está vida
+  Y deja a los demás y ponte a luchar
+  También soy pobre y soy pobre cómo tú
+  Tengo a mi madre a mi esposa y a mis hijos
+  Qué me piden algo y no les puedo dar
+  Qué me piden algo y no les puedo dar
+  Pero se luchar, se luchar y triunfare
+  Y un destino cruel mi vida a de tener
+  Se que solo así luchando triunfare
+  Se que solo así luchando triunfare
+  Hay Dios mío
+  Cuánto los quiero
+  Tú vives tan rodeada de pobreza
+  No tengas pena, no tengas vergüenza
+  Qué es muy triste y muy dura está vida
+  Y deja a los demás y ponte a luchar
+  También soy pobre y soy pobre cómo tú
+  Tengo a mi madre a mi esposa y a mis hijos
+  Qué me piden algo y no les puedo dar
+  Qué me piden algo y no les puedo dar
+  Pero se luchar, se luchar y triunfare
+  Y un destino cruel mi vida a de tener
+  Se que solo así luchando triunfare
+  Se que solo así luchando triunfare
+  Dios mío que vida tan dura
+  Para esta pobreza

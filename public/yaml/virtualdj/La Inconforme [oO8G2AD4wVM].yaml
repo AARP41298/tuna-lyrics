@@ -1,0 +1,716 @@
+version: "1.0"
+metadata:
+  progress_color: "#2c70ce"
+  title: "La Inconforme"
+  artist: "Grupo G"
+  instrumental: false
+  duration_ms: 193021
+lines:
+  - text: "Siempre es la misma situación"
+    words:
+      - text: "Siempre "
+        start_ms: 39760
+        end_ms: 40080
+      - text: "es "
+        start_ms: 40120
+        end_ms: 40280
+      - text: "la "
+        start_ms: 40300
+        end_ms: 40420
+      - text: "misma "
+        start_ms: 40600
+        end_ms: 41060
+      - text: "situación"
+        start_ms: 41200
+        end_ms: 42060
+    start_ms: 39760
+    end_ms: 42060
+  - text: "Cuando paso por mi chava para salir a pasear"
+    words:
+      - text: "Cuando "
+        start_ms: 42160
+        end_ms: 42400
+      - text: "paso "
+        start_ms: 42500
+        end_ms: 42720
+      - text: "por "
+        start_ms: 42780
+        end_ms: 42900
+      - text: "mi "
+        start_ms: 42920
+        end_ms: 43020
+      - text: "chava "
+        start_ms: 43080
+        end_ms: 43400
+      - text: "para "
+        start_ms: 43440
+        end_ms: 43640
+      - text: "salir "
+        start_ms: 43740
+        end_ms: 44040
+      - text: "a "
+        start_ms: 44060
+        end_ms: 44160
+      - text: "pasear"
+        start_ms: 44180
+        end_ms: 44640
+    start_ms: 42160
+    end_ms: 44640
+  - text: "Piensa que cualquier detalle la ridiculizará"
+    words:
+      - text: "Piensa "
+        start_ms: 44660
+        end_ms: 44960
+      - text: "que "
+        start_ms: 45020
+        end_ms: 45100
+      - text: "cualquier "
+        start_ms: 45160
+        end_ms: 45460
+      - text: "detalle "
+        start_ms: 45500
+        end_ms: 45940
+      - text: "la "
+        start_ms: 45960
+        end_ms: 46080
+      - text: "ridiculizará"
+        start_ms: 46120
+        end_ms: 47100
+    start_ms: 44660
+    end_ms: 47100
+  - text: "Que la falda está muy corta, que prefiere un pantalón"
+    words:
+      - text: "Que "
+        start_ms: 47240
+        end_ms: 47300
+      - text: "la "
+        start_ms: 47360
+        end_ms: 47480
+      - text: "falda "
+        start_ms: 47520
+        end_ms: 47760
+      - text: "está "
+        start_ms: 47760
+        end_ms: 47940
+      - text: "muy "
+        start_ms: 47960
+        end_ms: 48140
+      - text: "corta, "
+        start_ms: 48160
+        end_ms: 48420
+      - text: "que "
+        start_ms: 48440
+        end_ms: 48520
+      - text: "prefiere "
+        start_ms: 48580
+        end_ms: 48960
+      - text: "un "
+        start_ms: 48980
+        end_ms: 49100
+      - text: "pantalón"
+        start_ms: 49120
+        end_ms: 49620
+    start_ms: 47240
+    end_ms: 49620
+  - text: "Que con esa minifalda pensaran que es de lo peor"
+    words:
+      - text: "Que "
+        start_ms: 49740
+        end_ms: 49820
+      - text: "con "
+        start_ms: 49920
+        end_ms: 50080
+      - text: "esa "
+        start_ms: 50140
+        end_ms: 50320
+      - text: "minifalda "
+        start_ms: 50380
+        end_ms: 50940
+      - text: "pensaran "
+        start_ms: 50980
+        end_ms: 51460
+      - text: "que "
+        start_ms: 51520
+        end_ms: 51560
+      - text: "es "
+        start_ms: 51560
+        end_ms: 51680
+      - text: "de "
+        start_ms: 51700
+        end_ms: 51740
+      - text: "lo "
+        start_ms: 51760
+        end_ms: 51820
+      - text: "peor"
+        start_ms: 51900
+        end_ms: 52260
+    start_ms: 49740
+    end_ms: 52260
+  - text: "Que ve muy grande su boca con ese lápiz labial"
+    words:
+      - text: "Que "
+        start_ms: 52260
+        end_ms: 52380
+      - text: "ve "
+        start_ms: 52400
+        end_ms: 52500
+      - text: "muy "
+        start_ms: 52560
+        end_ms: 52680
+      - text: "grande "
+        start_ms: 52700
+        end_ms: 53000
+      - text: "su "
+        start_ms: 53080
+        end_ms: 53200
+      - text: "boca "
+        start_ms: 53220
+        end_ms: 53440
+      - text: "con "
+        start_ms: 53540
+        end_ms: 53720
+      - text: "ese "
+        start_ms: 53720
+        end_ms: 53980
+      - text: "lápiz "
+        start_ms: 54020
+        end_ms: 54340
+      - text: "labial"
+        start_ms: 54340
+        end_ms: 54780
+    start_ms: 52260
+    end_ms: 54780
+  - text: "Va de nuevo al tocador y se lo tiene que cambiar"
+    words:
+      - text: "Va "
+        start_ms: 54800
+        end_ms: 54920
+      - text: "de "
+        start_ms: 54940
+        end_ms: 55040
+      - text: "nuevo "
+        start_ms: 55120
+        end_ms: 55300
+      - text: "al "
+        start_ms: 55320
+        end_ms: 55420
+      - text: "tocador "
+        start_ms: 55440
+        end_ms: 55940
+      - text: "y "
+        start_ms: 55940
+        end_ms: 56020
+      - text: "se "
+        start_ms: 56060
+        end_ms: 56180
+      - text: "lo "
+        start_ms: 56220
+        end_ms: 56280
+      - text: "tiene "
+        start_ms: 56380
+        end_ms: 56600
+      - text: "que "
+        start_ms: 56660
+        end_ms: 56800
+      - text: "cambiar"
+        start_ms: 56820
+        end_ms: 57280
+    start_ms: 54800
+    end_ms: 57280
+  - text: "Que el color de los zapatos no va nada con el top"
+    words:
+      - text: "Que "
+        start_ms: 57300
+        end_ms: 57340
+      - text: "el "
+        start_ms: 57360
+        end_ms: 57500
+      - text: "color "
+        start_ms: 57520
+        end_ms: 57740
+      - text: "de "
+        start_ms: 57800
+        end_ms: 57880
+      - text: "los "
+        start_ms: 57920
+        end_ms: 58000
+      - text: "zapatos "
+        start_ms: 58100
+        end_ms: 58560
+      - text: "no "
+        start_ms: 58620
+        end_ms: 58700
+      - text: "va "
+        start_ms: 58720
+        end_ms: 58840
+      - text: "nada "
+        start_ms: 58920
+        end_ms: 59120
+      - text: "con "
+        start_ms: 59200
+        end_ms: 59340
+      - text: "el "
+        start_ms: 59360
+        end_ms: 59480
+      - text: "top"
+        start_ms: 59520
+        end_ms: 59740
+    start_ms: 57300
+    end_ms: 59740
+  - text: "Que una blusa más clarita le combinaria mejor"
+    words:
+      - text: "Que "
+        start_ms: 59840
+        end_ms: 59920
+      - text: "una "
+        start_ms: 59920
+        end_ms: 60080
+      - text: "blusa "
+        start_ms: 60140
+        end_ms: 60420
+      - text: "más "
+        start_ms: 60480
+        end_ms: 60620
+      - text: "clarita "
+        start_ms: 60660
+        end_ms: 61060
+      - text: "le "
+        start_ms: 61100
+        end_ms: 61200
+      - text: "combinaria "
+        start_ms: 61260
+        end_ms: 61840
+      - text: "mejor"
+        start_ms: 61900
+        end_ms: 62380
+    start_ms: 59840
+    end_ms: 62380
+  - text: "Que la manos no le lucen con uñas al natural"
+    words:
+      - text: "Que "
+        start_ms: 62380
+        end_ms: 62540
+      - text: "la "
+        start_ms: 62570
+        end_ms: 62690
+      - text: "manos "
+        start_ms: 62720
+        end_ms: 62960
+      - text: "no "
+        start_ms: 63020
+        end_ms: 63100
+      - text: "le "
+        start_ms: 63160
+        end_ms: 63260
+      - text: "lucen "
+        start_ms: 63320
+        end_ms: 63600
+      - text: "con "
+        start_ms: 63640
+        end_ms: 63800
+      - text: "uñas "
+        start_ms: 63800
+        end_ms: 64160
+      - text: "al "
+        start_ms: 64180
+        end_ms: 64300
+      - text: "natural"
+        start_ms: 64300
+        end_ms: 64900
+    start_ms: 62380
+    end_ms: 64900
+  - text: "Va corriendo por esmalte y se las empieza a pintar (oh)"
+    words:
+      - text: "Va "
+        start_ms: 64920
+        end_ms: 65020
+      - text: "corriendo "
+        start_ms: 65080
+        end_ms: 65500
+      - text: "por "
+        start_ms: 65560
+        end_ms: 65700
+      - text: "esmalte "
+        start_ms: 65720
+        end_ms: 66120
+      - text: "y "
+        start_ms: 66760
+        end_ms: 67010
+      - text: "se "
+        start_ms: 67030
+        end_ms: 67390
+      - text: "las "
+        start_ms: 67420
+        end_ms: 67910
+      - text: "empieza "
+        start_ms: 67940
+        end_ms: 68920
+      - text: "a "
+        start_ms: 68980
+        end_ms: 69230
+      - text: "pintar "
+        start_ms: 69240
+        end_ms: 70100
+      - text: "(oh)"
+        start_ms: 70160
+        end_ms: 70770
+    start_ms: 64920
+    end_ms: 70770
+  - text: "Siempre es la misma situación"
+    words:
+      - text: "Siempre "
+        start_ms: 100390
+        end_ms: 100710
+      - text: "es "
+        start_ms: 100750
+        end_ms: 100910
+      - text: "la "
+        start_ms: 100960
+        end_ms: 101120
+      - text: "misma "
+        start_ms: 101230
+        end_ms: 101750
+      - text: "situación"
+        start_ms: 101850
+        end_ms: 102680
+    start_ms: 100390
+    end_ms: 102680
+  - text: "Cuando paso por mi chava para salir a pasear"
+    words:
+      - text: "Cuando "
+        start_ms: 102800
+        end_ms: 103030
+      - text: "paso "
+        start_ms: 103140
+        end_ms: 103330
+      - text: "por "
+        start_ms: 103390
+        end_ms: 103510
+      - text: "mi "
+        start_ms: 103570
+        end_ms: 103680
+      - text: "chava "
+        start_ms: 103730
+        end_ms: 104020
+      - text: "para "
+        start_ms: 104070
+        end_ms: 104320
+      - text: "salir "
+        start_ms: 104370
+        end_ms: 104680
+      - text: "a "
+        start_ms: 104690
+        end_ms: 104780
+      - text: "pasear"
+        start_ms: 104820
+        end_ms: 105250
+    start_ms: 102800
+    end_ms: 105250
+  - text: "Piensa que cualquier detalle la ridiculizara"
+    words:
+      - text: "Piensa "
+        start_ms: 105320
+        end_ms: 105590
+      - text: "que "
+        start_ms: 105660
+        end_ms: 105690
+      - text: "cualquier "
+        start_ms: 105800
+        end_ms: 106070
+      - text: "detalle "
+        start_ms: 106120
+        end_ms: 106550
+      - text: "la "
+        start_ms: 106590
+        end_ms: 106670
+      - text: "ridiculizara"
+        start_ms: 106780
+        end_ms: 107800
+    start_ms: 105320
+    end_ms: 107800
+  - text: "Se empieza a soltar el pelo, se lo empieza a alborotar"
+    words:
+      - text: "Se "
+        start_ms: 107840
+        end_ms: 107870
+      - text: "empieza "
+        start_ms: 107890
+        end_ms: 108150
+      - text: "a "
+        start_ms: 108190
+        end_ms: 108230
+      - text: "soltar "
+        start_ms: 108280
+        end_ms: 108590
+      - text: "el "
+        start_ms: 108660
+        end_ms: 108750
+      - text: "pelo, "
+        start_ms: 108800
+        end_ms: 109030
+      - text: "se "
+        start_ms: 109070
+        end_ms: 109160
+      - text: "lo "
+        start_ms: 109190
+        end_ms: 109230
+      - text: "empieza "
+        start_ms: 109280
+        end_ms: 109640
+      - text: "a "
+        start_ms: 109670
+        end_ms: 109730
+      - text: "alborotar"
+        start_ms: 109750
+        end_ms: 110350
+    start_ms: 107840
+    end_ms: 110350
+  - text: "Se le va para adelante, se lo fija con spray"
+    words:
+      - text: "Se "
+        start_ms: 110410
+        end_ms: 110500
+      - text: "le "
+        start_ms: 110530
+        end_ms: 110640
+      - text: "va "
+        start_ms: 110670
+        end_ms: 110790
+      - text: "para "
+        start_ms: 110880
+        end_ms: 111090
+      - text: "adelante, "
+        start_ms: 111120
+        end_ms: 111570
+      - text: "se "
+        start_ms: 111640
+        end_ms: 111710
+      - text: "lo "
+        start_ms: 111780
+        end_ms: 111890
+      - text: "fija "
+        start_ms: 111960
+        end_ms: 112190
+      - text: "con "
+        start_ms: 112230
+        end_ms: 112350
+      - text: "spray"
+        start_ms: 112490
+        end_ms: 112940
+    start_ms: 110410
+    end_ms: 112940
+  - text: "Que su piel esta reseca, se la empieza a humectar"
+    words:
+      - text: "Que "
+        start_ms: 112940
+        end_ms: 113060
+      - text: "su "
+        start_ms: 113070
+        end_ms: 113160
+      - text: "piel "
+        start_ms: 113210
+        end_ms: 113370
+      - text: "esta "
+        start_ms: 113440
+        end_ms: 113620
+      - text: "reseca, "
+        start_ms: 113660
+        end_ms: 114140
+      - text: "se "
+        start_ms: 114330
+        end_ms: 114410
+      - text: "la "
+        start_ms: 114480
+        end_ms: 114570
+      - text: "empieza "
+        start_ms: 114670
+        end_ms: 114810
+      - text: "a "
+        start_ms: 114830
+        end_ms: 114850
+      - text: "humectar"
+        start_ms: 114870
+        end_ms: 115350
+    start_ms: 112940
+    end_ms: 115350
+  - text: "Saca mil cremas del bolso y se las empieza aplicar"
+    words:
+      - text: "Saca "
+        start_ms: 115460
+        end_ms: 115660
+      - text: "mil "
+        start_ms: 115730
+        end_ms: 115850
+      - text: "cremas "
+        start_ms: 115910
+        end_ms: 116150
+      - text: "del "
+        start_ms: 116190
+        end_ms: 116330
+      - text: "bolso "
+        start_ms: 116370
+        end_ms: 116670
+      - text: "y "
+        start_ms: 116730
+        end_ms: 116780
+      - text: "se "
+        start_ms: 116780
+        end_ms: 116820
+      - text: "las "
+        start_ms: 116820
+        end_ms: 116960
+      - text: "empieza "
+        start_ms: 117050
+        end_ms: 117350
+      - text: "aplicar"
+        start_ms: 117440
+        end_ms: 117910
+    start_ms: 115460
+    end_ms: 117910
+  - text: "Ya vamos a cinco cuadras, pues me hace regresar"
+    words:
+      - text: "Ya "
+        start_ms: 117980
+        end_ms: 118070
+      - text: "vamos "
+        start_ms: 118120
+        end_ms: 118440
+      - text: "a "
+        start_ms: 118460
+        end_ms: 118520
+      - text: "cinco "
+        start_ms: 118570
+        end_ms: 118840
+      - text: "cuadras, "
+        start_ms: 118870
+        end_ms: 119190
+      - text: "pues "
+        start_ms: 119210
+        end_ms: 119350
+      - text: "me "
+        start_ms: 119410
+        end_ms: 119500
+      - text: "hace "
+        start_ms: 119550
+        end_ms: 119780
+      - text: "regresar"
+        start_ms: 119860
+        end_ms: 120310
+    start_ms: 117980
+    end_ms: 120310
+  - text: "Que se le olvido el perfume que le regalo mamá"
+    words:
+      - text: "Que "
+        start_ms: 120480
+        end_ms: 120530
+      - text: "se "
+        start_ms: 120620
+        end_ms: 120700
+      - text: "le "
+        start_ms: 120710
+        end_ms: 120810
+      - text: "olvido "
+        start_ms: 120850
+        end_ms: 121130
+      - text: "el "
+        start_ms: 121160
+        end_ms: 121210
+      - text: "perfume "
+        start_ms: 121250
+        end_ms: 121660
+      - text: "que "
+        start_ms: 121710
+        end_ms: 121810
+      - text: "le "
+        start_ms: 121890
+        end_ms: 122010
+      - text: "regalo "
+        start_ms: 122100
+        end_ms: 122470
+      - text: "mamá"
+        start_ms: 122530
+        end_ms: 123020
+    start_ms: 120480
+    end_ms: 123020
+  - text: "Y aprovechando la vuelta se pondrá los pupilentes"
+    words:
+      - text: "Y "
+        start_ms: 123030
+        end_ms: 123050
+      - text: "aprovechando "
+        start_ms: 123090
+        end_ms: 123750
+      - text: "la "
+        start_ms: 123800
+        end_ms: 123890
+      - text: "vuelta "
+        start_ms: 123950
+        end_ms: 124210
+      - text: "se "
+        start_ms: 124270
+        end_ms: 124370
+      - text: "pondrá "
+        start_ms: 124440
+        end_ms: 124670
+      - text: "los "
+        start_ms: 124730
+        end_ms: 124890
+      - text: "pupilentes"
+        start_ms: 124910
+        end_ms: 125490
+    start_ms: 123030
+    end_ms: 125490
+  - text: "Se depilara las cejas y se lavara los dientes"
+    words:
+      - text: "Se "
+        start_ms: 125550
+        end_ms: 125620
+      - text: "depilara "
+        start_ms: 125660
+        end_ms: 126240
+      - text: "las "
+        start_ms: 126300
+        end_ms: 126410
+      - text: "cejas "
+        start_ms: 126490
+        end_ms: 126770
+      - text: "y "
+        start_ms: 126850
+        end_ms: 126890
+      - text: "se "
+        start_ms: 126950
+        end_ms: 127030
+      - text: "lavara "
+        start_ms: 127120
+        end_ms: 127470
+      - text: "los "
+        start_ms: 127530
+        end_ms: 127700
+      - text: "dientes"
+        start_ms: 127750
+        end_ms: 129550
+    start_ms: 125550
+    end_ms: 129550
+plain: |-
+  Siempre es la misma situación
+  Cuando paso por mi chava para salir a pasear
+  Piensa que cualquier detalle la ridiculizará
+  Que la falda está muy corta, que prefiere un pantalón
+  Que con esa minifalda pensaran que es de lo peor
+  Que ve muy grande su boca con ese lápiz labial
+  Va de nuevo al tocador y se lo tiene que cambiar
+  Que el color de los zapatos no va nada con el top
+  Que una blusa más clarita le combinaria mejor
+  Que la manos no le lucen con uñas al natural
+  Va corriendo por esmalte y se las empieza a pintar (oh)
+  Siempre es la misma situación
+  Cuando paso por mi chava para salir a pasear
+  Piensa que cualquier detalle la ridiculizara
+  Se empieza a soltar el pelo, se lo empieza a alborotar
+  Se le va para adelante, se lo fija con spray
+  Que su piel esta reseca, se la empieza a humectar
+  Saca mil cremas del bolso y se las empieza aplicar
+  Ya vamos a cinco cuadras, pues me hace regresar
+  Que se le olvido el perfume que le regalo mamá
+  Y aprovechando la vuelta se pondrá los pupilentes
+  Se depilara las cejas y se lavara los dientes

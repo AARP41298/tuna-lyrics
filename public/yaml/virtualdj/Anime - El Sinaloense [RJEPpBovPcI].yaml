@@ -1,0 +1,652 @@
+version: "1.0"
+metadata:
+  progress_color: "#57aedb"
+  title: "Anime - El Sinaloense"
+  artist: "AARP Music"
+  instrumental: false
+  duration_ms: 129630
+lines:
+  - text: "De Sena Bolato vengo, dicen que nací en el doble."
+    words:
+      - text: "De "
+        start_ms: 18710
+        end_ms: 18850
+      - text: "Sena "
+        start_ms: 18930
+        end_ms: 19210
+      - text: "Bolato "
+        start_ms: 19270
+        end_ms: 19590
+      - text: "vengo, "
+        start_ms: 19630
+        end_ms: 20130
+      - text: "dicen "
+        start_ms: 20150
+        end_ms: 20650
+      - text: "que "
+        start_ms: 20710
+        end_ms: 20810
+      - text: "nací "
+        start_ms: 20830
+        end_ms: 21110
+      - text: "en "
+        start_ms: 21110
+        end_ms: 21190
+      - text: "el "
+        start_ms: 21210
+        end_ms: 21290
+      - text: "doble."
+        start_ms: 21350
+        end_ms: 22010
+    start_ms: 18710
+    end_ms: 22010
+  - text: "Me dicen que soy arriero, porque le chiflo y se"
+    words:
+      - text: "Me "
+        start_ms: 22050
+        end_ms: 22210
+      - text: "dicen "
+        start_ms: 22270
+        end_ms: 22510
+      - text: "que "
+        start_ms: 22550
+        end_ms: 22610
+      - text: "soy "
+        start_ms: 22670
+        end_ms: 22870
+      - text: "arriero, "
+        start_ms: 22870
+        end_ms: 23610
+      - text: "porque "
+        start_ms: 23630
+        end_ms: 23950
+      - text: "le "
+        start_ms: 23990
+        end_ms: 24110
+      - text: "chiflo "
+        start_ms: 24130
+        end_ms: 24410
+      - text: "y "
+        start_ms: 24410
+        end_ms: 24510
+      - text: "se"
+        start_ms: 24550
+        end_ms: 24670
+    start_ms: 22050
+    end_ms: 24670
+  - text: "para."
+    words:
+      - text: "para."
+        start_ms: 24690
+        end_ms: 25310
+    start_ms: 24690
+    end_ms: 25310
+  - text: "Que les aviento el sombrero, ya verán cómo repara."
+    words:
+      - text: "Que "
+        start_ms: 25370
+        end_ms: 25410
+      - text: "les "
+        start_ms: 25470
+        end_ms: 25670
+      - text: "aviento "
+        start_ms: 25670
+        end_ms: 25970
+      - text: "el "
+        start_ms: 25990
+        end_ms: 26050
+      - text: "sombrero, "
+        start_ms: 26150
+        end_ms: 26590
+      - text: "ya "
+        start_ms: 26650
+        end_ms: 26750
+      - text: "verán "
+        start_ms: 26770
+        end_ms: 27210
+      - text: "cómo "
+        start_ms: 27330
+        end_ms: 27550
+      - text: "repara."
+        start_ms: 27550
+        end_ms: 28130
+    start_ms: 25370
+    end_ms: 28130
+  - text: "¡Ay, ay, aaay!"
+    words:
+      - text: "¡Ay, "
+        start_ms: 28350
+        end_ms: 28510
+      - text: "ay, "
+        start_ms: 28550
+        end_ms: 28730
+      - text: "aaay!"
+        start_ms: 28930
+        end_ms: 30710
+    start_ms: 28350
+    end_ms: 30710
+  - text: "Ay, mamá, por Dios."
+    words:
+      - text: "Ay, "
+        start_ms: 33390
+        end_ms: 33570
+      - text: "mamá, "
+        start_ms: 33630
+        end_ms: 33870
+      - text: "por "
+        start_ms: 33890
+        end_ms: 34010
+      - text: "Dios."
+        start_ms: 34050
+        end_ms: 34690
+    start_ms: 33390
+    end_ms: 34690
+  - text: "Por Dios, qué borracho vengo."
+    words:
+      - text: "Por "
+        start_ms: 34710
+        end_ms: 34790
+      - text: "Dios, "
+        start_ms: 34850
+        end_ms: 35070
+      - text: "qué "
+        start_ms: 35110
+        end_ms: 35190
+      - text: "borracho "
+        start_ms: 35230
+        end_ms: 35570
+      - text: "vengo."
+        start_ms: 35650
+        end_ms: 36150
+    start_ms: 34710
+    end_ms: 36150
+  - text: "Que me siga la tambora, que me toquen el quelite."
+    words:
+      - text: "Que "
+        start_ms: 36410
+        end_ms: 36510
+      - text: "me "
+        start_ms: 36550
+        end_ms: 36650
+      - text: "siga "
+        start_ms: 36690
+        end_ms: 36870
+      - text: "la "
+        start_ms: 36930
+        end_ms: 37010
+      - text: "tambora, "
+        start_ms: 37090
+        end_ms: 37710
+      - text: "que "
+        start_ms: 38030
+        end_ms: 38110
+      - text: "me "
+        start_ms: 38150
+        end_ms: 38230
+      - text: "toquen "
+        start_ms: 38290
+        end_ms: 38530
+      - text: "el "
+        start_ms: 38610
+        end_ms: 38730
+      - text: "quelite."
+        start_ms: 38750
+        end_ms: 39570
+    start_ms: 36410
+    end_ms: 39570
+  - text: "Después el hiyo perdido."
+    words:
+      - text: "Después "
+        start_ms: 39570
+        end_ms: 39830
+      - text: "el "
+        start_ms: 39910
+        end_ms: 40010
+      - text: "hiyo "
+        start_ms: 40010
+        end_ms: 40250
+      - text: "perdido."
+        start_ms: 40270
+        end_ms: 41190
+    start_ms: 39570
+    end_ms: 41190
+  - text: "Por último, el torito para que vean cómo me pinto."
+    words:
+      - text: "Por "
+        start_ms: 41230
+        end_ms: 41350
+      - text: "último, "
+        start_ms: 41410
+        end_ms: 41790
+      - text: "el "
+        start_ms: 41810
+        end_ms: 41910
+      - text: "torito "
+        start_ms: 41990
+        end_ms: 42310
+      - text: "para "
+        start_ms: 42370
+        end_ms: 42550
+      - text: "que "
+        start_ms: 42610
+        end_ms: 42710
+      - text: "vean "
+        start_ms: 42750
+        end_ms: 43050
+      - text: "cómo "
+        start_ms: 43130
+        end_ms: 43310
+      - text: "me "
+        start_ms: 43350
+        end_ms: 43430
+      - text: "pinto."
+        start_ms: 43490
+        end_ms: 44210
+    start_ms: 41230
+    end_ms: 44210
+  - text: "¡Ay, ay, aaay!"
+    words:
+      - text: "¡Ay, "
+        start_ms: 44210
+        end_ms: 49450
+      - text: "ay, "
+        start_ms: 49490
+        end_ms: 49490
+      - text: "aaay!"
+        start_ms: 49490
+        end_ms: 49490
+    start_ms: 44210
+    end_ms: 49490
+  - text: "Ay, mamá, por Dios."
+    words:
+      - text: "Ay, "
+        start_ms: 49490
+        end_ms: 49490
+      - text: "mamá, "
+        start_ms: 49510
+        end_ms: 49750
+      - text: "por "
+        start_ms: 49790
+        end_ms: 49930
+      - text: "Dios."
+        start_ms: 50010
+        end_ms: 51690
+    start_ms: 49490
+    end_ms: 51690
+  - text: "¡Jura,"
+    words:
+      - text: "¡Jura,"
+        start_ms: 51710
+        end_ms: 51970
+    start_ms: 51710
+    end_ms: 51970
+  - text: "Sinaloa!"
+    words:
+      - text: "Sinaloa!"
+        start_ms: 52010
+        end_ms: 52830
+    start_ms: 52010
+    end_ms: 52830
+  - text: "Señoras y señores, muy amables."
+    words:
+      - text: "Señoras "
+        start_ms: 69240
+        end_ms: 69560
+      - text: "y "
+        start_ms: 69610
+        end_ms: 69610
+      - text: "señores, "
+        start_ms: 69650
+        end_ms: 70040
+      - text: "muy "
+        start_ms: 70060
+        end_ms: 70170
+      - text: "amables."
+        start_ms: 70180
+        end_ms: 70650
+    start_ms: 69240
+    end_ms: 70650
+  - text: "A nombre de la banda Recodo."
+    words:
+      - text: "A "
+        start_ms: 70650
+        end_ms: 70680
+      - text: "nombre "
+        start_ms: 70770
+        end_ms: 70950
+      - text: "de "
+        start_ms: 70990
+        end_ms: 71020
+      - text: "la "
+        start_ms: 71080
+        end_ms: 71130
+      - text: "banda "
+        start_ms: 71190
+        end_ms: 71360
+      - text: "Recodo."
+        start_ms: 71400
+        end_ms: 72220
+    start_ms: 70650
+    end_ms: 72220
+  - text: "Muchísimas gracias."
+    words:
+      - text: "Muchísimas "
+        start_ms: 72240
+        end_ms: 72770
+      - text: "gracias."
+        start_ms: 72810
+        end_ms: 73400
+    start_ms: 72240
+    end_ms: 73400
+  - text: "Soy deeel..."
+    words:
+      - text: "Soy "
+        start_ms: 74160
+        end_ms: 74370
+      - text: "deeel..."
+        start_ms: 74420
+        end_ms: 79160
+    start_ms: 74160
+    end_ms: 79160
+  - text: "Soy del mero Sinaloa, donde se rompen las olas."
+    words:
+      - text: "Soy "
+        start_ms: 79180
+        end_ms: 79360
+      - text: "del "
+        start_ms: 79450
+        end_ms: 79680
+      - text: "mero "
+        start_ms: 79770
+        end_ms: 80100
+      - text: "Sinaloa, "
+        start_ms: 80240
+        end_ms: 81290
+      - text: "donde "
+        start_ms: 81330
+        end_ms: 81560
+      - text: "se "
+        start_ms: 81610
+        end_ms: 81680
+      - text: "rompen "
+        start_ms: 81770
+        end_ms: 82160
+      - text: "las "
+        start_ms: 82240
+        end_ms: 82450
+      - text: "olas."
+        start_ms: 82530
+        end_ms: 82950
+    start_ms: 79180
+    end_ms: 82950
+  - text: "Me gusta una que ande sola y que no tenga"
+    words:
+      - text: "Me "
+        start_ms: 83000
+        end_ms: 83040
+      - text: "gusta "
+        start_ms: 83220
+        end_ms: 83440
+      - text: "una "
+        start_ms: 83460
+        end_ms: 83540
+      - text: "que "
+        start_ms: 83630
+        end_ms: 83680
+      - text: "ande "
+        start_ms: 83770
+        end_ms: 83840
+      - text: "sola "
+        start_ms: 83930
+        end_ms: 84350
+      - text: "y "
+        start_ms: 84770
+        end_ms: 84780
+      - text: "que "
+        start_ms: 84820
+        end_ms: 84920
+      - text: "no "
+        start_ms: 84990
+        end_ms: 85070
+      - text: "tenga"
+        start_ms: 85130
+        end_ms: 85450
+    start_ms: 83000
+    end_ms: 85450
+  - text: "marido."
+    words:
+      - text: "marido."
+        start_ms: 85500
+        end_ms: 86280
+    start_ms: 85500
+    end_ms: 86280
+  - text: "Cuando esté comprometido, cuando resulte la bola."
+    words:
+      - text: "Cuando "
+        start_ms: 86280
+        end_ms: 86460
+      - text: "esté "
+        start_ms: 86500
+        end_ms: 86640
+      - text: "comprometido, "
+        start_ms: 86700
+        end_ms: 87420
+      - text: "cuando "
+        start_ms: 87490
+        end_ms: 87900
+      - text: "resulte "
+        start_ms: 87960
+        end_ms: 88460
+      - text: "la "
+        start_ms: 88530
+        end_ms: 88580
+      - text: "bola."
+        start_ms: 88640
+        end_ms: 89300
+    start_ms: 86280
+    end_ms: 89300
+  - text: "¡Ay, ay, aaay!"
+    words:
+      - text: "¡Ay, "
+        start_ms: 89300
+        end_ms: 89860
+      - text: "ay, "
+        start_ms: 89880
+        end_ms: 89940
+      - text: "aaay!"
+        start_ms: 89960
+        end_ms: 94340
+    start_ms: 89300
+    end_ms: 94340
+  - text: "Ay, mamá, por Dios."
+    words:
+      - text: "Ay, "
+        start_ms: 94360
+        end_ms: 94540
+      - text: "mamá, "
+        start_ms: 94600
+        end_ms: 94820
+      - text: "por "
+        start_ms: 94850
+        end_ms: 94940
+      - text: "Dios."
+        start_ms: 95030
+        end_ms: 95630
+    start_ms: 94360
+    end_ms: 95630
+  - text: "Por Dios, qué borracho vengo."
+    words:
+      - text: "Por "
+        start_ms: 95670
+        end_ms: 95760
+      - text: "Dios, "
+        start_ms: 95810
+        end_ms: 96000
+      - text: "qué "
+        start_ms: 96060
+        end_ms: 96120
+      - text: "borracho "
+        start_ms: 96180
+        end_ms: 96530
+      - text: "vengo."
+        start_ms: 96630
+        end_ms: 97240
+    start_ms: 95670
+    end_ms: 97240
+  - text: "Que me siga la tambora, que me"
+    words:
+      - text: "Que "
+        start_ms: 97360
+        end_ms: 97440
+      - text: "me "
+        start_ms: 97490
+        end_ms: 97560
+      - text: "siga "
+        start_ms: 97640
+        end_ms: 97820
+      - text: "la "
+        start_ms: 97880
+        end_ms: 97960
+      - text: "tambora, "
+        start_ms: 98080
+        end_ms: 98920
+      - text: "que "
+        start_ms: 98960
+        end_ms: 99040
+      - text: "me"
+        start_ms: 99100
+        end_ms: 99180
+    start_ms: 97360
+    end_ms: 99180
+  - text: "toquen el quelite."
+    words:
+      - text: "toquen "
+        start_ms: 100220
+        end_ms: 100340
+      - text: "el "
+        start_ms: 100360
+        end_ms: 100400
+      - text: "quelite."
+        start_ms: 100420
+        end_ms: 100580
+    start_ms: 100220
+    end_ms: 100580
+  - text: "Pues estoy yo perdido."
+    words:
+      - text: "Pues "
+        start_ms: 100630
+        end_ms: 100860
+      - text: "estoy "
+        start_ms: 100860
+        end_ms: 101030
+      - text: "yo "
+        start_ms: 101080
+        end_ms: 101140
+      - text: "perdido."
+        start_ms: 101270
+        end_ms: 102140
+    start_ms: 100630
+    end_ms: 102140
+  - text: "Por último, el torito para que vean cómo me pinto."
+    words:
+      - text: "Por "
+        start_ms: 102180
+        end_ms: 102280
+      - text: "último, "
+        start_ms: 102380
+        end_ms: 103180
+      - text: "el "
+        start_ms: 103200
+        end_ms: 103240
+      - text: "torito "
+        start_ms: 103270
+        end_ms: 103380
+      - text: "para "
+        start_ms: 103400
+        end_ms: 103480
+      - text: "que "
+        start_ms: 103500
+        end_ms: 103560
+      - text: "vean "
+        start_ms: 103770
+        end_ms: 105660
+      - text: "cómo "
+        start_ms: 105680
+        end_ms: 105760
+      - text: "me "
+        start_ms: 105780
+        end_ms: 105820
+      - text: "pinto."
+        start_ms: 105850
+        end_ms: 105960
+    start_ms: 102180
+    end_ms: 105960
+  - text: "¡Ay, ay, aaay!"
+    words:
+      - text: "¡Ay, "
+        start_ms: 105990
+        end_ms: 106060
+      - text: "ay, "
+        start_ms: 106080
+        end_ms: 106140
+      - text: "aaay!"
+        start_ms: 106170
+        end_ms: 110460
+    start_ms: 105990
+    end_ms: 110460
+  - text: "¡Ay, ay, aaay!"
+    words:
+      - text: "¡Ay, "
+        start_ms: 111260
+        end_ms: 111340
+      - text: "ay, "
+        start_ms: 111360
+        end_ms: 113060
+      - text: "aaay!"
+        start_ms: 113080
+        end_ms: 114920
+    start_ms: 111260
+    end_ms: 114920
+  - text: "¡Muchísimas gracias!"
+    words:
+      - text: "¡Muchísimas "
+        start_ms: 115400
+        end_ms: 116020
+      - text: "gracias!"
+        start_ms: 116060
+        end_ms: 117240
+    start_ms: 115400
+    end_ms: 117240
+plain: |-
+  De Sena Bolato vengo, dicen que nací en el doble.
+  Me dicen que soy arriero, porque le chiflo y se
+  para.
+  Que les aviento el sombrero, ya verán cómo repara.
+  ¡Ay, ay, aaay!
+  Ay, mamá, por Dios.
+  Por Dios, qué borracho vengo.
+  Que me siga la tambora, que me toquen el quelite.
+  Después el hiyo perdido.
+  Por último, el torito para que vean cómo me pinto.
+  ¡Ay, ay, aaay!
+  Ay, mamá, por Dios.
+  ¡Jura,
+  Sinaloa!
+  Señoras y señores, muy amables.
+  A nombre de la banda Recodo.
+  Muchísimas gracias.
+  Soy deeel...
+  Soy del mero Sinaloa, donde se rompen las olas.
+  Me gusta una que ande sola y que no tenga
+  marido.
+  Cuando esté comprometido, cuando resulte la bola.
+  ¡Ay, ay, aaay!
+  Ay, mamá, por Dios.
+  Por Dios, qué borracho vengo.
+  Que me siga la tambora, que me
+  toquen el quelite.
+  Pues estoy yo perdido.
+  Por último, el torito para que vean cómo me pinto.
+  ¡Ay, ay, aaay!
+  ¡Ay, ay, aaay!
+  ¡Muchísimas gracias!

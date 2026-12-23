@@ -1,0 +1,1176 @@
+version: "1.0"
+metadata:
+  progress_color: "#d6793d"
+  title: "La Cumbia de la Base"
+  artist: "Los Niños del Campo"
+  instrumental: false
+  duration_ms: 177392
+  language: "es"
+lines:
+  - text: "Los Niños del Campo"
+    words:
+      - text: "Los "
+        start_ms: 5580
+        end_ms: 5580
+      - text: "Niños "
+        start_ms: 5600
+        end_ms: 6140
+      - text: "del "
+        start_ms: 6200
+        end_ms: 6360
+      - text: "Campo"
+        start_ms: 6460
+        end_ms: 7040
+    start_ms: 5580
+    end_ms: 7040
+  - text: "Llegando al máximo nivel"
+    words:
+      - text: "Llegando "
+        start_ms: 7840
+        end_ms: 8440
+      - text: "al "
+        start_ms: 8500
+        end_ms: 8740
+      - text: "máximo "
+        start_ms: 8900
+        end_ms: 9560
+      - text: "nivel"
+        start_ms: 9600
+        end_ms: 10220
+    start_ms: 7840
+    end_ms: 10220
+  - text: "Me levanto temprano para ir a chambear"
+    words:
+      - text: "Me "
+        start_ms: 17020
+        end_ms: 17100
+      - text: "levanto "
+        start_ms: 17160
+        end_ms: 17720
+      - text: "temprano "
+        start_ms: 17800
+        end_ms: 18420
+      - text: "para "
+        start_ms: 18500
+        end_ms: 18660
+      - text: "ir "
+        start_ms: 18760
+        end_ms: 18840
+      - text: "a "
+        start_ms: 18860
+        end_ms: 19040
+      - text: "chambear"
+        start_ms: 19100
+        end_ms: 19680
+    start_ms: 17020
+    end_ms: 19680
+  - text: "A veces no da tiempo ni de desayunar"
+    words:
+      - text: "A "
+        start_ms: 19920
+        end_ms: 19980
+      - text: "veces "
+        start_ms: 20020
+        end_ms: 20300
+      - text: "no "
+        start_ms: 20340
+        end_ms: 20440
+      - text: "da "
+        start_ms: 20480
+        end_ms: 20620
+      - text: "tiempo "
+        start_ms: 20680
+        end_ms: 21100
+      - text: "ni "
+        start_ms: 21160
+        end_ms: 21280
+      - text: "de "
+        start_ms: 21320
+        end_ms: 21420
+      - text: "desayunar"
+        start_ms: 21480
+        end_ms: 22360
+    start_ms: 19920
+    end_ms: 22360
+  - text: "Mi esposa me sirve; prefiero ayunar"
+    words:
+      - text: "Mi "
+        start_ms: 22480
+        end_ms: 22520
+      - text: "esposa "
+        start_ms: 22560
+        end_ms: 23060
+      - text: "me "
+        start_ms: 23100
+        end_ms: 23240
+      - text: "sirve; "
+        start_ms: 23300
+        end_ms: 23640
+      - text: "prefiero "
+        start_ms: 23760
+        end_ms: 24220
+      - text: "ayunar"
+        start_ms: 24340
+        end_ms: 24940
+    start_ms: 22480
+    end_ms: 24940
+  - text: "Pues con mi María me voy a revolcar"
+    words:
+      - text: "Pues "
+        start_ms: 25300
+        end_ms: 25440
+      - text: "con "
+        start_ms: 25480
+        end_ms: 25600
+      - text: "mi "
+        start_ms: 25620
+        end_ms: 25720
+      - text: "María "
+        start_ms: 25780
+        end_ms: 26380
+      - text: "me "
+        start_ms: 26460
+        end_ms: 26560
+      - text: "voy "
+        start_ms: 26600
+        end_ms: 26780
+      - text: "a "
+        start_ms: 26820
+        end_ms: 26880
+      - text: "revolcar"
+        start_ms: 26960
+        end_ms: 27580
+    start_ms: 25300
+    end_ms: 27580
+  - text: "A revolcar, a revolcar, car, car"
+    words:
+      - text: "A "
+        start_ms: 28160
+        end_ms: 28200
+      - text: "revolcar, "
+        start_ms: 28280
+        end_ms: 28880
+      - text: "a "
+        start_ms: 29500
+        end_ms: 29540
+      - text: "revolcar, "
+        start_ms: 29620
+        end_ms: 30180
+      - text: "car, "
+        start_ms: 30300
+        end_ms: 30500
+      - text: "car"
+        start_ms: 30640
+        end_ms: 30880
+    start_ms: 28160
+    end_ms: 30880
+  - text: "Se llama María y ella es mi amor"
+    words:
+      - text: "Se "
+        start_ms: 31120
+        end_ms: 31240
+      - text: "llama "
+        start_ms: 31280
+        end_ms: 31720
+      - text: "María "
+        start_ms: 31780
+        end_ms: 32340
+      - text: "y "
+        start_ms: 32420
+        end_ms: 32440
+      - text: "ella "
+        start_ms: 32480
+        end_ms: 32740
+      - text: "es "
+        start_ms: 32780
+        end_ms: 32880
+      - text: "mi "
+        start_ms: 32940
+        end_ms: 33000
+      - text: "amor"
+        start_ms: 33120
+        end_ms: 33740
+    start_ms: 31120
+    end_ms: 33740
+  - text: "Siempre anda en la base, esperando mi camión"
+    words:
+      - text: "Siempre "
+        start_ms: 33980
+        end_ms: 34180
+      - text: "anda "
+        start_ms: 34220
+        end_ms: 34340
+      - text: "en "
+        start_ms: 34380
+        end_ms: 34440
+      - text: "la "
+        start_ms: 34480
+        end_ms: 34580
+      - text: "base, "
+        start_ms: 34620
+        end_ms: 34920
+      - text: "esperando "
+        start_ms: 34980
+        end_ms: 35580
+      - text: "mi "
+        start_ms: 35620
+        end_ms: 35760
+      - text: "camión"
+        start_ms: 35820
+        end_ms: 36320
+    start_ms: 33980
+    end_ms: 36320
+  - text: "Se pone minifalda, zapatos de tacón"
+    words:
+      - text: "Se "
+        start_ms: 36460
+        end_ms: 36580
+      - text: "pone "
+        start_ms: 36640
+        end_ms: 36900
+      - text: "minifalda, "
+        start_ms: 36960
+        end_ms: 37700
+      - text: "zapatos "
+        start_ms: 37820
+        end_ms: 38280
+      - text: "de "
+        start_ms: 38300
+        end_ms: 38400
+      - text: "tacón"
+        start_ms: 38460
+        end_ms: 39080
+    start_ms: 36460
+    end_ms: 39080
+  - text: "Y en sus piernas gordas luce un pedorrón"
+    words:
+      - text: "Y "
+        start_ms: 39320
+        end_ms: 39340
+      - text: "en "
+        start_ms: 39360
+        end_ms: 39420
+      - text: "sus "
+        start_ms: 39460
+        end_ms: 39580
+      - text: "piernas "
+        start_ms: 39620
+        end_ms: 39940
+      - text: "gordas "
+        start_ms: 39980
+        end_ms: 40560
+      - text: "luce "
+        start_ms: 40660
+        end_ms: 40820
+      - text: "un "
+        start_ms: 40880
+        end_ms: 40940
+      - text: "pedorrón"
+        start_ms: 41000
+        end_ms: 41680
+    start_ms: 39320
+    end_ms: 41680
+  - text: "Un pedorrón, un pedorrón, ron, ron"
+    words:
+      - text: "Un "
+        start_ms: 42180
+        end_ms: 42260
+      - text: "pedorrón, "
+        start_ms: 42320
+        end_ms: 42940
+      - text: "un "
+        start_ms: 43500
+        end_ms: 43580
+      - text: "pedorrón, "
+        start_ms: 43640
+        end_ms: 44200
+      - text: "ron, "
+        start_ms: 44300
+        end_ms: 44520
+      - text: "ron"
+        start_ms: 44620
+        end_ms: 44840
+    start_ms: 42180
+    end_ms: 44840
+  - text: "Mira esas patotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 45280
+        end_ms: 45520
+      - text: "esas "
+        start_ms: 45540
+        end_ms: 45740
+      - text: "patotas "
+        start_ms: 45780
+        end_ms: 46440
+      - text: "(es "
+        start_ms: 46520
+        end_ms: 46640
+      - text: "un "
+        start_ms: 46880
+        end_ms: 47000
+      - text: "amor)"
+        start_ms: 47120
+        end_ms: 47580
+    start_ms: 45280
+    end_ms: 47580
+  - text: "Mira esas pechugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 47980
+        end_ms: 48220
+      - text: "esas "
+        start_ms: 48240
+        end_ms: 48400
+      - text: "pechugas "
+        start_ms: 48460
+        end_ms: 49160
+      - text: "(es "
+        start_ms: 49200
+        end_ms: 49300
+      - text: "un "
+        start_ms: 49540
+        end_ms: 49660
+      - text: "amor)"
+        start_ms: 49760
+        end_ms: 50580
+    start_ms: 47980
+    end_ms: 50580
+  - text: "Mira esas lonjotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 50620
+        end_ms: 50840
+      - text: "esas "
+        start_ms: 50860
+        end_ms: 51040
+      - text: "lonjotas "
+        start_ms: 51080
+        end_ms: 51800
+      - text: "(es "
+        start_ms: 51880
+        end_ms: 51980
+      - text: "un "
+        start_ms: 52220
+        end_ms: 52340
+      - text: "amor)"
+        start_ms: 52440
+        end_ms: 52680
+    start_ms: 50620
+    end_ms: 52680
+  - text: "Escucha, mi María, esta canción"
+    words:
+      - text: "Escucha, "
+        start_ms: 53160
+        end_ms: 53560
+      - text: "mi "
+        start_ms: 53600
+        end_ms: 53660
+      - text: "María, "
+        start_ms: 53800
+        end_ms: 54280
+      - text: "esta "
+        start_ms: 54500
+        end_ms: 54880
+      - text: "canción"
+        start_ms: 54980
+        end_ms: 55840
+    start_ms: 53160
+    end_ms: 55840
+  - text: "¡El campo..., a bailar!"
+    words:
+      - text: "¡El "
+        start_ms: 72380
+        end_ms: 72460
+      - text: "campo..., "
+        start_ms: 72620
+        end_ms: 73240
+      - text: "a "
+        start_ms: 73440
+        end_ms: 75040
+      - text: "bailar!"
+        start_ms: 75510
+        end_ms: 76460
+    start_ms: 72380
+    end_ms: 76460
+  - text: "Me lleva mis tacos, mi torta de jamón"
+    words:
+      - text: "Me "
+        start_ms: 76460
+        end_ms: 76580
+      - text: "lleva "
+        start_ms: 76620
+        end_ms: 77080
+      - text: "mis "
+        start_ms: 77140
+        end_ms: 77280
+      - text: "tacos, "
+        start_ms: 77320
+        end_ms: 77720
+      - text: "mi "
+        start_ms: 77780
+        end_ms: 77860
+      - text: "torta "
+        start_ms: 77940
+        end_ms: 78220
+      - text: "de "
+        start_ms: 78260
+        end_ms: 78360
+      - text: "jamón"
+        start_ms: 78440
+        end_ms: 79080
+    start_ms: 76460
+    end_ms: 79080
+  - text: "Esquites, patitas, cueritos con limón"
+    words:
+      - text: "Esquites, "
+        start_ms: 79140
+        end_ms: 79720
+      - text: "patitas, "
+        start_ms: 79800
+        end_ms: 80420
+      - text: "cueritos "
+        start_ms: 80500
+        end_ms: 80960
+      - text: "con "
+        start_ms: 81020
+        end_ms: 81140
+      - text: "limón"
+        start_ms: 81180
+        end_ms: 81780
+    start_ms: 79140
+    end_ms: 81780
+  - text: "Tlayudas, mixiotes, burritos de frijol"
+    words:
+      - text: "Tlayudas, "
+        start_ms: 81780
+        end_ms: 82460
+      - text: "mixiotes, "
+        start_ms: 82460
+        end_ms: 83180
+      - text: "burritos "
+        start_ms: 83180
+        end_ms: 83620
+      - text: "de "
+        start_ms: 83640
+        end_ms: 83740
+      - text: "frijol"
+        start_ms: 83780
+        end_ms: 84360
+    start_ms: 81780
+    end_ms: 84360
+  - text: "Y el postre nos lo echamos adentro del camión"
+    words:
+      - text: "Y "
+        start_ms: 84460
+        end_ms: 84480
+      - text: "el "
+        start_ms: 84500
+        end_ms: 84600
+      - text: "postre "
+        start_ms: 84640
+        end_ms: 84880
+      - text: "nos "
+        start_ms: 84920
+        end_ms: 85040
+      - text: "lo "
+        start_ms: 85080
+        end_ms: 85120
+      - text: "echamos "
+        start_ms: 85160
+        end_ms: 85700
+      - text: "adentro "
+        start_ms: 85840
+        end_ms: 86200
+      - text: "del "
+        start_ms: 86240
+        end_ms: 86360
+      - text: "camión"
+        start_ms: 86730
+        end_ms: 87040
+    start_ms: 84460
+    end_ms: 87040
+  - text: "Del camión, del camión, mion, mion"
+    words:
+      - text: "Del "
+        start_ms: 87580
+        end_ms: 87740
+      - text: "camión, "
+        start_ms: 87800
+        end_ms: 88380
+      - text: "del "
+        start_ms: 88960
+        end_ms: 89100
+      - text: "camión, "
+        start_ms: 89160
+        end_ms: 89500
+      - text: "mion, "
+        start_ms: 89770
+        end_ms: 90230
+      - text: "mion"
+        start_ms: 90230
+        end_ms: 90620
+    start_ms: 87580
+    end_ms: 90620
+  - text: "Mira esas patotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 90620
+        end_ms: 90840
+      - text: "esas "
+        start_ms: 90880
+        end_ms: 91060
+      - text: "patotas "
+        start_ms: 91100
+        end_ms: 91760
+      - text: "(es "
+        start_ms: 91840
+        end_ms: 91960
+      - text: "un "
+        start_ms: 92220
+        end_ms: 92320
+      - text: "amor)"
+        start_ms: 92420
+        end_ms: 92980
+    start_ms: 90620
+    end_ms: 92980
+  - text: "Mira esas pechugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 93340
+        end_ms: 93540
+      - text: "esas "
+        start_ms: 93560
+        end_ms: 93720
+      - text: "pechugas "
+        start_ms: 93780
+        end_ms: 94480
+      - text: "(es "
+        start_ms: 94540
+        end_ms: 94620
+      - text: "un "
+        start_ms: 94880
+        end_ms: 94980
+      - text: "amor)"
+        start_ms: 95100
+        end_ms: 95540
+    start_ms: 93340
+    end_ms: 95540
+  - text: "Mira esas lonjotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 95940
+        end_ms: 96160
+      - text: "esas "
+        start_ms: 96280
+        end_ms: 96460
+      - text: "lonjotas "
+        start_ms: 96480
+        end_ms: 97120
+      - text: "(es "
+        start_ms: 97220
+        end_ms: 97320
+      - text: "un "
+        start_ms: 97560
+        end_ms: 97680
+      - text: "amor)"
+        start_ms: 97780
+        end_ms: 98220
+    start_ms: 95940
+    end_ms: 98220
+  - text: "Escucha, mi María, esta canción"
+    words:
+      - text: "Escucha, "
+        start_ms: 98520
+        end_ms: 98900
+      - text: "mi "
+        start_ms: 98980
+        end_ms: 99080
+      - text: "María, "
+        start_ms: 99120
+        end_ms: 99720
+      - text: "esta "
+        start_ms: 99820
+        end_ms: 100240
+      - text: "canción"
+        start_ms: 100320
+        end_ms: 101080
+    start_ms: 98520
+    end_ms: 101080
+  - text: "Esa es mi María, la niña más linda"
+    words:
+      - text: "Esa "
+        start_ms: 105380
+        end_ms: 105540
+      - text: "es "
+        start_ms: 105560
+        end_ms: 105640
+      - text: "mi "
+        start_ms: 105660
+        end_ms: 105760
+      - text: "María, "
+        start_ms: 105800
+        end_ms: 106380
+      - text: "la "
+        start_ms: 106480
+        end_ms: 106580
+      - text: "niña "
+        start_ms: 106680
+        end_ms: 107080
+      - text: "más "
+        start_ms: 107140
+        end_ms: 107300
+      - text: "linda"
+        start_ms: 107340
+        end_ms: 107760
+    start_ms: 105380
+    end_ms: 107760
+  - text: "Con ella yo sí bailo de noche y de día"
+    words:
+      - text: "Con "
+        start_ms: 107820
+        end_ms: 107980
+      - text: "ella "
+        start_ms: 108040
+        end_ms: 108240
+      - text: "yo "
+        start_ms: 108300
+        end_ms: 108400
+      - text: "sí "
+        start_ms: 108460
+        end_ms: 108580
+      - text: "bailo "
+        start_ms: 108640
+        end_ms: 109100
+      - text: "de "
+        start_ms: 109140
+        end_ms: 109240
+      - text: "noche "
+        start_ms: 109320
+        end_ms: 109700
+      - text: "y "
+        start_ms: 109740
+        end_ms: 109780
+      - text: "de "
+        start_ms: 109820
+        end_ms: 109940
+      - text: "día"
+        start_ms: 110000
+        end_ms: 110400
+    start_ms: 107820
+    end_ms: 110400
+  - text: "Súbete a la micro; no te olvides de pagar"
+    words:
+      - text: "Súbete "
+        start_ms: 110660
+        end_ms: 111020
+      - text: "a "
+        start_ms: 111060
+        end_ms: 111080
+      - text: "la "
+        start_ms: 111140
+        end_ms: 111260
+      - text: "micro; "
+        start_ms: 111320
+        end_ms: 111560
+      - text: "no "
+        start_ms: 111640
+        end_ms: 111740
+      - text: "te "
+        start_ms: 111780
+        end_ms: 111820
+      - text: "olvides "
+        start_ms: 111880
+        end_ms: 112240
+      - text: "de "
+        start_ms: 112280
+        end_ms: 112340
+      - text: "pagar"
+        start_ms: 112440
+        end_ms: 112940
+    start_ms: 110660
+    end_ms: 112940
+  - text: "\"La cumbia de la base\" acaba de llegar (¡ah!)"
+    words:
+      - text: "\"La "
+        start_ms: 113180
+        end_ms: 113260
+      - text: "cumbia "
+        start_ms: 113320
+        end_ms: 113620
+      - text: "de "
+        start_ms: 113680
+        end_ms: 113760
+      - text: "la "
+        start_ms: 113820
+        end_ms: 113940
+      - text: "base\" "
+        start_ms: 113980
+        end_ms: 114420
+      - text: "acaba "
+        start_ms: 114520
+        end_ms: 114900
+      - text: "de "
+        start_ms: 114940
+        end_ms: 115040
+      - text: "llegar "
+        start_ms: 115080
+        end_ms: 115540
+      - text: "(¡ah!)"
+        start_ms: 115540
+        end_ms: 115840
+    start_ms: 113180
+    end_ms: 115840
+  - text: "Mira esas patotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 115980
+        end_ms: 116140
+      - text: "esas "
+        start_ms: 116180
+        end_ms: 116420
+      - text: "patotas "
+        start_ms: 116460
+        end_ms: 117100
+      - text: "(es "
+        start_ms: 117160
+        end_ms: 117320
+      - text: "un "
+        start_ms: 117560
+        end_ms: 117660
+      - text: "amor)"
+        start_ms: 117760
+        end_ms: 118580
+    start_ms: 115980
+    end_ms: 118580
+  - text: "Mira esas pechugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 118640
+        end_ms: 118800
+      - text: "esas "
+        start_ms: 118840
+        end_ms: 119080
+      - text: "pechugas "
+        start_ms: 119120
+        end_ms: 119760
+      - text: "(es "
+        start_ms: 119880
+        end_ms: 119980
+      - text: "un "
+        start_ms: 120220
+        end_ms: 120360
+      - text: "amor)"
+        start_ms: 120440
+        end_ms: 121260
+    start_ms: 118640
+    end_ms: 121260
+  - text: "Mira esas lonjotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 121340
+        end_ms: 121520
+      - text: "esas "
+        start_ms: 121540
+        end_ms: 121780
+      - text: "lonjotas "
+        start_ms: 121820
+        end_ms: 122460
+      - text: "(es "
+        start_ms: 122560
+        end_ms: 122660
+      - text: "un "
+        start_ms: 122900
+        end_ms: 123020
+      - text: "amor)"
+        start_ms: 123100
+        end_ms: 123620
+    start_ms: 121340
+    end_ms: 123620
+  - text: "Escucha, mi María, esta canción"
+    words:
+      - text: "Escucha, "
+        start_ms: 123840
+        end_ms: 124240
+      - text: "mi "
+        start_ms: 124300
+        end_ms: 124400
+      - text: "María, "
+        start_ms: 124460
+        end_ms: 124960
+      - text: "esta "
+        start_ms: 125160
+        end_ms: 125520
+      - text: "canción"
+        start_ms: 125660
+        end_ms: 126580
+    start_ms: 123840
+    end_ms: 126580
+  - text: "Estando en la micro, me ayuda a cobrar"
+    words:
+      - text: "Estando "
+        start_ms: 129860
+        end_ms: 130240
+      - text: "en "
+        start_ms: 130300
+        end_ms: 130400
+      - text: "la "
+        start_ms: 130460
+        end_ms: 130560
+      - text: "micro, "
+        start_ms: 130620
+        end_ms: 131040
+      - text: "me "
+        start_ms: 131120
+        end_ms: 131180
+      - text: "ayuda "
+        start_ms: 131220
+        end_ms: 131560
+      - text: "a "
+        start_ms: 131760
+        end_ms: 131760
+      - text: "cobrar"
+        start_ms: 131800
+        end_ms: 132440
+    start_ms: 129860
+    end_ms: 132440
+  - text: "Le dice a la gente... (¡Córrase p'atrás!)"
+    words:
+      - text: "Le "
+        start_ms: 132500
+        end_ms: 132600
+      - text: "dice "
+        start_ms: 132640
+        end_ms: 132920
+      - text: "a "
+        start_ms: 133000
+        end_ms: 133060
+      - text: "la "
+        start_ms: 133120
+        end_ms: 133180
+      - text: "gente... "
+        start_ms: 133280
+        end_ms: 133680
+      - text: "(¡Córrase "
+        start_ms: 133820
+        end_ms: 134420
+      - text: "p'atrás!)"
+        start_ms: 134420
+        end_ms: 135060
+    start_ms: 132500
+    end_ms: 135060
+  - text: "Tláhuac Paradero, Ermita y Escuadrón"
+    words:
+      - text: "Tláhuac "
+        start_ms: 135110
+        end_ms: 135680
+      - text: "Paradero, "
+        start_ms: 135680
+        end_ms: 136320
+      - text: "Ermita "
+        start_ms: 136480
+        end_ms: 136900
+      - text: "y "
+        start_ms: 136920
+        end_ms: 136960
+      - text: "Escuadrón"
+        start_ms: 137020
+        end_ms: 137650
+    start_ms: 135110
+    end_ms: 137650
+  - text: "Esa es mi ruta, la ruta del amor"
+    words:
+      - text: "Esa "
+        start_ms: 138060
+        end_ms: 138250
+      - text: "es "
+        start_ms: 138310
+        end_ms: 138420
+      - text: "mi "
+        start_ms: 138460
+        end_ms: 138580
+      - text: "ruta, "
+        start_ms: 138640
+        end_ms: 139080
+      - text: "la "
+        start_ms: 139180
+        end_ms: 139240
+      - text: "ruta "
+        start_ms: 139310
+        end_ms: 139580
+      - text: "del "
+        start_ms: 139640
+        end_ms: 139800
+      - text: "amor"
+        start_ms: 139870
+        end_ms: 140310
+    start_ms: 138060
+    end_ms: 140310
+  - text: "Del amor, del amor, mor, mor"
+    words:
+      - text: "Del "
+        start_ms: 140960
+        end_ms: 141100
+      - text: "amor, "
+        start_ms: 141180
+        end_ms: 141580
+      - text: "del "
+        start_ms: 142320
+        end_ms: 142460
+      - text: "amor, "
+        start_ms: 142540
+        end_ms: 142900
+      - text: "mor, "
+        start_ms: 143000
+        end_ms: 143180
+      - text: "mor"
+        start_ms: 143320
+        end_ms: 143800
+    start_ms: 140960
+    end_ms: 143800
+  - text: "Mira esas patotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 147300
+        end_ms: 147560
+      - text: "esas "
+        start_ms: 147600
+        end_ms: 147760
+      - text: "patotas "
+        start_ms: 147820
+        end_ms: 148460
+      - text: "(es "
+        start_ms: 148500
+        end_ms: 148640
+      - text: "un "
+        start_ms: 148880
+        end_ms: 149000
+      - text: "amor)"
+        start_ms: 149080
+        end_ms: 149700
+    start_ms: 147300
+    end_ms: 149700
+  - text: "Mira esas pechugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 150040
+        end_ms: 150240
+      - text: "esas "
+        start_ms: 150280
+        end_ms: 150420
+      - text: "pechugas "
+        start_ms: 150500
+        end_ms: 151200
+      - text: "(es "
+        start_ms: 151700
+        end_ms: 151900
+      - text: "un "
+        start_ms: 152500
+        end_ms: 152500
+      - text: "amor)"
+        start_ms: 152520
+        end_ms: 152600
+    start_ms: 150040
+    end_ms: 152600
+  - text: "Mira esas lonjotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 152660
+        end_ms: 152880
+      - text: "esas "
+        start_ms: 152900
+        end_ms: 153080
+      - text: "lonjotas "
+        start_ms: 153100
+        end_ms: 153780
+      - text: "(es "
+        start_ms: 153860
+        end_ms: 153980
+      - text: "un "
+        start_ms: 154220
+        end_ms: 154340
+      - text: "amor)"
+        start_ms: 154420
+        end_ms: 154840
+    start_ms: 152660
+    end_ms: 154840
+  - text: "Mira esas verrugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 155340
+        end_ms: 155540
+      - text: "esas "
+        start_ms: 155580
+        end_ms: 155760
+      - text: "verrugas "
+        start_ms: 155820
+        end_ms: 156460
+      - text: "(es "
+        start_ms: 156580
+        end_ms: 156640
+      - text: "un "
+        start_ms: 156880
+        end_ms: 157000
+      - text: "amor)"
+        start_ms: 157120
+        end_ms: 157940
+    start_ms: 155340
+    end_ms: 157940
+  - text: "Mira esas patotas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 158000
+        end_ms: 158220
+      - text: "esas "
+        start_ms: 158240
+        end_ms: 158420
+      - text: "patotas "
+        start_ms: 158460
+        end_ms: 159060
+      - text: "(es "
+        start_ms: 159180
+        end_ms: 159320
+      - text: "un "
+        start_ms: 159560
+        end_ms: 159680
+      - text: "amor)"
+        start_ms: 159760
+        end_ms: 160180
+    start_ms: 158000
+    end_ms: 160180
+  - text: "Mira esas pechugas (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 160620
+        end_ms: 160880
+      - text: "esas "
+        start_ms: 160920
+        end_ms: 161080
+      - text: "pechugas "
+        start_ms: 161120
+        end_ms: 161800
+      - text: "(es "
+        start_ms: 161880
+        end_ms: 161960
+      - text: "un "
+        start_ms: 162220
+        end_ms: 162320
+      - text: "amor)"
+        start_ms: 162440
+        end_ms: 163260
+    start_ms: 160620
+    end_ms: 163260
+  - text: "Mira ese bigote (es un amor)"
+    words:
+      - text: "Mira "
+        start_ms: 163320
+        end_ms: 163540
+      - text: "ese "
+        start_ms: 163560
+        end_ms: 163720
+      - text: "bigote "
+        start_ms: 163780
+        end_ms: 164440
+      - text: "(es "
+        start_ms: 164500
+        end_ms: 164640
+      - text: "un "
+        start_ms: 164900
+        end_ms: 165000
+      - text: "amor)"
+        start_ms: 165100
+        end_ms: 165900
+    start_ms: 163320
+    end_ms: 165900
+  - text: "Mira ese bultote (¡es un cabrón!)"
+    words:
+      - text: "Mira "
+        start_ms: 165960
+        end_ms: 166200
+      - text: "ese "
+        start_ms: 166220
+        end_ms: 166380
+      - text: "bultote "
+        start_ms: 166420
+        end_ms: 167100
+      - text: "(¡es "
+        start_ms: 167180
+        end_ms: 167320
+      - text: "un "
+        start_ms: 167440
+        end_ms: 167540
+      - text: "cabrón!)"
+        start_ms: 167600
+        end_ms: 168480
+    start_ms: 165960
+    end_ms: 168480
+  - text: "¡Oi esa mamada!"
+    words:
+      - text: "¡Oi "
+        start_ms: 168480
+        end_ms: 169040
+      - text: "esa "
+        start_ms: 169220
+        end_ms: 169500
+      - text: "mamada!"
+        start_ms: 169600
+        end_ms: 170420
+    start_ms: 168480
+    end_ms: 170420
+  - text: "¡Sentimiento!"
+    words:
+      - text: "¡Sentimiento!"
+        start_ms: 171720
+        end_ms: 172920
+    start_ms: 171720
+    end_ms: 172920
+plain: |-
+  Los Niños del Campo
+  Llegando al máximo nivel
+  Me levanto temprano para ir a chambear
+  A veces no da tiempo ni de desayunar
+  Mi esposa me sirve; prefiero ayunar
+  Pues con mi María me voy a revolcar
+  A revolcar, a revolcar, car, car
+  Se llama María y ella es mi amor
+  Siempre anda en la base, esperando mi camión
+  Se pone minifalda, zapatos de tacón
+  Y en sus piernas gordas luce un pedorrón
+  Un pedorrón, un pedorrón, ron, ron
+  Mira esas patotas (es un amor)
+  Mira esas pechugas (es un amor)
+  Mira esas lonjotas (es un amor)
+  Escucha, mi María, esta canción
+  ¡El campo..., a bailar!
+  Me lleva mis tacos, mi torta de jamón
+  Esquites, patitas, cueritos con limón
+  Tlayudas, mixiotes, burritos de frijol
+  Y el postre nos lo echamos adentro del camión
+  Del camión, del camión, mion, mion
+  Mira esas patotas (es un amor)
+  Mira esas pechugas (es un amor)
+  Mira esas lonjotas (es un amor)
+  Escucha, mi María, esta canción
+  Esa es mi María, la niña más linda
+  Con ella yo sí bailo de noche y de día
+  Súbete a la micro; no te olvides de pagar
+  "La cumbia de la base" acaba de llegar (¡ah!)
+  Mira esas patotas (es un amor)
+  Mira esas pechugas (es un amor)
+  Mira esas lonjotas (es un amor)
+  Escucha, mi María, esta canción
+  Estando en la micro, me ayuda a cobrar
+  Le dice a la gente... (¡Córrase p'atrás!)
+  Tláhuac Paradero, Ermita y Escuadrón
+  Esa es mi ruta, la ruta del amor
+  Del amor, del amor, mor, mor
+  Mira esas patotas (es un amor)
+  Mira esas pechugas (es un amor)
+  Mira esas lonjotas (es un amor)
+  Mira esas verrugas (es un amor)
+  Mira esas patotas (es un amor)
+  Mira esas pechugas (es un amor)
+  Mira ese bigote (es un amor)
+  Mira ese bultote (¡es un cabrón!)
+  ¡Oi esa mamada!
+  ¡Sentimiento!

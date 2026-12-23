@@ -1,0 +1,1362 @@
+version: "1.0"
+metadata:
+  progress_color: "#36a2d4"
+  title: "La Carencia"
+  artist: "Panteón Rococó"
+  instrumental: false
+  duration_ms: 213813
+lines:
+  - text: "Por la mañana yo me levanto"
+    words:
+      - text: "Por "
+        start_ms: 31060
+        end_ms: 31200
+      - text: "la "
+        start_ms: 31420
+        end_ms: 31670
+      - text: "mañana "
+        start_ms: 31690
+        end_ms: 32270
+      - text: "yo "
+        start_ms: 32320
+        end_ms: 32480
+      - text: "me "
+        start_ms: 32520
+        end_ms: 32660
+      - text: "levanto"
+        start_ms: 32740
+        end_ms: 33540
+    start_ms: 31060
+    end_ms: 33540
+  - text: "No me dan ganas de ir a trabajar"
+    words:
+      - text: "No "
+        start_ms: 33620
+        end_ms: 33720
+      - text: "me "
+        start_ms: 33780
+        end_ms: 33900
+      - text: "dan "
+        start_ms: 33960
+        end_ms: 34220
+      - text: "ganas "
+        start_ms: 34300
+        end_ms: 34820
+      - text: "de "
+        start_ms: 34870
+        end_ms: 34960
+      - text: "ir "
+        start_ms: 35000
+        end_ms: 35240
+      - text: "a "
+        start_ms: 35260
+        end_ms: 35340
+      - text: "trabajar"
+        start_ms: 35360
+        end_ms: 36140
+    start_ms: 33620
+    end_ms: 36140
+  - text: "Subo a la combi voy observando"
+    words:
+      - text: "Subo "
+        start_ms: 36160
+        end_ms: 36400
+      - text: "a "
+        start_ms: 36480
+        end_ms: 36500
+      - text: "la "
+        start_ms: 36540
+        end_ms: 36700
+      - text: "combi "
+        start_ms: 36780
+        end_ms: 37220
+      - text: "voy "
+        start_ms: 37280
+        end_ms: 37480
+      - text: "observando"
+        start_ms: 37600
+        end_ms: 38520
+    start_ms: 36160
+    end_ms: 38520
+  - text: "Que toda la gente comienza a pasar"
+    words:
+      - text: "Que "
+        start_ms: 38720
+        end_ms: 38840
+      - text: "toda "
+        start_ms: 38880
+        end_ms: 39010
+      - text: "la "
+        start_ms: 39060
+        end_ms: 39260
+      - text: "gente "
+        start_ms: 39340
+        end_ms: 39820
+      - text: "comienza "
+        start_ms: 39860
+        end_ms: 40460
+      - text: "a "
+        start_ms: 40500
+        end_ms: 40540
+      - text: "pasar"
+        start_ms: 40620
+        end_ms: 41260
+    start_ms: 38720
+    end_ms: 41260
+  - text: "Por la avenida va circulando"
+    words:
+      - text: "Por "
+        start_ms: 41280
+        end_ms: 41420
+      - text: "la "
+        start_ms: 41460
+        end_ms: 41580
+      - text: "avenida "
+        start_ms: 41600
+        end_ms: 42480
+      - text: "va "
+        start_ms: 42540
+        end_ms: 42680
+      - text: "circulando"
+        start_ms: 42760
+        end_ms: 43820
+    start_ms: 41280
+    end_ms: 43820
+  - text: "El alma obrera de mi ciudad"
+    words:
+      - text: "El "
+        start_ms: 43880
+        end_ms: 43960
+      - text: "alma "
+        start_ms: 44020
+        end_ms: 44300
+      - text: "obrera "
+        start_ms: 44380
+        end_ms: 45060
+      - text: "de "
+        start_ms: 45120
+        end_ms: 45200
+      - text: "mi "
+        start_ms: 45280
+        end_ms: 45400
+      - text: "ciudad"
+        start_ms: 45500
+        end_ms: 46340
+    start_ms: 43880
+    end_ms: 46340
+  - text: "Gente que siempre esta trabajando"
+    words:
+      - text: "Gente "
+        start_ms: 46360
+        end_ms: 46640
+      - text: "que "
+        start_ms: 46740
+        end_ms: 46920
+      - text: "siempre "
+        start_ms: 47020
+        end_ms: 47460
+      - text: "esta "
+        start_ms: 47480
+        end_ms: 47780
+      - text: "trabajando"
+        start_ms: 47800
+        end_ms: 48800
+    start_ms: 46360
+    end_ms: 48800
+  - text: "Y su descanso lo ocupa pa' soñar"
+    words:
+      - text: "Y "
+        start_ms: 49000
+        end_ms: 49080
+      - text: "su "
+        start_ms: 49100
+        end_ms: 49240
+      - text: "descanso "
+        start_ms: 49280
+        end_ms: 50000
+      - text: "lo "
+        start_ms: 50060
+        end_ms: 50160
+      - text: "ocupa "
+        start_ms: 50270
+        end_ms: 50700
+      - text: "pa' "
+        start_ms: 50700
+        end_ms: 50840
+      - text: "soñar"
+        start_ms: 51380
+        end_ms: 52210
+    start_ms: 49000
+    end_ms: 52210
+  - text: "Pa' soñar carnal"
+    words:
+      - text: "Pa' "
+        start_ms: 52930
+        end_ms: 53470
+      - text: "soñar "
+        start_ms: 53590
+        end_ms: 54390
+      - text: "carnal"
+        start_ms: 54580
+        end_ms: 55520
+    start_ms: 52930
+    end_ms: 55520
+  - text: "Después de ocho horas de andar laborando"
+    words:
+      - text: "Después "
+        start_ms: 61670
+        end_ms: 61990
+      - text: "de "
+        start_ms: 62030
+        end_ms: 62130
+      - text: "ocho "
+        start_ms: 62210
+        end_ms: 62530
+      - text: "horas "
+        start_ms: 62610
+        end_ms: 62810
+      - text: "de "
+        start_ms: 62830
+        end_ms: 62850
+      - text: "andar "
+        start_ms: 62890
+        end_ms: 63130
+      - text: "laborando"
+        start_ms: 63170
+        end_ms: 64030
+    start_ms: 61670
+    end_ms: 64030
+  - text: "Desesperanza se siente en el hogar"
+    words:
+      - text: "Desesperanza "
+        start_ms: 64250
+        end_ms: 65330
+      - text: "se "
+        start_ms: 65370
+        end_ms: 65500
+      - text: "siente "
+        start_ms: 65530
+        end_ms: 65890
+      - text: "en "
+        start_ms: 65950
+        end_ms: 66030
+      - text: "el "
+        start_ms: 66070
+        end_ms: 66170
+      - text: "hogar"
+        start_ms: 66320
+        end_ms: 66750
+    start_ms: 64250
+    end_ms: 66750
+  - text: "Pues con la friega que hay a diario"
+    words:
+      - text: "Pues "
+        start_ms: 66810
+        end_ms: 66970
+      - text: "con "
+        start_ms: 67010
+        end_ms: 67150
+      - text: "la "
+        start_ms: 67190
+        end_ms: 67350
+      - text: "friega "
+        start_ms: 67450
+        end_ms: 67870
+      - text: "que "
+        start_ms: 67930
+        end_ms: 68050
+      - text: "hay "
+        start_ms: 68310
+        end_ms: 68510
+      - text: "a "
+        start_ms: 68630
+        end_ms: 68640
+      - text: "diario"
+        start_ms: 68710
+        end_ms: 69150
+    start_ms: 66810
+    end_ms: 69150
+  - text: "Ya no alcanza pa' progresar"
+    words:
+      - text: "Ya "
+        start_ms: 69370
+        end_ms: 69490
+      - text: "no "
+        start_ms: 69550
+        end_ms: 69670
+      - text: "alcanza "
+        start_ms: 69790
+        end_ms: 70350
+      - text: "pa' "
+        start_ms: 70670
+        end_ms: 70700
+      - text: "progresar"
+        start_ms: 70700
+        end_ms: 71440
+    start_ms: 69370
+    end_ms: 71440
+  - text: "Y así han pasado decenas de años"
+    words:
+      - text: "Y "
+        start_ms: 71870
+        end_ms: 71890
+      - text: "así "
+        start_ms: 71930
+        end_ms: 72150
+      - text: "han "
+        start_ms: 72170
+        end_ms: 72270
+      - text: "pasado "
+        start_ms: 72330
+        end_ms: 73050
+      - text: "decenas "
+        start_ms: 73110
+        end_ms: 73810
+      - text: "de "
+        start_ms: 74660
+        end_ms: 75070
+      - text: "años"
+        start_ms: 75240
+        end_ms: 75930
+    start_ms: 71870
+    end_ms: 75930
+  - text: "Pues en un mundo globalizado"
+    words:
+      - text: "Pues "
+        start_ms: 77030
+        end_ms: 77230
+      - text: "en "
+        start_ms: 77270
+        end_ms: 77430
+      - text: "un "
+        start_ms: 77510
+        end_ms: 77630
+      - text: "mundo "
+        start_ms: 77710
+        end_ms: 78110
+      - text: "globalizado"
+        start_ms: 78190
+        end_ms: 79530
+    start_ms: 77030
+    end_ms: 79530
+  - text: "La gente pobre no tiene lugar"
+    words:
+      - text: "La "
+        start_ms: 82190
+        end_ms: 82290
+      - text: "gente "
+        start_ms: 82330
+        end_ms: 82610
+      - text: "pobre "
+        start_ms: 82810
+        end_ms: 83230
+      - text: "no "
+        start_ms: 83270
+        end_ms: 83370
+      - text: "tiene "
+        start_ms: 83490
+        end_ms: 83890
+      - text: "lugar"
+        start_ms: 83930
+        end_ms: 84350
+    start_ms: 82190
+    end_ms: 84350
+  - text: "Y la carencia, arriba"
+    words:
+      - text: "Y "
+        start_ms: 104220
+        end_ms: 104300
+      - text: "la "
+        start_ms: 104310
+        end_ms: 104570
+      - text: "carencia, "
+        start_ms: 104580
+        end_ms: 105090
+      - text: "arriba"
+        start_ms: 105170
+        end_ms: 105570
+    start_ms: 104220
+    end_ms: 105570
+  - text: "Y los salarios, abajo"
+    words:
+      - text: "Y "
+        start_ms: 105580
+        end_ms: 105580
+      - text: "los "
+        start_ms: 105590
+        end_ms: 105740
+      - text: "salarios, "
+        start_ms: 105770
+        end_ms: 106270
+      - text: "abajo"
+        start_ms: 106470
+        end_ms: 106760
+    start_ms: 105580
+    end_ms: 106760
+  - text: "Con lo que gano en esta empresa no me alcanza pa' tragar"
+    words:
+      - text: "Con "
+        start_ms: 106770
+        end_ms: 107010
+      - text: "lo "
+        start_ms: 107020
+        end_ms: 107020
+      - text: "que "
+        start_ms: 107030
+        end_ms: 107150
+      - text: "gano "
+        start_ms: 107170
+        end_ms: 107430
+      - text: "en "
+        start_ms: 107470
+        end_ms: 107560
+      - text: "esta "
+        start_ms: 107560
+        end_ms: 107690
+      - text: "empresa "
+        start_ms: 107730
+        end_ms: 108030
+      - text: "no "
+        start_ms: 108090
+        end_ms: 108170
+      - text: "me "
+        start_ms: 108190
+        end_ms: 108250
+      - text: "alcanza "
+        start_ms: 108270
+        end_ms: 108690
+      - text: "pa' "
+        start_ms: 108690
+        end_ms: 108850
+      - text: "tragar"
+        start_ms: 108900
+        end_ms: 109180
+    start_ms: 106770
+    end_ms: 109180
+  - text: "Y la carencia, arriba"
+    words:
+      - text: "Y "
+        start_ms: 109270
+        end_ms: 109370
+      - text: "la "
+        start_ms: 109400
+        end_ms: 109550
+      - text: "carencia, "
+        start_ms: 109600
+        end_ms: 110090
+      - text: "arriba"
+        start_ms: 110250
+        end_ms: 110650
+    start_ms: 109270
+    end_ms: 110650
+  - text: "Y los salarios abajo"
+    words:
+      - text: "Y "
+        start_ms: 110710
+        end_ms: 110850
+      - text: "los "
+        start_ms: 110900
+        end_ms: 110940
+      - text: "salarios "
+        start_ms: 110940
+        end_ms: 111450
+      - text: "abajo"
+        start_ms: 111530
+        end_ms: 111820
+    start_ms: 110710
+    end_ms: 111820
+  - text: "Y yo le digo a mi Teresa no me voy a resignar"
+    words:
+      - text: "Y "
+        start_ms: 111850
+        end_ms: 111950
+      - text: "yo "
+        start_ms: 111990
+        end_ms: 112090
+      - text: "le "
+        start_ms: 112130
+        end_ms: 112210
+      - text: "digo "
+        start_ms: 112290
+        end_ms: 112490
+      - text: "a "
+        start_ms: 112510
+        end_ms: 112550
+      - text: "mi "
+        start_ms: 112590
+        end_ms: 112630
+      - text: "Teresa "
+        start_ms: 112750
+        end_ms: 113200
+      - text: "no "
+        start_ms: 113200
+        end_ms: 113310
+      - text: "me "
+        start_ms: 113350
+        end_ms: 113430
+      - text: "voy "
+        start_ms: 113470
+        end_ms: 113670
+      - text: "a "
+        start_ms: 113690
+        end_ms: 113770
+      - text: "resignar"
+        start_ms: 113820
+        end_ms: 114260
+    start_ms: 111850
+    end_ms: 114260
+  - text: "Y la carencia, arriba"
+    words:
+      - text: "Y "
+        start_ms: 114390
+        end_ms: 114500
+      - text: "la "
+        start_ms: 114530
+        end_ms: 114590
+      - text: "carencia, "
+        start_ms: 114690
+        end_ms: 115310
+      - text: "arriba"
+        start_ms: 115350
+        end_ms: 115790
+    start_ms: 114390
+    end_ms: 115790
+  - text: "Y los salarios, abajo"
+    words:
+      - text: "Y "
+        start_ms: 115810
+        end_ms: 115930
+      - text: "los "
+        start_ms: 115950
+        end_ms: 116000
+      - text: "salarios, "
+        start_ms: 116000
+        end_ms: 116590
+      - text: "abajo"
+        start_ms: 116690
+        end_ms: 116940
+    start_ms: 115810
+    end_ms: 116940
+  - text: "Con lo que gano es esta empresa no me alcanza pa' tragar"
+    words:
+      - text: "Con "
+        start_ms: 116940
+        end_ms: 117080
+      - text: "lo "
+        start_ms: 117210
+        end_ms: 117220
+      - text: "que "
+        start_ms: 117230
+        end_ms: 117310
+      - text: "gano "
+        start_ms: 117350
+        end_ms: 117520
+      - text: "es "
+        start_ms: 117590
+        end_ms: 117710
+      - text: "esta "
+        start_ms: 117730
+        end_ms: 117910
+      - text: "empresa "
+        start_ms: 117930
+        end_ms: 118270
+      - text: "no "
+        start_ms: 118330
+        end_ms: 118410
+      - text: "me "
+        start_ms: 118450
+        end_ms: 118510
+      - text: "alcanza "
+        start_ms: 118530
+        end_ms: 118890
+      - text: "pa' "
+        start_ms: 118950
+        end_ms: 119110
+      - text: "tragar"
+        start_ms: 119160
+        end_ms: 119440
+    start_ms: 116940
+    end_ms: 119440
+  - text: "Y la carencia, arriba"
+    words:
+      - text: "Y "
+        start_ms: 119530
+        end_ms: 119610
+      - text: "la "
+        start_ms: 119670
+        end_ms: 119730
+      - text: "carencia, "
+        start_ms: 119790
+        end_ms: 120450
+      - text: "arriba"
+        start_ms: 120530
+        end_ms: 120950
+    start_ms: 119530
+    end_ms: 120950
+  - text: "Y los salarios, abajo"
+    words:
+      - text: "Y "
+        start_ms: 120950
+        end_ms: 121060
+      - text: "los "
+        start_ms: 121060
+        end_ms: 121060
+      - text: "salarios, "
+        start_ms: 121110
+        end_ms: 122010
+      - text: "abajo"
+        start_ms: 122030
+        end_ms: 122040
+    start_ms: 120950
+    end_ms: 122040
+  - text: "Y yo le digo a mi Teresa vente vamos a bailrar porque"
+    words:
+      - text: "Y "
+        start_ms: 122090
+        end_ms: 122190
+      - text: "yo "
+        start_ms: 122230
+        end_ms: 122330
+      - text: "le "
+        start_ms: 122370
+        end_ms: 122470
+      - text: "digo "
+        start_ms: 122530
+        end_ms: 122730
+      - text: "a "
+        start_ms: 122770
+        end_ms: 122790
+      - text: "mi "
+        start_ms: 122830
+        end_ms: 122870
+      - text: "Teresa "
+        start_ms: 122970
+        end_ms: 123380
+      - text: "vente "
+        start_ms: 123390
+        end_ms: 123640
+      - text: "vamos "
+        start_ms: 123730
+        end_ms: 124030
+      - text: "a "
+        start_ms: 124190
+        end_ms: 124210
+      - text: "bailrar "
+        start_ms: 124270
+        end_ms: 124600
+      - text: "porque"
+        start_ms: 124600
+        end_ms: 124890
+    start_ms: 122090
+    end_ms: 124890
+  - text: "Ahí viene antidoping"
+    words:
+      - text: "Ahí "
+        start_ms: 124890
+        end_ms: 125040
+      - text: "viene "
+        start_ms: 125040
+        end_ms: 125270
+      - text: "antidoping"
+        start_ms: 125270
+        end_ms: 125680
+    start_ms: 124890
+    end_ms: 125680
+  - text: "Ahí viene el salario"
+    words:
+      - text: "Ahí "
+        start_ms: 125680
+        end_ms: 125940
+      - text: "viene "
+        start_ms: 125940
+        end_ms: 126330
+      - text: "el "
+        start_ms: 126330
+        end_ms: 126550
+      - text: "salario"
+        start_ms: 126550
+        end_ms: 127470
+    start_ms: 125680
+    end_ms: 127470
+  - text: "Ahí viene Santa Sabina"
+    words:
+      - text: "Ahí "
+        start_ms: 127470
+        end_ms: 127650
+      - text: "viene "
+        start_ms: 127660
+        end_ms: 127920
+      - text: "Santa "
+        start_ms: 127940
+        end_ms: 128200
+      - text: "Sabina"
+        start_ms: 128220
+        end_ms: 128530
+    start_ms: 127470
+    end_ms: 128530
+  - text: "Ahí viene la maldita"
+    words:
+      - text: "Ahí "
+        start_ms: 128550
+        end_ms: 128780
+      - text: "viene "
+        start_ms: 128790
+        end_ms: 129140
+      - text: "la "
+        start_ms: 129160
+        end_ms: 129340
+      - text: "maldita"
+        start_ms: 129350
+        end_ms: 130150
+    start_ms: 128550
+    end_ms: 130150
+  - text: "Ahí viene los de abajo"
+    words:
+      - text: "Ahí "
+        start_ms: 130480
+        end_ms: 130640
+      - text: "viene "
+        start_ms: 130820
+        end_ms: 131060
+      - text: "los "
+        start_ms: 131330
+        end_ms: 131490
+      - text: "de "
+        start_ms: 131670
+        end_ms: 131830
+      - text: "abajo"
+        start_ms: 131830
+        end_ms: 131890
+    start_ms: 130480
+    end_ms: 131890
+  - text: "Ahí viene el salón"
+    words:
+      - text: "Ahí "
+        start_ms: 131890
+        end_ms: 131950
+      - text: "viene "
+        start_ms: 131950
+        end_ms: 132050
+      - text: "el "
+        start_ms: 132050
+        end_ms: 132100
+      - text: "salón"
+        start_ms: 132100
+        end_ms: 132210
+    start_ms: 131890
+    end_ms: 132210
+  - text: "Ahí viene quien viene"
+    words:
+      - text: "Ahí "
+        start_ms: 132210
+        end_ms: 132280
+      - text: "viene "
+        start_ms: 132280
+        end_ms: 132600
+      - text: "quien "
+        start_ms: 132600
+        end_ms: 132990
+      - text: "viene"
+        start_ms: 133030
+        end_ms: 133110
+    start_ms: 132210
+    end_ms: 133110
+  - text: "Ahí viene el chile que te mantiene"
+    words:
+      - text: "Ahí "
+        start_ms: 133130
+        end_ms: 133800
+      - text: "viene "
+        start_ms: 133830
+        end_ms: 134930
+      - text: "el "
+        start_ms: 135050
+        end_ms: 135060
+      - text: "chile "
+        start_ms: 135270
+        end_ms: 136110
+      - text: "que "
+        start_ms: 136190
+        end_ms: 136200
+      - text: "te "
+        start_ms: 136200
+        end_ms: 136370
+      - text: "mantiene"
+        start_ms: 136370
+        end_ms: 136850
+    start_ms: 133130
+    end_ms: 136850
+  - text: "Y en la cama te entretiene y en la boca lo retienes"
+    words:
+      - text: "Y "
+        start_ms: 136860
+        end_ms: 136860
+      - text: "en "
+        start_ms: 136890
+        end_ms: 136990
+      - text: "la "
+        start_ms: 137030
+        end_ms: 137110
+      - text: "cama "
+        start_ms: 137190
+        end_ms: 137430
+      - text: "te "
+        start_ms: 137430
+        end_ms: 137580
+      - text: "entretiene "
+        start_ms: 137580
+        end_ms: 138090
+      - text: "y "
+        start_ms: 138150
+        end_ms: 138170
+      - text: "en "
+        start_ms: 138210
+        end_ms: 138290
+      - text: "la "
+        start_ms: 138330
+        end_ms: 138430
+      - text: "boca "
+        start_ms: 138470
+        end_ms: 138750
+      - text: "lo "
+        start_ms: 138790
+        end_ms: 138890
+      - text: "retienes"
+        start_ms: 138960
+        end_ms: 139460
+    start_ms: 136860
+    end_ms: 139460
+  - text: "Mejor trae a tu pareja y sóplale una oreja"
+    words:
+      - text: "Mejor "
+        start_ms: 139490
+        end_ms: 139810
+      - text: "trae "
+        start_ms: 139830
+        end_ms: 140100
+      - text: "a "
+        start_ms: 140120
+        end_ms: 140230
+      - text: "tu "
+        start_ms: 140230
+        end_ms: 140400
+      - text: "pareja "
+        start_ms: 140410
+        end_ms: 140780
+      - text: "y "
+        start_ms: 140810
+        end_ms: 140920
+      - text: "sóplale "
+        start_ms: 140920
+        end_ms: 141350
+      - text: "una "
+        start_ms: 141380
+        end_ms: 141600
+      - text: "oreja"
+        start_ms: 141610
+        end_ms: 141950
+    start_ms: 139490
+    end_ms: 141950
+  - text: "Pa'que mueva la cintura y le de la calentura y después"
+    words:
+      - text: "Pa'que "
+        start_ms: 141990
+        end_ms: 142230
+      - text: "mueva "
+        start_ms: 142310
+        end_ms: 142590
+      - text: "la "
+        start_ms: 142630
+        end_ms: 142690
+      - text: "cintura "
+        start_ms: 142750
+        end_ms: 143330
+      - text: "y "
+        start_ms: 143340
+        end_ms: 143340
+      - text: "le "
+        start_ms: 143410
+        end_ms: 143510
+      - text: "de "
+        start_ms: 143590
+        end_ms: 143690
+      - text: "la "
+        start_ms: 143730
+        end_ms: 143810
+      - text: "calentura "
+        start_ms: 143890
+        end_ms: 144620
+      - text: "y "
+        start_ms: 144620
+        end_ms: 144620
+      - text: "después"
+        start_ms: 144740
+        end_ms: 145140
+    start_ms: 141990
+    end_ms: 145140
+  - text: "De la sobada ella ya no quiera nada y te diga"
+    words:
+      - text: "De "
+        start_ms: 145220
+        end_ms: 145390
+      - text: "la "
+        start_ms: 145420
+        end_ms: 145590
+      - text: "sobada "
+        start_ms: 145620
+        end_ms: 146010
+      - text: "ella "
+        start_ms: 146090
+        end_ms: 146230
+      - text: "ya "
+        start_ms: 146230
+        end_ms: 146270
+      - text: "no "
+        start_ms: 146270
+        end_ms: 146350
+      - text: "quiera "
+        start_ms: 146450
+        end_ms: 146670
+      - text: "nada "
+        start_ms: 146900
+        end_ms: 147180
+      - text: "y "
+        start_ms: 147220
+        end_ms: 147220
+      - text: "te "
+        start_ms: 147250
+        end_ms: 147350
+      - text: "diga"
+        start_ms: 147430
+        end_ms: 147770
+    start_ms: 145220
+    end_ms: 147770
+  - text: "¡Que no, que no, que no, que no, que no, que no, que no!"
+    words:
+      - text: "¡Que "
+        start_ms: 147850
+        end_ms: 155850
+      - text: "no, "
+        start_ms: 201150
+        end_ms: 201590
+      - text: "que "
+        start_ms: 201620
+        end_ms: 202060
+      - text: "no, "
+        start_ms: 202080
+        end_ms: 202520
+      - text: "que "
+        start_ms: 202550
+        end_ms: 202990
+      - text: "no, "
+        start_ms: 203010
+        end_ms: 203450
+      - text: "que "
+        start_ms: 203480
+        end_ms: 203920
+      - text: "no, "
+        start_ms: 203940
+        end_ms: 204380
+      - text: "que "
+        start_ms: 204410
+        end_ms: 204850
+      - text: "no, "
+        start_ms: 204870
+        end_ms: 205310
+      - text: "que "
+        start_ms: 205340
+        end_ms: 205780
+      - text: "no, "
+        start_ms: 205800
+        end_ms: 206240
+      - text: "que "
+        start_ms: 206270
+        end_ms: 206710
+      - text: "no!"
+        start_ms: 206730
+        end_ms: 207180
+    start_ms: 147850
+    end_ms: 207180
+  - text: "Yo sí escucho Panteón Rococó México stadt no escucho el ska love"
+    words:
+      - text: "Yo "
+        start_ms: 207200
+        end_ms: 207240
+      - text: "sí "
+        start_ms: 207240
+        end_ms: 207280
+      - text: "escucho "
+        start_ms: 207290
+        end_ms: 207400
+      - text: "Panteón "
+        start_ms: 207400
+        end_ms: 207510
+      - text: "Rococó "
+        start_ms: 207520
+        end_ms: 207610
+      - text: "México "
+        start_ms: 207620
+        end_ms: 207710
+      - text: "stadt "
+        start_ms: 207720
+        end_ms: 207800
+      - text: "no "
+        start_ms: 207810
+        end_ms: 207850
+      - text: "escucho "
+        start_ms: 207850
+        end_ms: 207960
+      - text: "el "
+        start_ms: 207970
+        end_ms: 208010
+      - text: "ska "
+        start_ms: 208010
+        end_ms: 208060
+      - text: "love"
+        start_ms: 208070
+        end_ms: 208140
+    start_ms: 207200
+    end_ms: 208140
+  - text: "La junten, la junten, la junten, la junten"
+    words:
+      - text: "La "
+        start_ms: 208140
+        end_ms: 208180
+      - text: "junten, "
+        start_ms: 208180
+        end_ms: 208280
+      - text: "la "
+        start_ms: 208280
+        end_ms: 208320
+      - text: "junten, "
+        start_ms: 208320
+        end_ms: 208420
+      - text: "la "
+        start_ms: 208430
+        end_ms: 208460
+      - text: "junten, "
+        start_ms: 208460
+        end_ms: 208560
+      - text: "la "
+        start_ms: 208570
+        end_ms: 208610
+      - text: "junten"
+        start_ms: 208610
+        end_ms: 208690
+    start_ms: 208140
+    end_ms: 208690
+  - text: "La junten, la junten, la junten, la junten"
+    words:
+      - text: "La "
+        start_ms: 208700
+        end_ms: 208720
+      - text: "junten, "
+        start_ms: 208720
+        end_ms: 208780
+      - text: "la "
+        start_ms: 208780
+        end_ms: 208800
+      - text: "junten, "
+        start_ms: 208800
+        end_ms: 208850
+      - text: "la "
+        start_ms: 208860
+        end_ms: 208880
+      - text: "junten, "
+        start_ms: 208880
+        end_ms: 208930
+      - text: "la "
+        start_ms: 208940
+        end_ms: 208960
+      - text: "junten"
+        start_ms: 208960
+        end_ms: 209010
+    start_ms: 208700
+    end_ms: 209010
+  - text: "La junten, la junten, la junten, la junten"
+    words:
+      - text: "La "
+        start_ms: 209010
+        end_ms: 209050
+      - text: "junten, "
+        start_ms: 209050
+        end_ms: 209150
+      - text: "la "
+        start_ms: 209160
+        end_ms: 209200
+      - text: "junten, "
+        start_ms: 209200
+        end_ms: 209300
+      - text: "la "
+        start_ms: 209310
+        end_ms: 209340
+      - text: "junten, "
+        start_ms: 209350
+        end_ms: 209450
+      - text: "la "
+        start_ms: 209450
+        end_ms: 209490
+      - text: "junten"
+        start_ms: 209490
+        end_ms: 209580
+    start_ms: 209010
+    end_ms: 209580
+  - text: "La junten, la junten, la junten, la junten"
+    words:
+      - text: "La "
+        start_ms: 209590
+        end_ms: 209620
+      - text: "junten, "
+        start_ms: 209620
+        end_ms: 209710
+      - text: "la "
+        start_ms: 209710
+        end_ms: 209750
+      - text: "junten, "
+        start_ms: 209750
+        end_ms: 209830
+      - text: "la "
+        start_ms: 209840
+        end_ms: 209870
+      - text: "junten, "
+        start_ms: 209870
+        end_ms: 209960
+      - text: "la "
+        start_ms: 209960
+        end_ms: 210000
+      - text: "junten"
+        start_ms: 210000
+        end_ms: 210070
+    start_ms: 209590
+    end_ms: 210070
+  - text: "La joven, la joven, la joven, la joven"
+    words:
+      - text: "La "
+        start_ms: 210080
+        end_ms: 210110
+      - text: "joven, "
+        start_ms: 210120
+        end_ms: 210200
+      - text: "la "
+        start_ms: 210200
+        end_ms: 210240
+      - text: "joven, "
+        start_ms: 210240
+        end_ms: 210320
+      - text: "la "
+        start_ms: 210320
+        end_ms: 210360
+      - text: "joven, "
+        start_ms: 210360
+        end_ms: 210440
+      - text: "la "
+        start_ms: 210450
+        end_ms: 210480
+      - text: "joven"
+        start_ms: 210480
+        end_ms: 210550
+    start_ms: 210080
+    end_ms: 210550
+  - text: "La joven, la joven, la joven, la joven"
+    words:
+      - text: "La "
+        start_ms: 210560
+        end_ms: 210580
+      - text: "joven, "
+        start_ms: 210580
+        end_ms: 210640
+      - text: "la "
+        start_ms: 210640
+        end_ms: 210660
+      - text: "joven, "
+        start_ms: 210660
+        end_ms: 210710
+      - text: "la "
+        start_ms: 210720
+        end_ms: 210740
+      - text: "joven, "
+        start_ms: 210740
+        end_ms: 210790
+      - text: "la "
+        start_ms: 210800
+        end_ms: 210820
+      - text: "joven"
+        start_ms: 210820
+        end_ms: 210870
+    start_ms: 210560
+    end_ms: 210870
+  - text: "La joven, la joven, la joven, la joven"
+    words:
+      - text: "La "
+        start_ms: 210870
+        end_ms: 210910
+      - text: "joven, "
+        start_ms: 210910
+        end_ms: 211010
+      - text: "la "
+        start_ms: 211010
+        end_ms: 211050
+      - text: "joven, "
+        start_ms: 211060
+        end_ms: 211150
+      - text: "la "
+        start_ms: 211160
+        end_ms: 211200
+      - text: "joven, "
+        start_ms: 211200
+        end_ms: 211290
+      - text: "la "
+        start_ms: 211300
+        end_ms: 211340
+      - text: "joven"
+        start_ms: 211340
+        end_ms: 211420
+    start_ms: 210870
+    end_ms: 211420
+  - text: "La joven, la joven, la joven, la joven"
+    words:
+      - text: "La "
+        start_ms: 211430
+        end_ms: 211470
+      - text: "joven, "
+        start_ms: 211470
+        end_ms: 211570
+      - text: "la "
+        start_ms: 211580
+        end_ms: 211620
+      - text: "joven, "
+        start_ms: 211620
+        end_ms: 211720
+      - text: "la "
+        start_ms: 211730
+        end_ms: 211770
+      - text: "joven, "
+        start_ms: 211770
+        end_ms: 211870
+      - text: "la "
+        start_ms: 211870
+        end_ms: 211920
+      - text: "joven"
+        start_ms: 211920
+        end_ms: 212000
+    start_ms: 211430
+    end_ms: 212000
+  - text: "Springen, springen, springen, springen"
+    words:
+      - text: "Springen, "
+        start_ms: 212010
+        end_ms: 212120
+      - text: "springen, "
+        start_ms: 212130
+        end_ms: 212240
+      - text: "springen, "
+        start_ms: 212240
+        end_ms: 212360
+      - text: "springen"
+        start_ms: 212360
+        end_ms: 212460
+    start_ms: 212010
+    end_ms: 212460
+  - text: "Springen, springen, springen, springen"
+    words:
+      - text: "Springen, "
+        start_ms: 212470
+        end_ms: 212630
+      - text: "springen, "
+        start_ms: 212640
+        end_ms: 212790
+      - text: "springen, "
+        start_ms: 212800
+        end_ms: 212960
+      - text: "springen"
+        start_ms: 212970
+        end_ms: 213110
+    start_ms: 212470
+    end_ms: 213110
+  - text: "Springen, springen, springen, springen"
+    words:
+      - text: "Springen, "
+        start_ms: 213120
+        end_ms: 213150
+      - text: "springen, "
+        start_ms: 213150
+        end_ms: 213190
+      - text: "springen, "
+        start_ms: 213190
+        end_ms: 213220
+      - text: "springen"
+        start_ms: 213230
+        end_ms: 213260
+    start_ms: 213120
+    end_ms: 213260
+  - text: "Springen, springen, springen, springen"
+    words:
+      - text: "Springen, "
+        start_ms: 213260
+        end_ms: 213440
+      - text: "springen, "
+        start_ms: 213450
+        end_ms: 213630
+      - text: "springen, "
+        start_ms: 213640
+        end_ms: 213830
+      - text: "springen"
+        start_ms: 213840
+        end_ms: 214000
+    start_ms: 213260
+    end_ms: 214000
+plain: |-
+  Por la mañana yo me levanto
+  No me dan ganas de ir a trabajar
+  Subo a la combi voy observando
+  Que toda la gente comienza a pasar
+  Por la avenida va circulando
+  El alma obrera de mi ciudad
+  Gente que siempre esta trabajando
+  Y su descanso lo ocupa pa' soñar
+  Pa' soñar carnal
+  Después de ocho horas de andar laborando
+  Desesperanza se siente en el hogar
+  Pues con la friega que hay a diario
+  Ya no alcanza pa' progresar
+  Y así han pasado decenas de años
+  Pues en un mundo globalizado
+  La gente pobre no tiene lugar
+  Y la carencia, arriba
+  Y los salarios, abajo
+  Con lo que gano en esta empresa no me alcanza pa' tragar
+  Y la carencia, arriba
+  Y los salarios abajo
+  Y yo le digo a mi Teresa no me voy a resignar
+  Y la carencia, arriba
+  Y los salarios, abajo
+  Con lo que gano es esta empresa no me alcanza pa' tragar
+  Y la carencia, arriba
+  Y los salarios, abajo
+  Y yo le digo a mi Teresa vente vamos a bailrar porque
+  Ahí viene antidoping
+  Ahí viene el salario
+  Ahí viene Santa Sabina
+  Ahí viene la maldita
+  Ahí viene los de abajo
+  Ahí viene el salón
+  Ahí viene quien viene
+  Ahí viene el chile que te mantiene
+  Y en la cama te entretiene y en la boca lo retienes
+  Mejor trae a tu pareja y sóplale una oreja
+  Pa'que mueva la cintura y le de la calentura y después
+  De la sobada ella ya no quiera nada y te diga
+  ¡Que no, que no, que no, que no, que no, que no, que no!
+  Yo sí escucho Panteón Rococó México stadt no escucho el ska love
+  La junten, la junten, la junten, la junten
+  La junten, la junten, la junten, la junten
+  La junten, la junten, la junten, la junten
+  La junten, la junten, la junten, la junten
+  La joven, la joven, la joven, la joven
+  La joven, la joven, la joven, la joven
+  La joven, la joven, la joven, la joven
+  La joven, la joven, la joven, la joven
+  Springen, springen, springen, springen
+  Springen, springen, springen, springen
+  Springen, springen, springen, springen
+  Springen, springen, springen, springen

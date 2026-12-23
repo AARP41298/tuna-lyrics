@@ -1,0 +1,1227 @@
+version: "1.0"
+metadata:
+  progress_color: "#c82a39"
+  title: "La Chona"
+  artist: "Los Tucanes De Tijuana"
+  instrumental: false
+  duration_ms: 198986
+lines:
+  - text: "Y arriba yo, mi apá y la Chona"
+    words:
+      - text: "Y "
+        start_ms: 4460
+        end_ms: 4540
+      - text: "arriba "
+        start_ms: 4580
+        end_ms: 4920
+      - text: "yo, "
+        start_ms: 4960
+        end_ms: 5780
+      - text: "mi "
+        start_ms: 5800
+        end_ms: 5860
+      - text: "apá "
+        start_ms: 5900
+        end_ms: 6380
+      - text: "y "
+        start_ms: 6620
+        end_ms: 6680
+      - text: "la "
+        start_ms: 6700
+        end_ms: 6740
+      - text: "Chona"
+        start_ms: 6840
+        end_ms: 8100
+    start_ms: 4460
+    end_ms: 8100
+  - text: "Contare la historia de una famosa persona"
+    words:
+      - text: "Contare "
+        start_ms: 26660
+        end_ms: 27200
+      - text: "la "
+        start_ms: 27300
+        end_ms: 27360
+      - text: "historia "
+        start_ms: 27400
+        end_ms: 27860
+      - text: "de "
+        start_ms: 27920
+        end_ms: 27980
+      - text: "una "
+        start_ms: 28040
+        end_ms: 28200
+      - text: "famosa "
+        start_ms: 28340
+        end_ms: 28820
+      - text: "persona"
+        start_ms: 28940
+        end_ms: 29940
+    start_ms: 26660
+    end_ms: 29940
+  - text: "Todos la conocen con el apodo de Chona"
+    words:
+      - text: "Todos "
+        start_ms: 29960
+        end_ms: 30330
+      - text: "la "
+        start_ms: 30420
+        end_ms: 30480
+      - text: "conocen "
+        start_ms: 30600
+        end_ms: 31160
+      - text: "con "
+        start_ms: 31220
+        end_ms: 31420
+      - text: "el "
+        start_ms: 31520
+        end_ms: 31620
+      - text: "apodo "
+        start_ms: 31640
+        end_ms: 32140
+      - text: "de "
+        start_ms: 32220
+        end_ms: 32320
+      - text: "Chona"
+        start_ms: 32420
+        end_ms: 33180
+    start_ms: 29960
+    end_ms: 33180
+  - text: "Todos la conocen con el apodo de Chona"
+    words:
+      - text: "Todos "
+        start_ms: 33280
+        end_ms: 33660
+      - text: "la "
+        start_ms: 33680
+        end_ms: 33860
+      - text: "conocen "
+        start_ms: 33880
+        end_ms: 34460
+      - text: "con "
+        start_ms: 34520
+        end_ms: 34720
+      - text: "el "
+        start_ms: 34740
+        end_ms: 34920
+      - text: "apodo "
+        start_ms: 34940
+        end_ms: 35420
+      - text: "de "
+        start_ms: 35500
+        end_ms: 35660
+      - text: "Chona"
+        start_ms: 35700
+        end_ms: 36500
+    start_ms: 33280
+    end_ms: 36500
+  - text: "Su marido dice: \"ya no sé qué hacer con ella\""
+    words:
+      - text: "Su "
+        start_ms: 36560
+        end_ms: 36740
+      - text: "marido "
+        start_ms: 36800
+        end_ms: 37360
+      - text: "dice: "
+        start_ms: 37400
+        end_ms: 37790
+      - text: "\"ya "
+        start_ms: 37790
+        end_ms: 37960
+      - text: "no "
+        start_ms: 38020
+        end_ms: 38120
+      - text: "sé "
+        start_ms: 38240
+        end_ms: 38360
+      - text: "qué "
+        start_ms: 38440
+        end_ms: 38520
+      - text: "hacer "
+        start_ms: 38540
+        end_ms: 38840
+      - text: "con "
+        start_ms: 38900
+        end_ms: 39060
+      - text: "ella\""
+        start_ms: 39180
+        end_ms: 39880
+    start_ms: 36560
+    end_ms: 39880
+  - text: "Diario va los bailes y se compra una botella"
+    words:
+      - text: "Diario "
+        start_ms: 39900
+        end_ms: 40260
+      - text: "va "
+        start_ms: 40310
+        end_ms: 40480
+      - text: "los "
+        start_ms: 40480
+        end_ms: 40650
+      - text: "bailes "
+        start_ms: 40720
+        end_ms: 41120
+      - text: "y "
+        start_ms: 41160
+        end_ms: 41220
+      - text: "se "
+        start_ms: 41320
+        end_ms: 41440
+      - text: "compra "
+        start_ms: 41520
+        end_ms: 41880
+      - text: "una "
+        start_ms: 41920
+        end_ms: 42120
+      - text: "botella"
+        start_ms: 42160
+        end_ms: 43180
+    start_ms: 39900
+    end_ms: 43180
+  - text: "Diario va los bailes y se compra una botella"
+    words:
+      - text: "Diario "
+        start_ms: 43200
+        end_ms: 43540
+      - text: "va "
+        start_ms: 43610
+        end_ms: 43780
+      - text: "los "
+        start_ms: 43780
+        end_ms: 43940
+      - text: "bailes "
+        start_ms: 44000
+        end_ms: 44400
+      - text: "y "
+        start_ms: 44480
+        end_ms: 44560
+      - text: "se "
+        start_ms: 44620
+        end_ms: 44780
+      - text: "compra "
+        start_ms: 44840
+        end_ms: 45160
+      - text: "una "
+        start_ms: 45200
+        end_ms: 45400
+      - text: "botella"
+        start_ms: 45440
+        end_ms: 46440
+    start_ms: 43200
+    end_ms: 46440
+  - text: "Se arranca la banda con la primera cancion"
+    words:
+      - text: "Se "
+        start_ms: 46500
+        end_ms: 46580
+      - text: "arranca "
+        start_ms: 46640
+        end_ms: 47000
+      - text: "la "
+        start_ms: 47140
+        end_ms: 47300
+      - text: "banda "
+        start_ms: 47340
+        end_ms: 47680
+      - text: "con "
+        start_ms: 47740
+        end_ms: 47920
+      - text: "la "
+        start_ms: 47960
+        end_ms: 48040
+      - text: "primera "
+        start_ms: 48140
+        end_ms: 48600
+      - text: "cancion"
+        start_ms: 48760
+        end_ms: 49780
+    start_ms: 46500
+    end_ms: 49780
+  - text: "Y la Chona luego, luego busca bailador"
+    words:
+      - text: "Y "
+        start_ms: 49840
+        end_ms: 49960
+      - text: "la "
+        start_ms: 50020
+        end_ms: 50140
+      - text: "Chona "
+        start_ms: 50200
+        end_ms: 50560
+      - text: "luego, "
+        start_ms: 50620
+        end_ms: 50980
+      - text: "luego "
+        start_ms: 51020
+        end_ms: 51400
+      - text: "busca "
+        start_ms: 51460
+        end_ms: 51840
+      - text: "bailador"
+        start_ms: 51880
+        end_ms: 53080
+    start_ms: 49840
+    end_ms: 53080
+  - text: "Y la Chona luego, luego busca bailador"
+    words:
+      - text: "Y "
+        start_ms: 53160
+        end_ms: 53260
+      - text: "la "
+        start_ms: 53340
+        end_ms: 53460
+      - text: "Chona "
+        start_ms: 53520
+        end_ms: 53880
+      - text: "luego, "
+        start_ms: 53940
+        end_ms: 54300
+      - text: "luego "
+        start_ms: 54340
+        end_ms: 54700
+      - text: "busca "
+        start_ms: 54740
+        end_ms: 55120
+      - text: "bailador"
+        start_ms: 55180
+        end_ms: 56420
+    start_ms: 53160
+    end_ms: 56420
+  - text: "La gente la mira y le empieza gritar"
+    words:
+      - text: "La "
+        start_ms: 56460
+        end_ms: 56600
+      - text: "gente "
+        start_ms: 56640
+        end_ms: 56900
+      - text: "la "
+        start_ms: 57060
+        end_ms: 57160
+      - text: "mira "
+        start_ms: 57260
+        end_ms: 57660
+      - text: "y "
+        start_ms: 57720
+        end_ms: 57820
+      - text: "le "
+        start_ms: 57860
+        end_ms: 57920
+      - text: "empieza "
+        start_ms: 57940
+        end_ms: 58460
+      - text: "gritar"
+        start_ms: 58660
+        end_ms: 59720
+    start_ms: 56460
+    end_ms: 59720
+  - text: "Bravo, bravo Chona nadie te puede igualar"
+    words:
+      - text: "Bravo, "
+        start_ms: 59730
+        end_ms: 60120
+      - text: "bravo "
+        start_ms: 60160
+        end_ms: 60540
+      - text: "Chona "
+        start_ms: 60580
+        end_ms: 60950
+      - text: "nadie "
+        start_ms: 60980
+        end_ms: 61300
+      - text: "te "
+        start_ms: 61380
+        end_ms: 61500
+      - text: "puede "
+        start_ms: 61620
+        end_ms: 61880
+      - text: "igualar"
+        start_ms: 61940
+        end_ms: 63030
+    start_ms: 59730
+    end_ms: 63030
+  - text: "Bravo, bravo Chona nadie te puede igualar"
+    words:
+      - text: "Bravo, "
+        start_ms: 63030
+        end_ms: 63430
+      - text: "bravo "
+        start_ms: 63440
+        end_ms: 63780
+      - text: "Chona "
+        start_ms: 63800
+        end_ms: 64260
+      - text: "nadie "
+        start_ms: 64280
+        end_ms: 64600
+      - text: "te "
+        start_ms: 64660
+        end_ms: 64820
+      - text: "puede "
+        start_ms: 64880
+        end_ms: 65180
+      - text: "igualar"
+        start_ms: 65240
+        end_ms: 66610
+    start_ms: 63030
+    end_ms: 66610
+  - text: "Y la Chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 66620
+        end_ms: 66680
+      - text: "la "
+        start_ms: 66720
+        end_ms: 66760
+      - text: "Chona "
+        start_ms: 66820
+        end_ms: 67120
+      - text: "se "
+        start_ms: 67140
+        end_ms: 67240
+      - text: "mueve"
+        start_ms: 67300
+        end_ms: 67690
+    start_ms: 66620
+    end_ms: 67690
+  - text: "Y la gente le grita"
+    words:
+      - text: "Y "
+        start_ms: 68220
+        end_ms: 68280
+      - text: "la "
+        start_ms: 68320
+        end_ms: 68360
+      - text: "gente "
+        start_ms: 68420
+        end_ms: 68680
+      - text: "le "
+        start_ms: 68740
+        end_ms: 68800
+      - text: "grita"
+        start_ms: 68820
+        end_ms: 69770
+    start_ms: 68220
+    end_ms: 69770
+  - text: "No hay mejor que la Chona"
+    words:
+      - text: "No "
+        start_ms: 69820
+        end_ms: 69900
+      - text: "hay "
+        start_ms: 69920
+        end_ms: 69940
+      - text: "mejor "
+        start_ms: 69980
+        end_ms: 70240
+      - text: "que "
+        start_ms: 70300
+        end_ms: 70340
+      - text: "la "
+        start_ms: 70360
+        end_ms: 70390
+      - text: "Chona"
+        start_ms: 70480
+        end_ms: 70880
+    start_ms: 69820
+    end_ms: 70880
+  - text: "Para la quebradita"
+    words:
+      - text: "Para "
+        start_ms: 71500
+        end_ms: 71680
+      - text: "la "
+        start_ms: 71720
+        end_ms: 71800
+      - text: "quebradita"
+        start_ms: 71900
+        end_ms: 73120
+    start_ms: 71500
+    end_ms: 73120
+  - text: "Y la Chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 73160
+        end_ms: 73220
+      - text: "la "
+        start_ms: 73240
+        end_ms: 73280
+      - text: "Chona "
+        start_ms: 73360
+        end_ms: 73560
+      - text: "se "
+        start_ms: 73600
+        end_ms: 73720
+      - text: "mueve"
+        start_ms: 73760
+        end_ms: 74140
+    start_ms: 73160
+    end_ms: 74140
+  - text: "Al ritmo que le toquen"
+    words:
+      - text: "Al "
+        start_ms: 74780
+        end_ms: 74860
+      - text: "ritmo "
+        start_ms: 74940
+        end_ms: 75140
+      - text: "que "
+        start_ms: 75180
+        end_ms: 75260
+      - text: "le "
+        start_ms: 75280
+        end_ms: 75380
+      - text: "toquen"
+        start_ms: 75420
+        end_ms: 76400
+    start_ms: 74780
+    end_ms: 76400
+  - text: "Ella baila de todo"
+    words:
+      - text: "Ella "
+        start_ms: 76420
+        end_ms: 76620
+      - text: "baila "
+        start_ms: 76660
+        end_ms: 76880
+      - text: "de "
+        start_ms: 76900
+        end_ms: 77000
+      - text: "todo"
+        start_ms: 77080
+        end_ms: 78060
+    start_ms: 76420
+    end_ms: 78060
+  - text: "Nunca pierde su trote"
+    words:
+      - text: "Nunca "
+        start_ms: 78120
+        end_ms: 78340
+      - text: "pierde "
+        start_ms: 78360
+        end_ms: 78600
+      - text: "su "
+        start_ms: 78620
+        end_ms: 78720
+      - text: "trote"
+        start_ms: 78760
+        end_ms: 80680
+    start_ms: 78120
+    end_ms: 80680
+  - text: "Y gózamelo, dijo ella"
+    words:
+      - text: "Y "
+        start_ms: 84460
+        end_ms: 84560
+      - text: "gózamelo, "
+        start_ms: 84730
+        end_ms: 86000
+      - text: "dijo "
+        start_ms: 86070
+        end_ms: 86710
+      - text: "ella"
+        start_ms: 86750
+        end_ms: 87380
+    start_ms: 84460
+    end_ms: 87380
+  - text: "Contare la historia de una famosa persona"
+    words:
+      - text: "Contare "
+        start_ms: 102760
+        end_ms: 103280
+      - text: "la "
+        start_ms: 103380
+        end_ms: 103440
+      - text: "historia "
+        start_ms: 103480
+        end_ms: 103980
+      - text: "de "
+        start_ms: 104020
+        end_ms: 104120
+      - text: "una "
+        start_ms: 104160
+        end_ms: 104400
+      - text: "famosa "
+        start_ms: 104440
+        end_ms: 104940
+      - text: "persona"
+        start_ms: 105040
+        end_ms: 106060
+    start_ms: 102760
+    end_ms: 106060
+  - text: "Todos la conocen con el apodo de Chona"
+    words:
+      - text: "Todos "
+        start_ms: 106070
+        end_ms: 106440
+      - text: "la "
+        start_ms: 106500
+        end_ms: 106640
+      - text: "conocen "
+        start_ms: 106680
+        end_ms: 107260
+      - text: "con "
+        start_ms: 107340
+        end_ms: 107540
+      - text: "el "
+        start_ms: 107600
+        end_ms: 107740
+      - text: "apodo "
+        start_ms: 107760
+        end_ms: 108300
+      - text: "de "
+        start_ms: 108340
+        end_ms: 108480
+      - text: "Chona"
+        start_ms: 108540
+        end_ms: 109380
+    start_ms: 106070
+    end_ms: 109380
+  - text: "Todos la conocen con el apodo de Chona"
+    words:
+      - text: "Todos "
+        start_ms: 109420
+        end_ms: 109780
+      - text: "la "
+        start_ms: 109820
+        end_ms: 109960
+      - text: "conocen "
+        start_ms: 110020
+        end_ms: 110600
+      - text: "con "
+        start_ms: 110660
+        end_ms: 110860
+      - text: "el "
+        start_ms: 110940
+        end_ms: 111060
+      - text: "apodo "
+        start_ms: 111100
+        end_ms: 111620
+      - text: "de "
+        start_ms: 111680
+        end_ms: 111760
+      - text: "Chona"
+        start_ms: 111860
+        end_ms: 112620
+    start_ms: 109420
+    end_ms: 112620
+  - text: "Su marido dice: \"ya no sé qué hacer con ella\""
+    words:
+      - text: "Su "
+        start_ms: 112700
+        end_ms: 112860
+      - text: "marido "
+        start_ms: 112940
+        end_ms: 113420
+      - text: "dice: "
+        start_ms: 113540
+        end_ms: 113810
+      - text: "\"ya "
+        start_ms: 113900
+        end_ms: 114060
+      - text: "no "
+        start_ms: 114140
+        end_ms: 114220
+      - text: "sé "
+        start_ms: 114340
+        end_ms: 114460
+      - text: "qué "
+        start_ms: 114540
+        end_ms: 114620
+      - text: "hacer "
+        start_ms: 114660
+        end_ms: 114920
+      - text: "con "
+        start_ms: 114980
+        end_ms: 115200
+      - text: "ella\""
+        start_ms: 115280
+        end_ms: 116020
+    start_ms: 112700
+    end_ms: 116020
+  - text: "Diario va los bailes y se compra una botella"
+    words:
+      - text: "Diario "
+        start_ms: 116040
+        end_ms: 116400
+      - text: "va "
+        start_ms: 116460
+        end_ms: 116580
+      - text: "los "
+        start_ms: 116640
+        end_ms: 116800
+      - text: "bailes "
+        start_ms: 116860
+        end_ms: 117240
+      - text: "y "
+        start_ms: 117280
+        end_ms: 117400
+      - text: "se "
+        start_ms: 117420
+        end_ms: 117520
+      - text: "compra "
+        start_ms: 117680
+        end_ms: 118020
+      - text: "una "
+        start_ms: 118040
+        end_ms: 118240
+      - text: "botella"
+        start_ms: 118280
+        end_ms: 119300
+    start_ms: 116040
+    end_ms: 119300
+  - text: "Diario va los bailes y se compra una botella"
+    words:
+      - text: "Diario "
+        start_ms: 119340
+        end_ms: 119700
+      - text: "va "
+        start_ms: 119750
+        end_ms: 119920
+      - text: "los "
+        start_ms: 119920
+        end_ms: 120080
+      - text: "bailes "
+        start_ms: 120140
+        end_ms: 120540
+      - text: "y "
+        start_ms: 120560
+        end_ms: 120680
+      - text: "se "
+        start_ms: 120740
+        end_ms: 120860
+      - text: "compra "
+        start_ms: 120960
+        end_ms: 121280
+      - text: "una "
+        start_ms: 121320
+        end_ms: 121540
+      - text: "botella"
+        start_ms: 121560
+        end_ms: 122560
+    start_ms: 119340
+    end_ms: 122560
+  - text: "Se arranca la banda con la primera canción"
+    words:
+      - text: "Se "
+        start_ms: 122600
+        end_ms: 122700
+      - text: "arranca "
+        start_ms: 122760
+        end_ms: 123160
+      - text: "la "
+        start_ms: 123280
+        end_ms: 123400
+      - text: "banda "
+        start_ms: 123460
+        end_ms: 123820
+      - text: "con "
+        start_ms: 123860
+        end_ms: 124020
+      - text: "la "
+        start_ms: 124060
+        end_ms: 124160
+      - text: "primera "
+        start_ms: 124260
+        end_ms: 124820
+      - text: "canción"
+        start_ms: 124860
+        end_ms: 125900
+    start_ms: 122600
+    end_ms: 125900
+  - text: "Y la Chona luego, luego busca bailador"
+    words:
+      - text: "Y "
+        start_ms: 125920
+        end_ms: 126100
+      - text: "la "
+        start_ms: 126120
+        end_ms: 126240
+      - text: "Chona "
+        start_ms: 126320
+        end_ms: 126680
+      - text: "luego, "
+        start_ms: 126740
+        end_ms: 127100
+      - text: "luego "
+        start_ms: 127160
+        end_ms: 127480
+      - text: "busca "
+        start_ms: 127560
+        end_ms: 127960
+      - text: "bailador"
+        start_ms: 127980
+        end_ms: 129240
+    start_ms: 125920
+    end_ms: 129240
+  - text: "Y la Chona luego, luego busca bailador"
+    words:
+      - text: "Y "
+        start_ms: 129280
+        end_ms: 129420
+      - text: "la "
+        start_ms: 129460
+        end_ms: 129580
+      - text: "Chona "
+        start_ms: 129640
+        end_ms: 129980
+      - text: "luego, "
+        start_ms: 130040
+        end_ms: 130420
+      - text: "luego "
+        start_ms: 130440
+        end_ms: 130820
+      - text: "busca "
+        start_ms: 130880
+        end_ms: 131260
+      - text: "bailador"
+        start_ms: 131300
+        end_ms: 132500
+    start_ms: 129280
+    end_ms: 132500
+  - text: "La gente la mira y le empieza a gritar"
+    words:
+      - text: "La "
+        start_ms: 132560
+        end_ms: 132640
+      - text: "gente "
+        start_ms: 132720
+        end_ms: 133040
+      - text: "la "
+        start_ms: 133180
+        end_ms: 133280
+      - text: "mira "
+        start_ms: 133380
+        end_ms: 133700
+      - text: "y "
+        start_ms: 133840
+        end_ms: 133940
+      - text: "le "
+        start_ms: 134000
+        end_ms: 134040
+      - text: "empieza "
+        start_ms: 134060
+        end_ms: 134540
+      - text: "a "
+        start_ms: 134640
+        end_ms: 134740
+      - text: "gritar"
+        start_ms: 134780
+        end_ms: 135420
+    start_ms: 132560
+    end_ms: 135420
+  - text: "Bravo, bravo Chona nadie te puede igualar"
+    words:
+      - text: "Bravo, "
+        start_ms: 135820
+        end_ms: 136200
+      - text: "bravo "
+        start_ms: 136240
+        end_ms: 136620
+      - text: "Chona "
+        start_ms: 136660
+        end_ms: 137040
+      - text: "nadie "
+        start_ms: 137080
+        end_ms: 137420
+      - text: "te "
+        start_ms: 137480
+        end_ms: 137600
+      - text: "puede "
+        start_ms: 137700
+        end_ms: 138000
+      - text: "igualar"
+        start_ms: 138040
+        end_ms: 139150
+    start_ms: 135820
+    end_ms: 139150
+  - text: "Bravo, bravo Chona nadie te puede igualar"
+    words:
+      - text: "Bravo, "
+        start_ms: 139150
+        end_ms: 139520
+      - text: "bravo "
+        start_ms: 139540
+        end_ms: 139940
+      - text: "Chona "
+        start_ms: 140000
+        end_ms: 140360
+      - text: "nadie "
+        start_ms: 140400
+        end_ms: 140740
+      - text: "te "
+        start_ms: 140760
+        end_ms: 140920
+      - text: "puede "
+        start_ms: 141020
+        end_ms: 141320
+      - text: "igualar"
+        start_ms: 141360
+        end_ms: 142730
+    start_ms: 139150
+    end_ms: 142730
+  - text: "Y la chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 142740
+        end_ms: 142800
+      - text: "la "
+        start_ms: 142820
+        end_ms: 142900
+      - text: "chona "
+        start_ms: 142920
+        end_ms: 143220
+      - text: "se "
+        start_ms: 143240
+        end_ms: 143320
+      - text: "mueve"
+        start_ms: 143380
+        end_ms: 144280
+    start_ms: 142740
+    end_ms: 144280
+  - text: "Y la gente le grita"
+    words:
+      - text: "Y "
+        start_ms: 144320
+        end_ms: 144340
+      - text: "la "
+        start_ms: 144440
+        end_ms: 144450
+      - text: "gente "
+        start_ms: 144540
+        end_ms: 144780
+      - text: "le "
+        start_ms: 144860
+        end_ms: 144900
+      - text: "grita"
+        start_ms: 144920
+        end_ms: 145740
+    start_ms: 144320
+    end_ms: 145740
+  - text: "No hay mejor que la Chona"
+    words:
+      - text: "No "
+        start_ms: 145750
+        end_ms: 145980
+      - text: "hay "
+        start_ms: 146020
+        end_ms: 146060
+      - text: "mejor "
+        start_ms: 146080
+        end_ms: 146340
+      - text: "que "
+        start_ms: 146400
+        end_ms: 146460
+      - text: "la "
+        start_ms: 146480
+        end_ms: 146580
+      - text: "Chona"
+        start_ms: 146600
+        end_ms: 146940
+    start_ms: 145750
+    end_ms: 146940
+  - text: "Para la quebradita"
+    words:
+      - text: "Para "
+        start_ms: 147640
+        end_ms: 147800
+      - text: "la "
+        start_ms: 147840
+        end_ms: 147940
+      - text: "quebradita"
+        start_ms: 148020
+        end_ms: 149180
+    start_ms: 147640
+    end_ms: 149180
+  - text: "Y la Chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 149220
+        end_ms: 149260
+      - text: "la "
+        start_ms: 149320
+        end_ms: 149360
+      - text: "Chona "
+        start_ms: 149440
+        end_ms: 149660
+      - text: "se "
+        start_ms: 149720
+        end_ms: 149800
+      - text: "mueve"
+        start_ms: 149860
+        end_ms: 150840
+    start_ms: 149220
+    end_ms: 150840
+  - text: "Al ritmo que le toquen"
+    words:
+      - text: "Al "
+        start_ms: 150920
+        end_ms: 150980
+      - text: "ritmo "
+        start_ms: 151060
+        end_ms: 151280
+      - text: "que "
+        start_ms: 151320
+        end_ms: 151400
+      - text: "le "
+        start_ms: 151420
+        end_ms: 151500
+      - text: "toquen"
+        start_ms: 151560
+        end_ms: 152520
+    start_ms: 150920
+    end_ms: 152520
+  - text: "Ella baila de todo"
+    words:
+      - text: "Ella "
+        start_ms: 152580
+        end_ms: 152740
+      - text: "baila "
+        start_ms: 152760
+        end_ms: 152980
+      - text: "de "
+        start_ms: 153020
+        end_ms: 153120
+      - text: "todo"
+        start_ms: 153200
+        end_ms: 154140
+    start_ms: 152580
+    end_ms: 154140
+  - text: "Nunca pierde su trote"
+    words:
+      - text: "Nunca "
+        start_ms: 154180
+        end_ms: 154400
+      - text: "pierde "
+        start_ms: 154440
+        end_ms: 154660
+      - text: "su "
+        start_ms: 154700
+        end_ms: 154800
+      - text: "trote"
+        start_ms: 154820
+        end_ms: 155410
+    start_ms: 154180
+    end_ms: 155410
+  - text: "Ritmo y sabor, Los Tucanes de Tijuana"
+    words:
+      - text: "Ritmo "
+        start_ms: 158150
+        end_ms: 158610
+      - text: "y "
+        start_ms: 159050
+        end_ms: 159170
+      - text: "sabor, "
+        start_ms: 159210
+        end_ms: 160370
+      - text: "Los "
+        start_ms: 160410
+        end_ms: 160530
+      - text: "Tucanes "
+        start_ms: 160780
+        end_ms: 161530
+      - text: "de "
+        start_ms: 161530
+        end_ms: 161670
+      - text: "Tijuana"
+        start_ms: 161730
+        end_ms: 162210
+    start_ms: 158150
+    end_ms: 162210
+  - text: "Y la Chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 179130
+        end_ms: 179190
+      - text: "la "
+        start_ms: 179210
+        end_ms: 179290
+      - text: "Chona "
+        start_ms: 179330
+        end_ms: 179610
+      - text: "se "
+        start_ms: 179630
+        end_ms: 179710
+      - text: "mueve"
+        start_ms: 179750
+        end_ms: 180690
+    start_ms: 179130
+    end_ms: 180690
+  - text: "Y la gente le grita"
+    words:
+      - text: "Y "
+        start_ms: 180750
+        end_ms: 180810
+      - text: "la "
+        start_ms: 180830
+        end_ms: 180910
+      - text: "gente "
+        start_ms: 180950
+        end_ms: 181190
+      - text: "le "
+        start_ms: 181250
+        end_ms: 181310
+      - text: "grita"
+        start_ms: 181330
+        end_ms: 181850
+    start_ms: 180750
+    end_ms: 181850
+  - text: "No hay mejor que la Chona"
+    words:
+      - text: "No "
+        start_ms: 181860
+        end_ms: 182410
+      - text: "hay "
+        start_ms: 182430
+        end_ms: 182460
+      - text: "mejor "
+        start_ms: 182490
+        end_ms: 182720
+      - text: "que "
+        start_ms: 182770
+        end_ms: 182850
+      - text: "la "
+        start_ms: 182870
+        end_ms: 182890
+      - text: "Chona"
+        start_ms: 183010
+        end_ms: 183410
+    start_ms: 181860
+    end_ms: 183410
+  - text: "Para la quebradita"
+    words:
+      - text: "Para "
+        start_ms: 184010
+        end_ms: 184190
+      - text: "la "
+        start_ms: 184210
+        end_ms: 184310
+      - text: "quebradita"
+        start_ms: 184390
+        end_ms: 185630
+    start_ms: 184010
+    end_ms: 185630
+  - text: "Y la Chona se mueve"
+    words:
+      - text: "Y "
+        start_ms: 185670
+        end_ms: 185730
+      - text: "la "
+        start_ms: 185770
+        end_ms: 185850
+      - text: "Chona "
+        start_ms: 185870
+        end_ms: 186110
+      - text: "se "
+        start_ms: 186150
+        end_ms: 186250
+      - text: "mueve"
+        start_ms: 186270
+        end_ms: 186750
+    start_ms: 185670
+    end_ms: 186750
+  - text: "Al ritmo que le toquen"
+    words:
+      - text: "Al "
+        start_ms: 187370
+        end_ms: 187470
+      - text: "ritmo "
+        start_ms: 187510
+        end_ms: 187670
+      - text: "que "
+        start_ms: 187750
+        end_ms: 187810
+      - text: "le "
+        start_ms: 187830
+        end_ms: 187910
+      - text: "toquen"
+        start_ms: 187970
+        end_ms: 188950
+    start_ms: 187370
+    end_ms: 188950
+  - text: "Ella baila de todo"
+    words:
+      - text: "Ella "
+        start_ms: 189050
+        end_ms: 189170
+      - text: "baila "
+        start_ms: 189190
+        end_ms: 189410
+      - text: "de "
+        start_ms: 189450
+        end_ms: 189570
+      - text: "todo"
+        start_ms: 189630
+        end_ms: 190550
+    start_ms: 189050
+    end_ms: 190550
+  - text: "Nunca pierde su trote"
+    words:
+      - text: "Nunca "
+        start_ms: 190590
+        end_ms: 190830
+      - text: "pierde "
+        start_ms: 190870
+        end_ms: 191070
+      - text: "su "
+        start_ms: 191130
+        end_ms: 191250
+      - text: "trote"
+        start_ms: 191270
+        end_ms: 191570
+    start_ms: 190590
+    end_ms: 191570
+plain: |-
+  Y arriba yo, mi apá y la Chona
+  Contare la historia de una famosa persona
+  Todos la conocen con el apodo de Chona
+  Todos la conocen con el apodo de Chona
+  Su marido dice: "ya no sé qué hacer con ella"
+  Diario va los bailes y se compra una botella
+  Diario va los bailes y se compra una botella
+  Se arranca la banda con la primera cancion
+  Y la Chona luego, luego busca bailador
+  Y la Chona luego, luego busca bailador
+  La gente la mira y le empieza gritar
+  Bravo, bravo Chona nadie te puede igualar
+  Bravo, bravo Chona nadie te puede igualar
+  Y la Chona se mueve
+  Y la gente le grita
+  No hay mejor que la Chona
+  Para la quebradita
+  Y la Chona se mueve
+  Al ritmo que le toquen
+  Ella baila de todo
+  Nunca pierde su trote
+  Y gózamelo, dijo ella
+  Contare la historia de una famosa persona
+  Todos la conocen con el apodo de Chona
+  Todos la conocen con el apodo de Chona
+  Su marido dice: "ya no sé qué hacer con ella"
+  Diario va los bailes y se compra una botella
+  Diario va los bailes y se compra una botella
+  Se arranca la banda con la primera canción
+  Y la Chona luego, luego busca bailador
+  Y la Chona luego, luego busca bailador
+  La gente la mira y le empieza a gritar
+  Bravo, bravo Chona nadie te puede igualar
+  Bravo, bravo Chona nadie te puede igualar
+  Y la chona se mueve
+  Y la gente le grita
+  No hay mejor que la Chona
+  Para la quebradita
+  Y la Chona se mueve
+  Al ritmo que le toquen
+  Ella baila de todo
+  Nunca pierde su trote
+  Ritmo y sabor, Los Tucanes de Tijuana
+  Y la Chona se mueve
+  Y la gente le grita
+  No hay mejor que la Chona
+  Para la quebradita
+  Y la Chona se mueve
+  Al ritmo que le toquen
+  Ella baila de todo
+  Nunca pierde su trote
