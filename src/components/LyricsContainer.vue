@@ -17,7 +17,6 @@ import {
   blockStartMs,
   buildLyricBlocks,
 } from "src/plugins/synced-lyrics/layout/blocks";
-import {READY_LEAD_MS, READY_RAMP_MS} from "src/plugins/synced-lyrics/layout/timing";
 import {useHeightStore} from "stores/height";
 import { useRomanizedStore} from "stores/romanized";
 
@@ -635,49 +634,45 @@ function blockFocusHeight(index: number): number {
   return singleHeights.value[index] || 0
 }
 
-/** Top of the current block: ?focus=top, or centered. For bottom see bottomOffset. */
-function offsetForBlock(idx: number): number {
-  let sumPrev = 0
-  for (let i = 0; i < idx; i++) sumPrev += blockLayoutHeight(i)
-  if (firstQuery('focus') === 'top') return -sumPrev
-  return centerOffset - (sumPrev + blockFocusHeight(idx) / 2)
-}
-
 /** Space kept free under the lyrics with ?focus=bottom, relative to the height. */
 const BOTTOM_MARGIN = 0.05
 
-/** 0 → 1 as an upcoming line starts to fade in; as quick as a normal scroll. */
-function revealProgress(startMs: number): number {
-  const fadeStart = startMs - READY_LEAD_MS - READY_RAMP_MS
-  return easeProgress(currentTime.value, fadeStart, fadeStart + SCROLL_LEAD_MS + SCROLL_TAIL_MS)
-}
-
-/** Height of a block down to its lowest visible line. */
-function blockVisibleHeight(index: number): number {
-  const block = lyricBlocks.value[index]
-  if (!block) return 0
-  const checkLines = lines.value ?? []
-  if (block.kind === 'single') {
-    return blockLayoutHeight(index) * revealProgress(blockStartMs(block, checkLines))
-  }
-  const visible = (side: 'left' | 'right') =>
-    block[side].reduce((sum, line, i) => {
-      const height = paneHeights.value[index]?.[side][i] ?? 0
-      return sum + height * revealProgress(checkLines[line]?.timeInMs ?? 0)
-    }, -paneConsumed(index, side))
-  return Math.max(visible('left'), visible('right'))
-}
-
 /**
- * ?focus=bottom: the lowest visible line sits at the bottom, like subtitles,
- * and the lyrics move up only to make room for a line that fades in.
+ * Height of the row after the current one. ?focus=bottom keeps that room from
+ * the moment a line starts, so nothing moves while it is being sung.
  */
-const bottomOffset = computed(() =>
-  lyricBlocks.value.reduce(
-    (offset, _, index) => offset - blockVisibleHeight(index),
-    heightStore.height * (1 - BOTTOM_MARGIN),
-  ),
-)
+function rowBelowHeight(idx: number): number {
+  const blocks = lyricBlocks.value
+  // The last line keeps its place, as if another one like it followed.
+  const nextBlock = blockFocusHeight(idx + 1 < blocks.length ? idx + 1 : idx)
+  const block = blocks[idx]
+  if (block?.kind !== 'split') return nextBlock
+
+  const below = (side: 'left' | 'right') => {
+    const heights = paneHeights.value[idx]?.[side] ?? []
+    const {from, to, p} = paneAnim(block[side])
+    return (heights[from + 1] ?? nextBlock) * (1 - p) + (heights[to + 1] ?? nextBlock) * p
+  }
+  return Math.max(below('left'), below('right'))
+}
+
+/** Where the top of the current block goes (?focus=center, top or bottom). */
+function focusTopFor(idx: number): number {
+  switch (firstQuery('focus')) {
+    case 'top':
+      return 0
+    case 'bottom':
+      return heightStore.height * (1 - BOTTOM_MARGIN) - rowBelowHeight(idx) - blockFocusHeight(idx)
+    default:
+      return centerOffset - blockFocusHeight(idx) / 2
+  }
+}
+
+function offsetForBlock(idx: number): number {
+  let sumPrev = 0
+  for (let i = 0; i < idx; i++) sumPrev += blockLayoutHeight(i)
+  return focusTopFor(idx) - sumPrev
+}
 
 const SCROLL_LEAD_MS = 250
 const SCROLL_TAIL_MS = 250
@@ -719,8 +714,6 @@ const offsetY = computed(() => offsetForBlock(currentBlockIndex.value))
  * the scroll jumped from halfway to the end in one frame.
  */
 const offsetYAnimated = computed(() => {
-  if (firstQuery('focus') === 'bottom') return bottomOffset.value
-
   const idx = currentBlockIndex.value
   const checkLines = lines.value
   if (idx < 0 || !checkLines) return offsetY.value
@@ -750,6 +743,26 @@ const offsetYAnimated = computed(() => {
 
   return offset
 })
+
+/**
+ * ?focus=bottom only has room for one block under the current one. A later one
+ * would be cut by the edge, so it fades in while the scroll makes room for it.
+ */
+function blockStyle(index: number): {height?: string; opacity?: number} {
+  const style: {height?: string; opacity?: number} = {}
+  const block = lyricBlocks.value[index]
+  if (block?.kind === 'split' && blockLayoutHeight(index)) {
+    style.height = `${blockLayoutHeight(index)}px`
+  }
+  // The first two are there from the start
+  const before = index > 1 ? lyricBlocks.value[index - 1] : undefined
+  if (before && firstQuery('focus') === 'bottom') {
+    const start = blockStartMs(before, lines.value ?? [])
+    const room = easeProgress(currentTime.value, start - SCROLL_LEAD_MS, start + SCROLL_TAIL_MS)
+    if (room < 1) style.opacity = room
+  }
+  return style
+}
 </script>
 
 <template>
@@ -774,7 +787,7 @@ const offsetYAnimated = computed(() => {
         :key="'block-'+b"
         class="lyric-block"
         :class="{ 'lyric-split': block.kind === 'split' }"
-        :style="block.kind === 'split' && blockLayoutHeight(b) ? { height: blockLayoutHeight(b) + 'px' } : undefined"
+        :style="blockStyle(b)"
         :ref="(el) => setBlockRef(el, b)"
       >
         <template v-if="block.kind === 'split'">
