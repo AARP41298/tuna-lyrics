@@ -7,20 +7,20 @@ metadata:
   progress_color: "#d07d2c"
 lines:
   - text: "Tú vives tan rodeada de pobreza"
-    start_ms: 24300
-    end_ms: 28430
+    start_ms: 24360
+    end_ms: 29600
   - text: "No tengas pena, no tengas vergüenza"
-    start_ms: 28430
-    end_ms: 33500
+    start_ms: 29600
+    end_ms: 33800
   - text: "Qué es muy triste y muy dura está vida"
-    start_ms: 33500
-    end_ms: 40180
+    start_ms: 35120
+    end_ms: 39420
   - text: "Y deja a los demás y ponte a luchar"
     start_ms: 40180
     end_ms: 44740
   - text: "También soy pobre y soy pobre cómo tú"
     start_ms: 46120
-    end_ms: 49960
+    end_ms: 49980
   - text: "Tengo a mi madre a mi esposa y a mis hijos"
     start_ms: 51520
     end_ms: 56140
@@ -34,7 +34,7 @@ lines:
     start_ms: 67400
     end_ms: 71620
   - text: "Y un destino cruel mi vida a de tener"
-    start_ms: 72800
+    start_ms: 72820
     end_ms: 77040
   - text: "Se que solo así luchando triunfare"
     start_ms: 78200
@@ -43,11 +43,11 @@ lines:
     start_ms: 83760
     end_ms: 88300
   - text: "Hay Dios mío"
-    start_ms: 91770
-    end_ms: 98280
+    start_ms: 91805
+    end_ms: 98300
   - text: "Cuánto los quiero"
-    start_ms: 98280
-    end_ms: 99740
+    start_ms: 98300
+    end_ms: 99720
   - text: "Tú vives tan rodeada de pobreza"
     start_ms: 102540
     end_ms: 106800
@@ -74,10 +74,10 @@ lines:
     end_ms: 145640
   - text: "Pero se luchar, se luchar y triunfare"
     start_ms: 146220
-    end_ms: 150480
+    end_ms: 150520
   - text: "Y un destino cruel mi vida a de tener"
     start_ms: 151660
-    end_ms: 156040
+    end_ms: 156060
   - text: "Se que solo así luchando triunfare"
     start_ms: 157140
     end_ms: 161640
@@ -85,11 +85,11 @@ lines:
     start_ms: 162720
     end_ms: 167280
   - text: "Dios mío que vida tan dura"
-    start_ms: 169350
-    end_ms: 175760
+    start_ms: 171420
+    end_ms: 174520
   - text: "Para esta pobreza"
-    start_ms: 175760
-    end_ms: 183760
+    start_ms: 175380
+    end_ms: 176680
 plain: |-
   Tú vives tan rodeada de pobreza
   No tengas pena, no tengas vergüenza

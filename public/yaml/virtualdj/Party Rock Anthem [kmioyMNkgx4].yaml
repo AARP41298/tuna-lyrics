@@ -20,10 +20,10 @@ lines:
     end_ms: 29220
   - text: "Party rock is in the house tonight"
     start_ms: 30040
-    end_ms: 33120
+    end_ms: 33180
   - text: "Everybody just have a good time (yeah)"
     start_ms: 33840
-    end_ms: 37100
+    end_ms: 37120
   - text: "And we gon' make you lose your mind (woo)"
     start_ms: 37740
     end_ms: 40680
@@ -34,23 +34,23 @@ lines:
     start_ms: 44800
     end_ms: 48440
   - text: "Everybody just have a good time (I can feel it, babe)"
-    start_ms: 48600
-    end_ms: 52440
+    start_ms: 48640
+    end_ms: 52520
   - text: "And we gon' make you lose your mind (yeah)"
-    start_ms: 52440
-    end_ms: 55440
+    start_ms: 52580
+    end_ms: 55460
   - text: "We just wanna see you"
     start_ms: 55920
     end_ms: 57200
   - text: "Shake that!"
     start_ms: 58540
-    end_ms: 59100
+    end_ms: 59120
   - text: "In the club, party rock"
     start_ms: 74100
     end_ms: 75360
   - text: "Looking for your girl? She on my jock (huh)"
     start_ms: 75700
-    end_ms: 77480
+    end_ms: 77460
   - text: "Non-stop when we in the spot"
     start_ms: 77780
     end_ms: 79040
@@ -61,10 +61,10 @@ lines:
     start_ms: 81440
     end_ms: 82680
   - text: "Tight jeans, tattoos, 'cause I'm rock 'n' roll"
-    start_ms: 82860
+    start_ms: 82880
     end_ms: 84720
   - text: "Half black, half white, domino"
-    start_ms: 84960
+    start_ms: 84940
     end_ms: 86400
   - text: "Gain the money, Oprah dough"
     start_ms: 86800
@@ -85,7 +85,7 @@ lines:
     start_ms: 99420
     end_ms: 103660
   - text: "Party rock is in the house tonight (woo)"
-    start_ms: 103880
+    start_ms: 103900
     end_ms: 107240
   - text: "Everybody just have a good time (yeah)"
     start_ms: 107680
@@ -94,7 +94,7 @@ lines:
     start_ms: 111580
     end_ms: 114360
   - text: "Everybody just have a good time (let's go)"
-    start_ms: 115100
+    start_ms: 115080
     end_ms: 118100
   - text: "Party rock is in the house tonight"
     start_ms: 118660
@@ -104,27 +104,27 @@ lines:
     end_ms: 126460
   - text: "And we gon' make you lose your mind"
     start_ms: 126480
-    end_ms: 129000
+    end_ms: 129080
   - text: "We just wanna see you"
     start_ms: 129720
     end_ms: 131080
   - text: "Shake that!"
-    start_ms: 132380
+    start_ms: 132400
     end_ms: 133000
   - text: "Everyday, I'm shufflin'"
-    start_ms: 134030
+    start_ms: 134050
     end_ms: 136300
   - text: "Shufflin', shufflin'"
     start_ms: 150280
-    end_ms: 151780
+    end_ms: 151800
   - text: "Step up fast and be the first girl to make me throw this cash"
-    start_ms: 151780
+    start_ms: 151800
     end_ms: 154960
   - text: "We gettin' money, don't be mad, now stop, hating is bad"
     start_ms: 155220
-    end_ms: 158520
+    end_ms: 158540
   - text: "One more shot for us (another round)"
-    start_ms: 158880
+    start_ms: 158860
     end_ms: 160580
   - text: "Please fill up my cup (don't mess around)"
     start_ms: 160660
@@ -134,21 +134,21 @@ lines:
     end_ms: 164160
   - text: "Now you home with me (you're naked now)"
     start_ms: 164300
-    end_ms: 166400
+    end_ms: 166380
   - text: "Get up, get down"
-    start_ms: 166420
+    start_ms: 166400
     end_ms: 167700
   - text: "Put your hands up to the sound"
     start_ms: 168020
     end_ms: 169540
   - text: "Get up, get down"
-    start_ms: 169840
-    end_ms: 170780
+    start_ms: 169860
+    end_ms: 171380
   - text: "Put your hands up to the sound"
-    start_ms: 170780
-    end_ms: 173240
+    start_ms: 174355
+    end_ms: 174455
   - text: "Get up, get down"
-    start_ms: 173540
+    start_ms: 174355
     end_ms: 175080
   - text: "Put your hands up to the sound (woo)"
     start_ms: 175400
@@ -164,70 +164,70 @@ lines:
     end_ms: 184300
   - text: "Get up, get up, get up, get up"
     start_ms: 184620
-    end_ms: 187980
+    end_ms: 188300
   - text: "Get up, put your hands up to the sound, to the sound"
-    start_ms: 188280
+    start_ms: 188480
     end_ms: 191720
   - text: "Put your hands up, put your hands up"
     start_ms: 192060
     end_ms: 193760
   - text: "Put your hands up, put your hands up"
     start_ms: 196190
-    end_ms: 197655
+    end_ms: 197715
   - text: "Party rock is in the house tonight (put your hands up, oh)"
-    start_ms: 197655
-    end_ms: 199920
+    start_ms: 197715
+    end_ms: 199940
   - text: "Everybody just have a good time (put your hands up, yeah)"
     start_ms: 199940
     end_ms: 203340
   - text: "And we gon' make you lose your mind (put your hands up)"
-    start_ms: 203860
+    start_ms: 203880
     end_ms: 206640
   - text: "Everybody just have a good, good, good, time"
     start_ms: 207380
-    end_ms: 210360
+    end_ms: 210380
   - text: "Oh-oh-oh-oh-oh (put your hands up)"
-    start_ms: 211540
+    start_ms: 211500
     end_ms: 214140
   - text: "Oh-oh-oh-oh-oh (I can feel it, babe)"
-    start_ms: 216000
-    end_ms: 218960
+    start_ms: 215960
+    end_ms: 218940
   - text: "Oh-oh-oh-oh-oh (put your hands up)"
-    start_ms: 219700
-    end_ms: 221500
+    start_ms: 219660
+    end_ms: 221480
   - text: "Oh-oh-oh-oh-oh (put your hands up)"
-    start_ms: 223025
-    end_ms: 226040
+    start_ms: 223085
+    end_ms: 226080
   - text: "Shake that!"
-    start_ms: 226040
+    start_ms: 226080
     end_ms: 226580
   - text: "Everyday I'm shuff-fflin'"
     start_ms: 227160
-    end_ms: 229080
+    end_ms: 229060
   - text: "Put your, put your"
     start_ms: 231680
-    end_ms: 232700
+    end_ms: 235740
   - text: "Put your, put your (yeah)"
-    start_ms: 235380
-    end_ms: 238735
+    start_ms: 235840
+    end_ms: 238795
   - text: "Put your, put your (ooh)"
-    start_ms: 238735
-    end_ms: 241575
+    start_ms: 238795
+    end_ms: 241635
   - text: "Your hands up"
-    start_ms: 241575
-    end_ms: 243680
+    start_ms: 241635
+    end_ms: 246275
   - text: "Put your, put your"
-    start_ms: 246215
-    end_ms: 250270
+    start_ms: 246275
+    end_ms: 250005
   - text: "Put your hands up"
-    start_ms: 250270
+    start_ms: 250005
     end_ms: 253860
   - text: "Put your hands up"
     start_ms: 253860
-    end_ms: 255240
+    end_ms: 254700
   - text: "Put your hands up"
     start_ms: 257540
-    end_ms: 258620
+    end_ms: 258380
 plain: |-
   Party rock!
   Yeah

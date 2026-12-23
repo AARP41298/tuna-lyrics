@@ -19,7 +19,7 @@ lines:
     start_ms: 31120
     end_ms: 33760
   - text: "¡Ay, ay, aaay!"
-    start_ms: 33980
+    start_ms: 34100
     end_ms: 37220
   - text: "Ay, mamá, por Dios."
     start_ms: 39160
@@ -29,25 +29,25 @@ lines:
     end_ms: 41760
   - text: "Que me siga la tambora, que me toquen el quelite."
     start_ms: 42160
-    end_ms: 45020
+    end_ms: 44700
   - text: "Después el hiyo perdido."
-    start_ms: 45260
+    start_ms: 44780
     end_ms: 46480
   - text: "Por último, el torito para que vean cómo me pinto."
-    start_ms: 46920
+    start_ms: 46940
     end_ms: 49620
   - text: "¡Ay, ay, aaay!"
-    start_ms: 50080
-    end_ms: 53260
+    start_ms: 50100
+    end_ms: 53360
   - text: "Ay, mamá, por Dios."
     start_ms: 55040
-    end_ms: 56540
+    end_ms: 56560
   - text: "¡Jura,"
-    start_ms: 57480
+    start_ms: 57460
     end_ms: 57680
   - text: "Sinaloa!"
     start_ms: 57780
-    end_ms: 72560
+    end_ms: 72600
   - text: "Señoras y señores, muy amables."
     start_ms: 75140
     end_ms: 76520
@@ -83,22 +83,22 @@ lines:
     end_ms: 102340
   - text: "Que me siga la tambora, que me"
     start_ms: 102700
-    end_ms: 103220
+    end_ms: 104500
   - text: "toquen el quelite."
-    start_ms: 103220
+    start_ms: 104560
     end_ms: 105440
   - text: "Pues estoy yo perdido."
     start_ms: 105960
     end_ms: 107040
   - text: "Por último, el torito para que vean cómo me pinto."
     start_ms: 107480
-    end_ms: 107920
+    end_ms: 110100
   - text: "¡Ay, ay, aaay!"
-    start_ms: 107920
-    end_ms: 110700
+    start_ms: 110580
+    end_ms: 113800
   - text: "¡Ay, ay, aaay!"
     start_ms: 116540
-    end_ms: 120580
+    end_ms: 120600
   - text: "¡Muchísimas gracias!"
     start_ms: 120760
     end_ms: 122160

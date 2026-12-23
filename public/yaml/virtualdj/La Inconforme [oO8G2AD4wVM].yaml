@@ -7,13 +7,13 @@ metadata:
   progress_color: "#2c70ce"
 lines:
   - text: "Siempre es la misma situación"
-    start_ms: 40980
-    end_ms: 42620
+    start_ms: 40240
+    end_ms: 42460
   - text: "Cuando paso por mi chava para salir a pasear"
-    start_ms: 42620
-    end_ms: 45020
+    start_ms: 42640
+    end_ms: 45080
   - text: "Piensa que cualquier detalle la ridiculizará"
-    start_ms: 45140
+    start_ms: 45160
     end_ms: 47480
   - text: "Que la falda está muy corta, que prefiere un pantalón"
     start_ms: 47680
@@ -29,22 +29,22 @@ lines:
     end_ms: 57680
   - text: "Que el color de los zapatos no va nada con el top"
     start_ms: 57740
-    end_ms: 60120
+    end_ms: 60160
   - text: "Que una blusa más clarita le combinaria mejor"
-    start_ms: 60140
+    start_ms: 60320
     end_ms: 62680
   - text: "Que la manos no le lucen con uñas al natural"
     start_ms: 62840
     end_ms: 65280
   - text: "Va corriendo por esmalte y se las empieza a pintar (oh)"
     start_ms: 65380
-    end_ms: 69200
+    end_ms: 95020
   - text: "Siempre es la misma situación"
     start_ms: 100880
     end_ms: 103040
   - text: "Cuando paso por mi chava para salir a pasear"
-    start_ms: 103280
-    end_ms: 105720
+    start_ms: 103260
+    end_ms: 105640
   - text: "Piensa que cualquier detalle la ridiculizara"
     start_ms: 105780
     end_ms: 108120
@@ -68,10 +68,10 @@ lines:
     end_ms: 123280
   - text: "Y aprovechando la vuelta se pondrá los pupilentes"
     start_ms: 123480
-    end_ms: 126000
+    end_ms: 125980
   - text: "Se depilara las cejas y se lavara los dientes"
     start_ms: 126020
-    end_ms: 130000
+    end_ms: 129980
 plain: |-
   Siempre es la misma situación
   Cuando paso por mi chava para salir a pasear

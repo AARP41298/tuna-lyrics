@@ -7,8 +7,8 @@ metadata:
   progress_color: "#2591b1"
 lines:
   - text: "¿Cómo dice?"
-    start_ms: 15240
-    end_ms: 16340
+    start_ms: 15160
+    end_ms: 16360
   - text: "Wal, wal"
     start_ms: 17920
     end_ms: 18880
@@ -28,10 +28,10 @@ lines:
     start_ms: 38240
     end_ms: 39880
   - text: "Cumbia, cumbia, colombiana."
-    start_ms: 44540
+    start_ms: 44440
     end_ms: 48160
   - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
-    start_ms: 52660
+    start_ms: 52680
     end_ms: 56020
   - text: "Landero nos vamos pa la parranda."
     start_ms: 56040
@@ -41,15 +41,15 @@ lines:
     end_ms: 61220
   - text: "Landero nos vamos pa la parrandaaa."
     start_ms: 61280
-    end_ms: 63500
+    end_ms: 63520
   - text: "Y nace a Pedraza."
     start_ms: 65320
     end_ms: 66760
   - text: "Cumbia, cumbia, cumbia."
     start_ms: 76000
-    end_ms: 77720
+    end_ms: 77680
   - text: "Bailemos la cumbia colombianaaa."
-    start_ms: 77860
+    start_ms: 77840
     end_ms: 80820
   - text: "Cumbia, cumbia, cumbia."
     start_ms: 81260
@@ -73,11 +73,11 @@ lines:
     start_ms: 96380
     end_ms: 100500
   - text: "cumbamba."
-    start_ms: 100660
+    start_ms: 100680
     end_ms: 101340
   - text: "Bailemos la cumbia colombianaaa."
     start_ms: 101540
-    end_ms: 104620
+    end_ms: 104640
   - text: "Y desde Río Viejo..."
     start_ms: 109860
     end_ms: 111020
@@ -95,7 +95,7 @@ lines:
     end_ms: 148960
   - text: "todita la sabanaaa"
     start_ms: 149020
-    end_ms: 150640
+    end_ms: 150620
   - text: "Tráeme mi sombrero, mi mochila y mis alparcas, con Andrés"
     start_ms: 163540
     end_ms: 166740
@@ -118,11 +118,11 @@ lines:
     start_ms: 192020
     end_ms: 193820
   - text: "Cumbia que se baila en la sabana."
-    start_ms: 193900
+    start_ms: 193920
     end_ms: 196720
   - text: "Cumbia, cumbia, cumbia."
     start_ms: 197320
-    end_ms: 199060
+    end_ms: 199040
   - text: "Bailemos la cumbia colombiana."
     start_ms: 199180
     end_ms: 202160
@@ -131,7 +131,7 @@ lines:
     end_ms: 204320
   - text: "Cumbia que se baila en la sabana."
     start_ms: 204420
-    end_ms: 206980
+    end_ms: 206960
   - text: "Oye cómo suenan los tambores, haciéndonos la rueda en la"
     start_ms: 207160
     end_ms: 211300
@@ -140,12 +140,12 @@ lines:
     end_ms: 212100
   - text: "Bailemos la cumbia colombianaaa."
     start_ms: 212320
-    end_ms: 215340
+    end_ms: 215360
   - text: "Ya se va..."
     start_ms: 225220
-    end_ms: 226380
+    end_ms: 226340
   - text: "El poder de la cumbia en México."
-    start_ms: 227780
+    start_ms: 227800
     end_ms: 229860
 plain: |-
   ¿Cómo dice?

@@ -17,7 +17,7 @@ lines:
     end_ms: 15220
   - text: "Know that water's sweet, but blood is thicker"
     start_ms: 16060
-    end_ms: 20220
+    end_ms: 20300
   - text: "Oh, if the sky comes falling down"
     start_ms: 21420
     end_ms: 26420
@@ -41,46 +41,46 @@ lines:
     end_ms: 50680
   - text: "Oh, if the sky comes falling down"
     start_ms: 52160
-    end_ms: 57120
+    end_ms: 57100
   - text: "For you"
     start_ms: 57560
-    end_ms: 58820
+    end_ms: 58100
   - text: "There's nothing in this world I wouldn't do"
     start_ms: 59460
     end_ms: 61880
   - text: "What if I'm far from home?"
     start_ms: 66740
-    end_ms: 69700
+    end_ms: 69720
   - text: "Oh brother, I will hear you call"
-    start_ms: 70100
+    start_ms: 70120
     end_ms: 72760
   - text: "What if I lose it all?"
     start_ms: 73420
     end_ms: 76400
   - text: "Oh sister, I will help you out"
     start_ms: 76840
-    end_ms: 80240
+    end_ms: 80220
   - text: "Oh, if the sky comes falling down"
-    start_ms: 80400
+    start_ms: 80240
     end_ms: 84000
   - text: "For you"
     start_ms: 84420
-    end_ms: 85820
+    end_ms: 85800
   - text: "There's nothing in this world I wouldn't do"
     start_ms: 86360
     end_ms: 88740
   - text: "Hey brother"
     start_ms: 142320
-    end_ms: 144680
+    end_ms: 145660
   - text: "There's an endless road to rediscover"
     start_ms: 145660
-    end_ms: 149540
+    end_ms: 149520
   - text: "Hey sister"
     start_ms: 150960
-    end_ms: 153380
+    end_ms: 153360
   - text: "Do you still believe in love? I wonder"
     start_ms: 154300
-    end_ms: 158420
+    end_ms: 158440
   - text: "Oh, if the sky comes falling down"
     start_ms: 159660
     end_ms: 164600
@@ -89,13 +89,13 @@ lines:
     end_ms: 165660
   - text: "There's nothing in this world I wouldn't do"
     start_ms: 166980
-    end_ms: 169380
+    end_ms: 169360
   - text: "What if I'm far from home?"
     start_ms: 174220
     end_ms: 177280
   - text: "Oh brother, I will hear you call"
     start_ms: 177660
-    end_ms: 180100
+    end_ms: 180120
   - text: "What if I lose it all?"
     start_ms: 180940
     end_ms: 183880
@@ -107,9 +107,9 @@ lines:
     end_ms: 191500
   - text: "For you"
     start_ms: 191960
-    end_ms: 192420
+    end_ms: 192400
   - text: "There's nothing in this world I wouldn't do"
-    start_ms: 193860
+    start_ms: 193880
     end_ms: 196260
 plain: |-
   Hey brother

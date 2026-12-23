@@ -35,12 +35,12 @@ lines:
     end_ms: 52840
   - text: "Y la Chona luego, luego busca bailador"
     start_ms: 53560
-    end_ms: 56180
+    end_ms: 56160
   - text: "La gente la mira y le empieza gritar"
     start_ms: 56820
     end_ms: 59540
   - text: "Bravo, bravo Chona nadie te puede igualar"
-    start_ms: 60100
+    start_ms: 60120
     end_ms: 62840
   - text: "Bravo, bravo Chona nadie te puede igualar"
     start_ms: 63380
@@ -49,7 +49,7 @@ lines:
     start_ms: 66960
     end_ms: 67920
   - text: "Y la gente le grita"
-    start_ms: 68580
+    start_ms: 68560
     end_ms: 69540
   - text: "No hay mejor que la Chona"
     start_ms: 70200
@@ -59,7 +59,7 @@ lines:
     end_ms: 72840
   - text: "Y la Chona se mueve"
     start_ms: 73500
-    end_ms: 74580
+    end_ms: 74420
   - text: "Al ritmo que le toquen"
     start_ms: 75120
     end_ms: 76140
@@ -88,17 +88,17 @@ lines:
     start_ms: 116400
     end_ms: 119160
   - text: "Diario va los bailes y se compra una botella"
-    start_ms: 119680
-    end_ms: 122440
+    start_ms: 119700
+    end_ms: 122460
   - text: "Se arranca la banda con la primera canción"
     start_ms: 122980
     end_ms: 125660
   - text: "Y la Chona luego, luego busca bailador"
-    start_ms: 126360
+    start_ms: 126380
     end_ms: 128960
   - text: "Y la Chona luego, luego busca bailador"
     start_ms: 129700
-    end_ms: 132300
+    end_ms: 132280
   - text: "La gente la mira y le empieza a gritar"
     start_ms: 132900
     end_ms: 135620
@@ -110,7 +110,7 @@ lines:
     end_ms: 142200
   - text: "Y la chona se mueve"
     start_ms: 143060
-    end_ms: 144060
+    end_ms: 143940
   - text: "Y la gente le grita"
     start_ms: 144660
     end_ms: 145660
@@ -122,13 +122,13 @@ lines:
     end_ms: 148960
   - text: "Y la Chona se mueve"
     start_ms: 149560
-    end_ms: 150620
+    end_ms: 150600
   - text: "Al ritmo que le toquen"
     start_ms: 151240
     end_ms: 152280
   - text: "Ella baila de todo"
     start_ms: 152920
-    end_ms: 153960
+    end_ms: 153980
   - text: "Nunca pierde su trote"
     start_ms: 154540
     end_ms: 155520
@@ -154,7 +154,7 @@ lines:
     start_ms: 187740
     end_ms: 188720
   - text: "Ella baila de todo"
-    start_ms: 189420
+    start_ms: 189400
     end_ms: 190360
   - text: "Nunca pierde su trote"
     start_ms: 190940
