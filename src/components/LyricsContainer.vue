@@ -191,6 +191,10 @@ async function fetch_data() {
   }
 
   if (searchResult.value) {
+    // ?wordSync=false: as if the lyrics only had line times
+    if (firstQuery('wordSync') === 'false' && searchResult.value.lines) {
+      searchResult.value.lines = searchResult.value.lines.map((line) => ({...line, words: []}))
+    }
     lines.value = searchResult.value.lines
     lyrics.value = searchResult.value.lyrics!
   } else {

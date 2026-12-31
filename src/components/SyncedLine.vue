@@ -835,11 +835,16 @@ const displayWords = computed(() => {
  */
 function wordGap(index: number): string {
   const word = displayWords.value[index] ?? '';
-  if (word.endsWith('-')) return '';
+  if (word.endsWith('-') || isJoined(index)) return '';
   const spaced = props.line.words?.length
     ? /\s$/.test(props.line.words[index]?.word ?? '')
     : index < displayWords.value.length - 1;
   return !spaced && endsInCjk(word) ? '' : '\u2002';
+}
+
+/** A syllable with more of its word after it. */
+function isJoined(index: number): boolean {
+  return props.line.words?.[index]?.joined === true;
 }
 
 function endsInCjk(word: string): boolean {
@@ -854,6 +859,7 @@ function followsRomanjiGap(index: number): boolean {
   return (
     underscoresOnRomanji.value &&
     !wordGap(index) &&
+    !isJoined(index) &&
     !romanjiWords.value[index]?.endsWith('-')
   );
 }
@@ -1326,7 +1332,7 @@ function wordParts(word: string): WordPart[] {
                       class="lyric-emoji-img"
                       :src="part.src"
                       :alt="part.text"
-                    ><template v-else>{{ part.text }}</template></template>{{ word.endsWith('-') ? '' : '\u2002' }}
+                    ><template v-else>{{ part.text }}</template></template>{{ word.endsWith('-') || (timedRomanization && isJoined(index)) ? '' : '\u2002' }}
               <!--                      </yt-formatted-string>-->
               </span>
             </template>

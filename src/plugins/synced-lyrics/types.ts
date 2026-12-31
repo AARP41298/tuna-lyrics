@@ -16,6 +16,8 @@ export type LineWord = {
   timeInMs: number;
   word: string;
   duration?: number | undefined;
+  /** A syllable with more of its word after it: no space between them. */
+  joined?: boolean | undefined;
 };
 
 export type LineLyrics = {

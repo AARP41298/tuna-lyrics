@@ -38,6 +38,7 @@ Ported to be used with https://github.com/dtinth/html5-animation-video-renderer
 | koreanRomanizer | Korean romanization: `laotouzi` ([McCune-Reischauer with sound changes](https://github.com/AARP41298/laotouzi2), as sung) or `es-hangul` (Revised Romanization) | laotouzi | <img src="docs/screenshots/ko-laotouzi.png" width="400" alt="laotouzi: sigani chinado naega sŏllel su itke"> | koreanRomanizer=es-hangul <br> <img src="docs/screenshots/ko-es-hangul.png" width="400" alt="es-hangul: siganni jinado naega seollel su itge"> |
 | translate   | With `yaml`: shows the song's translation in that language above each line. See [Translations](#translations) | off | | translate=es |
 | focus       | Where the current line is kept: `center`, `top`, or `bottom`, like subtitles, with room for the next line under it. | center | | focus=bottom |
+| wordSync    | `false`: ignores the word timing, as if the lyrics only had line times (no underscores) | true | | wordSync=false |
 | seek        | In browser: Load the lyrics at this frame (at `fps`), like the renderer does |  |                                                                                         | seek=480                                                                                                       |
 | debugTime   | In browser: Visualize the desired timestamp of the lyrics (seconds). Edit it and press Enter to jump, no reload needed. |         |                                                                                           | debugTime=12.75                                                                                                |
 | debugPreview | In browser: Play the lyrics in real time. Optional start in seconds; without one it starts at `debugTime` or 0. |         |                                                                                           | debugPreview <br> debugPreview=60                                                                              |
@@ -54,6 +55,7 @@ With word timing (Lyricsfile `yaml`), every word gets an underscore that fills w
 Its length follows how long the word is sung, so quick words get short bars and held notes long ones;
 a short word holding a long note gets a thicker bar when there's no room for a longer one.
 A one-word line without word timing gets one too, timed by the line.
+A word can also be timed by syllables: `syllables` in it (`text`, `start_ms`, `end_ms`, written by our LRCGET), each with its own underscore and no space between them. The older way, words that end in `-` (`sa-`, `te-`, `llites`), still works and shows the `-`.
 
 <img src="docs/screenshots/underscore.png" alt="Word-synced line with duration underscores; the held 'do' fills a long bar">
 

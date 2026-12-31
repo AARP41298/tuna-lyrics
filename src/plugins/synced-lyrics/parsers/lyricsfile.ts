@@ -18,6 +18,8 @@ export type LyricsfileWord = {
   text: string;
   start_ms: number;
   end_ms?: number | undefined;
+  /** Non-standard, written by our LRCGET: only in words with more than one */
+  syllables?: LyricsfileWord[] | undefined;
 };
 
 export type LyricsfileRawLine = {
@@ -144,6 +146,9 @@ function parseWord(value: unknown, path: string): LyricsfileWord {
     text: requireString(value.text, `${path}.text`),
     start_ms: startMs,
     end_ms: optionalEndMs(value.end_ms, startMs, `${path}.end_ms`),
+    syllables: Array.isArray(value.syllables)
+      ? value.syllables.map((one, index) => parseWord(one, `${path}.syllables[${index}]`))
+      : undefined,
   };
 }
 
@@ -295,11 +300,22 @@ function lineDuration(
 
 function toParsedLines(doc: LyricsfileDocument): LyricsfileParsedLine[] {
   const lines: LyricsfileParsedLine[] = doc.lines.map((line, index) => {
-    const words = (line.words ?? []).map((word, wordIndex, allWords) => ({
-      timeInMs: word.start_ms,
-      word: word.text,
-      duration: wordDuration(word, wordIndex, allWords, line),
-    }));
+    const words = (line.words ?? []).flatMap((word, wordIndex, allWords) => {
+      const {syllables} = word;
+      if (syllables && syllables.length > 1 && syllables.map((one) => one.text).join('') === word.text) {
+        return syllables.map((one, i) => ({
+          timeInMs: one.start_ms,
+          word: one.text,
+          duration: wordDuration(one, i, syllables, line),
+          joined: i < syllables.length - 1,
+        }));
+      }
+      return {
+        timeInMs: word.start_ms,
+        word: word.text,
+        duration: wordDuration(word, wordIndex, allWords, line),
+      };
+    });
 
     return {
       time: formatTime(line.start_ms),
