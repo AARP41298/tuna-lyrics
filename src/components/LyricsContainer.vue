@@ -638,8 +638,8 @@ function blockFocusHeight(index: number): number {
   return singleHeights.value[index] || 0
 }
 
-/** Space kept free under the lyrics with ?focus=bottom, relative to the height. */
-const BOTTOM_MARGIN = 0.05
+/** Space kept free under the lyrics with ?focus=bottom, or over them with top, relative to the height. */
+const EDGE_MARGIN = 0.05
 
 /**
  * Height of the row after the current one. ?focus=bottom keeps that room from
@@ -664,9 +664,9 @@ function rowBelowHeight(idx: number): number {
 function focusTopFor(idx: number): number {
   switch (firstQuery('focus')) {
     case 'top':
-      return 0
+      return heightStore.height * EDGE_MARGIN
     case 'bottom':
-      return heightStore.height * (1 - BOTTOM_MARGIN) - rowBelowHeight(idx) - blockFocusHeight(idx)
+      return heightStore.height * (1 - EDGE_MARGIN) - rowBelowHeight(idx) - blockFocusHeight(idx)
     default:
       return centerOffset - blockFocusHeight(idx) / 2
   }
@@ -751,6 +751,7 @@ const offsetYAnimated = computed(() => {
 /**
  * ?focus=bottom only has room for one block under the current one. A later one
  * would be cut by the edge, so it fades in while the scroll makes room for it.
+ * With ?focus=top it's the one before the current that would be cut: it fades out.
  */
 function blockStyle(index: number): {height?: string; opacity?: number} {
   const style: {height?: string; opacity?: number} = {}
@@ -764,6 +765,12 @@ function blockStyle(index: number): {height?: string; opacity?: number} {
     const start = blockStartMs(before, lines.value ?? [])
     const room = easeProgress(currentTime.value, start - SCROLL_LEAD_MS, start + SCROLL_TAIL_MS)
     if (room < 1) style.opacity = room
+  }
+  const after = lyricBlocks.value[index + 1]
+  if (after && firstQuery('focus') === 'top') {
+    const start = blockStartMs(after, lines.value ?? [])
+    const gone = easeProgress(currentTime.value, start - SCROLL_LEAD_MS, start + SCROLL_TAIL_MS)
+    if (gone > 0) style.opacity = 1 - gone
   }
   return style
 }

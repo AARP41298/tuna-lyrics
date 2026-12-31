@@ -223,8 +223,9 @@ const maxFontCss = computed(() => `${heightStore.maxFont}vh`);
  * corners like the old ring, with a single ~1px antialiased edge.
  */
 const outlineId = `lyric-outline-${useId()}`;
-/** Fonts are in vh, so filter sizes (px) follow the real viewport. */
+/** Fonts are in vh, so filter sizes (px) follow the real viewport, and shrink with them on narrow shapes. */
 const viewportH = ref(typeof window === 'undefined' ? 1080 : window.innerHeight);
+const vhPx = computed(() => viewportH.value / 100 * heightStore.fit);
 function onViewportResize() {
   viewportH.value = window.innerHeight;
 }
@@ -253,13 +254,13 @@ function outlineParams(width: number) {
   };
 }
 const outlineFilter = computed(() =>
-  outlineParams(OUTLINE_VH * viewportH.value / 100 + OUTLINE_PX),
+  outlineParams(OUTLINE_VH * vhPx.value + OUTLINE_PX),
 );
 /** Countdown digit in the progress ring: thin black outline, no drop shadow (was a 0.25vh ring of 32 text-shadows). */
 const countdownOutlineId = `${outlineId}-countdown`;
 const COUNTDOWN_OUTLINE_VH = 0.25;
 const countdownFilter = computed(() =>
-  outlineParams(COUNTDOWN_OUTLINE_VH * viewportH.value / 100),
+  outlineParams(COUNTDOWN_OUTLINE_VH * vhPx.value),
 );
 /** Pokémon words: a blue ring inside the usual black outline (was an 11×11 grid of 5px text-shadows). */
 const pokemonOutlineId = `${outlineId}-pokemon`;
@@ -267,7 +268,7 @@ const POKEMON_OUTLINE_PX = 5;
 const POKEMON_OUTLINE_COLOR = '#0065b0';
 const pokemonFilter = computed(() => outlineParams(POKEMON_OUTLINE_PX));
 const dropShadow = computed(() => {
-  const px = DROP_VH * viewportH.value / 100;
+  const px = DROP_VH * vhPx.value;
   // CSS shadow blur is 2σ.
   return {offset: px.toFixed(2), blur: (px / 2).toFixed(2)};
 });
@@ -281,7 +282,7 @@ const dropShadow = computed(() => {
  */
 const GLOW_VH = 0.9;      // halo blur σ, vh
 const GLOW_ALPHA = 0.6;   // halo opacity at full glow
-const glowBlur = computed(() => (GLOW_VH * viewportH.value / 100).toFixed(2));
+const glowBlur = computed(() => (GLOW_VH * vhPx.value).toFixed(2));
 /** The halo starts at the outline's outer edge, so the black ring doesn't hide it. */
 const glowDilate = computed(() => (Number(outlineFilter.value.dilate) * 2).toFixed(2));
 const glowFilterId = (row: 'k' | 'r', index: number) => `${outlineId}-${row}${index}`;
@@ -552,7 +553,7 @@ watch(
 const SUNG_FADE_MS = 330;
 const GLOW_FADE_MS = 330;
 const DUCK_MS = 450;
-const DUCK_VH = 1.2;
+const DUCK_VH = 1.2 * heightStore.fit;
 
 /** 0 → 1 → 0 dip: quick drop, slower settle back to the baseline. */
 function duckAmount(elapsed: number): number {
@@ -953,9 +954,11 @@ const GLITTER_SHEEN = [
   'rgba(255, 255, 255, 0.15)',
   'rgba(16, 36, 60, 0.5)',
 ];
+/** Like the words' white drop shadow, smaller. */
+const underscoreShadow = computed(() => `${0.2 * vhPx.value}px ${0.2 * vhPx.value}px ${0.8 * vhPx.value}px rgba(255, 255, 255, 0.55)`);
 /** Glitter flake size, vh. */
 const GLITTER_GRAIN_VH = 0.22;
-const glitterGrainPx = computed(() => GLITTER_GRAIN_VH * viewportH.value / 100);
+const glitterGrainPx = computed(() => GLITTER_GRAIN_VH * vhPx.value);
 const gradientColors = computed(() => {
   if (glitter.value) return GLITTER_SHEEN;
   const colors = props.line.progressColors;
@@ -967,7 +970,7 @@ const GRADIENT_PERIOD_VH = 0.4;
 const GRADIENT_CYCLE_MS = 1200;
 const GLITTER_CYCLE_MS = 5000;
 const gradientCycleMs = computed(() => glitter.value ? GLITTER_CYCLE_MS : GRADIENT_CYCLE_MS);
-const gradientPeriodPx = computed(() => Math.max(40, heightStore.height * GRADIENT_PERIOD_VH));
+const gradientPeriodPx = computed(() => Math.max(40, heightStore.height * heightStore.fit * GRADIENT_PERIOD_VH));
 /** Share of each color's slot that stays solid; the rest blends into the next color. */
 const GRADIENT_SOLID = 0.65;
 const gradientSolid = computed(() => glitter.value ? 0 : GRADIENT_SOLID);
@@ -996,7 +999,7 @@ const gradientShiftPx = computed(() => {
  * underscores, wrapped around the ring (a whole number of times, so it has no
  * seam). It travels along the ring as fast as along the underscores.
  */
-const RING_SIZE_VH = maxFont + 1;
+const RING_SIZE_VH = maxFont + heightStore.fit;
 /** Arc center radius as a share of the ring's half size (Quasar: 1 - thickness / 2, thickness 0.26). */
 const RING_MID_RADIUS = 0.87;
 const ringSizePx = computed(() => RING_SIZE_VH * viewportH.value / 100);
@@ -1220,9 +1223,9 @@ function wordParts(word: string): WordPart[] {
               v-if="!showRomanji && !isClosingSilence"
               show-value
               instant-feedback
-              :font-size="(maxFont-1)+'vh'"
+              :font-size="(maxFont-heightStore.fit)+'vh'"
               :value="ringProgress"
-              :size="(maxFont+1)+'vh'"
+              :size="(maxFont+heightStore.fit)+'vh'"
               :thickness="0.26"
               track-color="grey-3"
               :style="progressStyle"
@@ -1288,9 +1291,9 @@ function wordParts(word: string): WordPart[] {
               v-if="!isClosingSilence"
               show-value
               instant-feedback
-              :font-size="(maxFont-1)+'vh'"
+              :font-size="(maxFont-heightStore.fit)+'vh'"
               :value="ringProgress"
-              :size="(maxFont+1)+'vh'"
+              :size="(maxFont+heightStore.fit)+'vh'"
               :thickness="0.26"
               track-color="grey-3"
               :style="progressStyle"
@@ -1449,7 +1452,7 @@ function wordParts(word: string): WordPart[] {
   border-style: solid;
   border-color: #000;
   /* Like the words' white drop shadow, smaller. */
-  box-shadow: 0.2vh 0.2vh 0.8vh rgba(255, 255, 255, 0.55);
+  box-shadow: v-bind(underscoreShadow);
   overflow: hidden;
 }
 

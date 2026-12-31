@@ -26,6 +26,8 @@ export const useHeightStore = defineStore('height', {
     smallFont: s,
     baseFont: b,
     maxFont: m,
+    /** How much a shape narrower than 16:9 shrinks the text: outlines, glow and rings follow it. */
+    fit: 1,
   }),
 
   getters: {
@@ -39,6 +41,7 @@ export const useHeightStore = defineStore('height', {
       this.width = newWidth;
 
       const fit = aspectFit(newWidth, newHeight);
+      this.fit = fit;
       this.smallFont = s * fit;
       this.baseFont = b * fit;
       this.maxFont = m * fit;
